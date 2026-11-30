@@ -603,7 +603,8 @@ body{background-color:#f4f6f9}
     <strong>🔔 Novidades</strong>
     <button class="btn btn-sm btn-outline-success" onclick="marcarLidas()">Marcar como lidas</button>
   </div>
-  <div id="lista-notif" aria-live="polite"></div>
+  <p id="ifce-a11y-notificacoes-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="lista-notif" aria-live="off"></div>
 </div>
 
 <div id="aviso-offline" class="d-none text-center small fw-bold py-2 px-3" style="position:fixed;top:0;left:0;right:0;z-index:1080;background:#fff3cd;color:#664d03;border-bottom:1px solid #ffe69c">Sem conexão: você está vendo os dados guardados. Votos, inscrições e envios voltam quando a internet voltar.</div>
@@ -1472,6 +1473,13 @@ function renderNotificacoes() {
   badge.textContent = itens.length > 9 ? '9+' : itens.length;
   badge.style.display = itens.length ? 'inline-block' : 'none';
   const alertas = [...itens, ...inscricoes];
+  const statusLeitor = document.getElementById('ifce-a11y-notificacoes-status');
+  const resumo = alertas.length ?
+    alertas.length + ' atualizações disponíveis. Abra Novidades para consultar.' :
+    'Não há atualizações disponíveis.';
+  if (statusLeitor && statusLeitor.textContent !== resumo) statusLeitor.textContent = resumo;
+  document.getElementById('btn-sino').setAttribute('aria-label', 'Novidades: ' +
+    alertas.length + (alertas.length === 1 ? ' atualização' : ' atualizações'));
   document.getElementById('lista-notif').innerHTML = alertas.length
     ? alertas.map(i => `<button type="button" class="item-notif" data-alvo="${i.alvo}">${esc(i.txt)}</button>`).join('')
     : '<p class="text-muted small px-3 pb-3 mb-0">Nada de novo por enquanto. 🎉</p>';
@@ -2725,7 +2733,7 @@ function quizMostrar() {
   box.innerHTML = `${tempo}${imgQuestao(q)}<div class="small text-muted mb-1">Questão ${quiz.i + 1} de ${quiz.fila.length} • ${esc(q.disciplina || '')}</div>
     <p class="fw-bold">${esc(q.enunciado)}</p>
     <div class="list-group mb-2">${(q.alternativas || []).map((t, k) => `<button type="button" class="list-group-item list-group-item-action" data-quiz="resp" data-opcao="${k}">${'ABCD'[k]}) ${esc(t)}</button>`).join('')}</div>
-    <div id="quiz-feed"></div>`;
+    <div id="quiz-feed" role="status" aria-live="polite"></div>`;
   if (quiz.modo === 'prova') quizTique();
 }
 function responderQuiz(k) {
@@ -2739,7 +2747,8 @@ function responderQuiz(k) {
     if (idx === Number(q.correta)) b.classList.add('list-group-item-success');
     else if (idx === k) b.classList.add('list-group-item-danger');
   });
-  document.getElementById('quiz-feed').innerHTML = `<div class="alert ${certa ? 'alert-success' : 'alert-danger'} py-2 small fw-bold">${certa ? 'Isso mesmo! ✅' : 'Quase! A resposta certa está em verde. ❌'}</div>
+  const respostaCorreta = (q.alternativas || [])[Number(q.correta)];
+  document.getElementById('quiz-feed').innerHTML = `<div class="alert ${certa ? 'alert-success' : 'alert-danger'} py-2 small fw-bold">${certa ? 'Isso mesmo! ✅' : 'Quase! A resposta correta é: ' + esc(respostaCorreta || 'Consulte as alternativas indicadas.') + '.'}</div>
     ${q.explicacao ? `<p class="small text-dark" style="white-space:pre-wrap">${esc(q.explicacao)}</p>` : ''}
     <button data-quiz="prox" class="btn btn-ifce btn-sm fw-bold">${quiz.i + 1 < quiz.fila.length ? 'Próxima' : 'Ver resultado'}</button>`;
 }

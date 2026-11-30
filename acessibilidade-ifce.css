@@ -157,3 +157,15 @@ html.ifce-a11y-texto-grande #painel-admin :is(button,input,select,textarea),
 html.ifce-a11y-texto-grande #portal-aluno :is(button,input,select,textarea){
   font-size:1rem!important
 }
+
+/* O cadastro e a apresentação precisam continuar navegáveis com letras maiores. */
+html.ifce-a11y-leitura-clara #screen-onboarding{
+  overflow-y:auto!important;overflow-x:hidden!important
+}
+html.ifce-a11y-leitura-clara #screen-onboarding .slides-wrapper-chem{
+  min-height:0
+}
+html.ifce-a11y-texto-grande #portal-aluno .card-custom,
+html.ifce-a11y-leitura-clara #portal-aluno .card-custom{
+  min-width:0;overflow-wrap:anywhere
+}
