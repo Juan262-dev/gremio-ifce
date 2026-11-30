@@ -238,3 +238,20 @@ produção. O PR #38 já foi integrado à main; as alterações deste PR foram r
 evidência de código, não de implantação de produção. Não houve
 publicação de regras, Functions, migração, restauração ou liberação de
 uso estudantil por esta rodada.
+
+## Revisão de acessibilidade e inclusão
+
+Acesso às preferências antes do login, sem enviar dados ao Firebase:
+texto maior, contraste alto e movimento reduzido (inclusive preferência do
+sistema operacional). O Portal e o Painel usam a mesma configuração local.
+
+Garantias testáveis por código: rótulos para campos essenciais, status de
+erros, foco visível, atalho para entrada/conteúdo, diálogo com botões de
+estado, saída com Escape no diálogo nativo, ajustes opcionais e retorno ao
+padrão. Assets públicos de acessibilidade podem ser armazenados offline
+pelo Portal, sem dados pessoais em cache.
+
+**Pendente para homologação humana:** testes com NVDA, TalkBack e VoiceOver;
+uso por teclado sem mouse; zoom 200% e 400%; legendas, transcrições e
+audiodescrição reais de cada vídeo; avaliação com estudantes com deficiência
+e revisão WCAG 2.2. Não há alegação de certificação automática nem publicação.

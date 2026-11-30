@@ -93,8 +93,23 @@
           #bottom-nav button{font-size:10px}
         }
     </style>
+    <link rel="stylesheet" href="acessibilidade-ifce.css">
 </head>
 <body>
+<a class="ifce-pular" href="#painel-admin" onclick="return IFCEAcessibilidade.pular(event)">Pular para entrada ou conteúdo principal</a>
+
+<dialog id="ifce-a11y-dialog" class="ifce-a11y-dialog" aria-labelledby="ifce-a11y-titulo" aria-describedby="ifce-a11y-descricao">
+  <h2 id="ifce-a11y-titulo">Acessibilidade</h2>
+  <p id="ifce-a11y-descricao">Personalize a leitura e a navegação. As escolhas são guardadas somente neste dispositivo.</p>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="textoGrande" aria-pressed="false">Texto maior <span data-ifce-a11y-estado="textoGrande">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="altoContraste" aria-pressed="false">Alto contraste <span data-ifce-a11y-estado="altoContraste">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="reduzirMovimento" aria-pressed="false">Reduzir animações <span data-ifce-a11y-estado="reduzirMovimento">Desativado</span></button>
+  <p id="ifce-a11y-status" class="ifce-a11y-status" role="status" aria-live="polite"></p>
+  <div class="d-flex gap-2 flex-wrap mt-3">
+    <button type="button" class="btn btn-outline-success btn-sm" data-ifce-a11y-restaurar>Restaurar padrão</button>
+    <button type="button" class="btn btn-success btn-sm ms-auto" data-ifce-a11y-fechar>Concluir</button>
+  </div>
+</dialog>
 
     <nav class="navbar navbar-dark navbar-ifce mb-4 sticky-top">
         <div class="container d-flex justify-content-between align-items-center">
@@ -104,6 +119,7 @@
                 </button>
                 <span class="navbar-brand-chem m-0">🧪 IFCE | <span>PAINEL ADMIN</span></span>
             </div>
+            <button type="button" class="btn btn-outline-success btn-sm ifce-a11y-abrir" onclick="IFCEAcessibilidade.abrir(this)">Acessibilidade</button>
             <button id="btn-instalar-admin" onclick="instalarAdmin()" class="btn btn-outline-success btn-sm fw-bold" style="display:none;border-radius:8px;">📲 Instalar</button>
             <button id="btn-logout-admin" onclick="fazerLogoutAdmin()" class="btn btn-outline-danger btn-sm d-none fw-bold" style="border-radius: 8px;">Sair do Admin</button>
         </div>
@@ -154,13 +170,13 @@
                 <h4 class="fw-bold mt-2" style="color: var(--ifce-accent-green);">Acesso Restrito</h4>
                 <p class="small text-muted-custom">Gestão do Grêmio Estudantil IFCE</p>
             </div>
-            <div id="login-erro" class="alert alert-danger d-none p-2 small text-center" style="border-radius: 8px;"></div>
+            <div id="login-erro" role="alert" aria-live="assertive" class="alert alert-danger d-none p-2 small text-center" style="border-radius: 8px;"></div>
             <div class="mb-3">
-                <label class="form-label fw-bold">E-mail</label>
+                <label class="form-label fw-bold" for="admin-email">E-mail</label>
                 <input type="email" id="admin-email" class="form-control" placeholder="seu.email@ifce.edu.br" autocomplete="username">
             </div>
             <div class="mb-3">
-                <label class="form-label fw-bold">Senha</label>
+                <label class="form-label fw-bold" for="admin-senha">Senha</label>
                 <input type="password" id="admin-senha" class="form-control" placeholder="******" autocomplete="current-password">
             </div>
             <button onclick="fazerLoginAdmin()" class="btn btn-ifce w-100">Entrar</button>
@@ -168,7 +184,7 @@
     </div>
 
     <!-- PAINEL -->
-    <div class="container pb-5" id="painel-admin" style="max-width: 1080px;">
+    <div class="container pb-5" id="painel-admin" role="main" tabindex="-1" style="max-width: 1080px;">
         <div id="aviso-ti" class="alert alert-info fw-bold mb-3 py-2 d-none"></div>
         <div id="banner-preview" class="alert alert-warning d-none mb-3 py-2 justify-content-between align-items-center" style="position: sticky; top: 64px; z-index: 1020;">
             <span>👁️ Vendo como <strong id="preview-nome"></strong></span>
@@ -1606,6 +1622,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script src="acessibilidade-ifce.js"></script>
     <script src="admin-participacao-2027.js"></script>
     <script src="admin-auditoria-privacidade.js"></script>
     <script src="admin-backup-revisao.js"></script>

@@ -128,11 +128,27 @@ body{background-color:#f4f6f9}
   .slides-wrapper-chem,.chem-icon-box{transition:none!important;animation:none!important}
 }
 </style>
+<link rel="stylesheet" href="acessibilidade-ifce.css">
 </head>
 <body>
+<a class="ifce-pular" href="#portal-aluno" onclick="return IFCEAcessibilidade.pular(event)">Pular para entrada ou conteúdo principal</a>
+
+<dialog id="ifce-a11y-dialog" class="ifce-a11y-dialog" aria-labelledby="ifce-a11y-titulo" aria-describedby="ifce-a11y-descricao">
+  <h2 id="ifce-a11y-titulo">Acessibilidade</h2>
+  <p id="ifce-a11y-descricao">Personalize a leitura e a navegação. As escolhas são guardadas somente neste dispositivo.</p>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="textoGrande" aria-pressed="false">Texto maior <span data-ifce-a11y-estado="textoGrande">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="altoContraste" aria-pressed="false">Alto contraste <span data-ifce-a11y-estado="altoContraste">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="reduzirMovimento" aria-pressed="false">Reduzir animações <span data-ifce-a11y-estado="reduzirMovimento">Desativado</span></button>
+  <p id="ifce-a11y-status" class="ifce-a11y-status" role="status" aria-live="polite"></p>
+  <div class="d-flex gap-2 flex-wrap mt-3">
+    <button type="button" class="btn btn-outline-success btn-sm" data-ifce-a11y-restaurar>Restaurar padrão</button>
+    <button type="button" class="btn btn-success btn-sm ms-auto" data-ifce-a11y-fechar>Concluir</button>
+  </div>
+</dialog>
 
 <div id="screen-onboarding">
   <div class="top-logo-chem">🏫 GRÊMIO IFCE</div>
+  <button type="button" class="btn btn-outline-light btn-sm ifce-a11y-abrir" onclick="IFCEAcessibilidade.abrir(this)">Acessibilidade</button>
   <div class="slides-wrapper-chem" id="slidesWrapperChem">
     <div class="slide-chem">
       <div class="chem-icon-box">🤝</div>
@@ -148,7 +164,7 @@ body{background-color:#f4f6f9}
       <div class="login-card-chem">
         <h2>Entre no Portal</h2>
         <p>Use seu e-mail institucional para entrar no portal do <strong style="color:var(--ifce-accent-green)">Grêmio Estudantil IFCE</strong>.</p>
-        <div id="login-erro-aluno" class="alert alert-danger d-none p-2 small text-center mb-3"></div>
+        <div id="login-erro-aluno" role="alert" aria-live="assertive" class="alert alert-danger d-none p-2 small text-center mb-3"></div>
         <div class="input-group-chem"><label for="aluno-email-input">E-mail institucional</label><input type="email" id="aluno-email-input" placeholder="aluno@aluno.ifce.edu.br" autocomplete="username"></div>
         <div class="input-group-chem"><label for="aluno-senha-input">Senha</label><input type="password" id="aluno-senha-input" placeholder="******" autocomplete="current-password"></div>
         <button id="btn-login-aluno" onclick="fazerLoginAluno()" class="btn-green-chem">Acessar Portal</button>
@@ -156,10 +172,10 @@ body{background-color:#f4f6f9}
                     <p class="small text-center mt-2 mb-0" style="color:#a0b3a6;font-size:11px">Ao entrar ou criar conta, você concorda com a política de privacidade e os termos de uso (na seção Privacidade do portal). O portal guarda dados no seu aparelho para funcionar offline.</p>
                     <div id="cad-aluno" class="d-none mt-2">
                       <p class="small text-center mb-2" style="color:#a0b3a6">Use seu e-mail institucional (@aluno.ifce.edu.br). Após o envio, a gestão do Grêmio analisará o cadastro antes de liberar o acesso.</p>
-                      <input type="text" id="cad-nome" class="form-control form-control-sm mb-2" maxlength="80" placeholder="Nome completo">
-                      <input type="email" id="cad-email" class="form-control form-control-sm mb-2" maxlength="120" placeholder="seuemail@aluno.ifce.edu.br">
-                      <input type="password" id="cad-senha" class="form-control form-control-sm mb-2" maxlength="60" placeholder="Senha (mínimo 6 caracteres)">
-                      <input type="password" id="cad-senha2" class="form-control form-control-sm mb-2" maxlength="60" placeholder="Repita a senha">
+                      <input type="text" id="cad-nome" aria-label="Nome completo" class="form-control form-control-sm mb-2" maxlength="80" placeholder="Nome completo">
+                      <input type="email" id="cad-email" aria-label="E-mail institucional para cadastro" class="form-control form-control-sm mb-2" maxlength="120" placeholder="seuemail@aluno.ifce.edu.br">
+                      <input type="password" id="cad-senha" aria-label="Senha para cadastro" class="form-control form-control-sm mb-2" maxlength="60" placeholder="Senha (mínimo 6 caracteres)">
+                      <input type="password" id="cad-senha2" aria-label="Confirme a senha para cadastro" class="form-control form-control-sm mb-2" maxlength="60" placeholder="Repita a senha">
                       <button onclick="enviarCadastroAluno()" id="btn-cad-aluno" class="btn btn-sm btn-ifce w-100 fw-bold">Enviar cadastro</button>
                       <button onclick="document.getElementById('cad-aluno').classList.add('d-none')" class="btn btn-sm btn-link w-100 text-muted">Voltar ao login</button>
                     </div>
@@ -177,11 +193,11 @@ body{background-color:#f4f6f9}
 <nav class="navbar navbar-dark navbar-ifce mb-4 sticky-top">
   <div class="container d-flex justify-content-between align-items-center">
     <span class="navbar-brand fw-bold m-0">Portal do Aluno - Grêmio IFCE</span>
-    <div class="d-flex align-items-center gap-2"><button id="btn-instalar" onclick="instalarApp()" class="btn btn-outline-light btn-sm" style="display:none">📲 Instalar</button><button id="btn-logout-aluno" onclick="fazerLogoutAluno()" class="btn btn-outline-light btn-sm d-none">Sair</button><button id="btn-sino" type="button" onclick="alternarPainelNotif()" aria-label="Novidades" aria-expanded="false" aria-controls="painel-notif">🔔<span id="sino-badge">0</span></button></div>
+    <div class="d-flex align-items-center gap-2"><button type="button" class="btn btn-outline-light btn-sm ifce-a11y-abrir" aria-label="Opções de acessibilidade" title="Acessibilidade" onclick="IFCEAcessibilidade.abrir(this)">Aa</button><button id="btn-instalar" onclick="instalarApp()" class="btn btn-outline-light btn-sm" style="display:none">📲 Instalar</button><button id="btn-logout-aluno" onclick="fazerLogoutAluno()" class="btn btn-outline-light btn-sm d-none">Sair</button><button id="btn-sino" type="button" onclick="alternarPainelNotif()" aria-label="Novidades" aria-expanded="false" aria-controls="painel-notif">🔔<span id="sino-badge">0</span></button></div>
   </div>
 </nav>
 
-<div class="container pb-5" id="portal-aluno" style="max-width:800px">
+<div class="container pb-5" id="portal-aluno" role="main" tabindex="-1" style="max-width:800px">
   <div id="estado-conexao-portal" class="alert alert-warning small mb-3" role="status" aria-live="polite" hidden></div>
   <div id="banner-portal" class="alert alert-warning text-center fw-bold mb-3 py-2" style="display:none"></div>
   <div class="card card-custom p-3 mb-4 bg-success-subtle border-0">
@@ -502,7 +518,7 @@ body{background-color:#f4f6f9}
 
   <div id="sec-videos" class="card card-custom p-4 mb-4">
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">🎬 Vídeos de Aula Prática</h5>
-    <p class="text-muted small mb-3">Reveja as aulas práticas do laboratório quando quiser.</p>
+    <p class="text-muted small mb-3">Reveja as aulas práticas do laboratório quando quiser. Se o vídeo não tiver legendas, peça ao Grêmio uma alternativa em texto. As principais informações também ficam nos comunicados.</p>
     <div id="lista-videos-aluno"><p class="text-muted small">Carregando vídeos...</p></div>
   </div>
 
@@ -605,6 +621,7 @@ body{background-color:#f4f6f9}
 <script src="portal-navegacao.js"></script>
 <script src="portal-eventos-v2.js"></script>
 <script src="portal-experiencia-2027.js"></script>
+<script src="acessibilidade-ifce.js"></script>
 
 <script>
 const firebaseConfig = {

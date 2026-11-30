@@ -5,13 +5,14 @@ const CACHE_PREFIX = 'gremio-';
 const SCOPE = new URL(self.registration.scope);
 const JS_PUBLICOS = new Set([
   'laboratorio-quimica.js', 'laboratorio-avancado.js',
-  'portal-navegacao.js', 'portal-eventos-v2.js', 'portal-experiencia-2027.js', 'carteirinha-aluno.js'
+  'portal-navegacao.js', 'portal-eventos-v2.js', 'portal-experiencia-2027.js', 'acessibilidade-ifce.js', 'carteirinha-aluno.js'
 ]);
+const CSS_PUBLICOS = new Set(['acessibilidade-ifce.css']);
 function portalDocument(relativo) {
   return relativo === '' || relativo === 'index.html';
 }
 function arquivoPublico(relativo) {
-  return JS_PUBLICOS.has(relativo) ||
+  return JS_PUBLICOS.has(relativo) || CSS_PUBLICOS.has(relativo) ||
     relativo === 'manifest.webmanifest' ||
     /^icon-(?:192|512)\.png$/.test(relativo) ||
     /^imagens\/[a-zA-Z0-9_./-]+\.(?:png|jpg|jpeg|webp|svg)$/.test(relativo);

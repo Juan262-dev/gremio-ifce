@@ -73,3 +73,20 @@ créditos originais verificados localmente.
 
 **Nenhuma dessas verificações aprova a produção por conta própria.**
 Consulte `docs/homologacao/IFCE-PRE-LANCAMENTO-2027.md`.
+
+## Inclusão e acessibilidade
+
+O Portal do Aluno e o Painel Administrativo oferecem preferências opcionais
+de **texto maior, alto contraste e redução de animações**, acionadas por
+"Acessibilidade" mesmo antes do login. Os ajustes são locais ao navegador,
+sem cadastro de deficiência, sem envio ao Firebase e sem alterar permissões.
+
+Foram adicionados acesso por teclado ao conteúdo principal, foco evidente,
+rótulos acessíveis nos formulários e mensagens de erro anunciadas por leitores
+de tela. Há uma orientação sobre solicitar versões em texto para vídeos sem
+legendas. Isso **não garante legendas ou audiodescrição automaticamente**.
+
+O visual e as funções IFCE originais permanecem no modo padrão. Para homologar
+acessibilidade, ainda são necessários testes com leitores de tela, contraste,
+zoom a 200%/400%, navegação apenas por teclado, vídeos com legendas reais
+e participação de pessoas com diferentes necessidades.

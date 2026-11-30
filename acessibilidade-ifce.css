@@ -1,0 +1,79 @@
+/* Complementos de acessibilidade: só alteram a aparência quando solicitados.
+ * Identidade IFCE permanece padrão. Respeita preferência do sistema.
+ */
+.ifce-pular{
+  position:fixed;top:-120px;left:12px;z-index:100500;
+  background:#fff;color:#102a18;border:3px solid #102a18;border-radius:8px;
+  padding:10px 14px;font-weight:700;text-decoration:none;
+}
+.ifce-pular:focus-visible{top:12px;outline:3px solid #ffd600;outline-offset:2px}
+.ifce-a11y-abrir{white-space:nowrap;flex-shrink:0;font-weight:700}
+.ifce-a11y-dialog{
+  border:2px solid #2d8647;border-radius:14px;max-width:min(440px,calc(100vw - 24px));
+  width:100%;padding:20px;color:#172719;background:#fff;
+  box-shadow:0 12px 40px rgba(0,0,0,.35);
+}
+.ifce-a11y-dialog::backdrop{background:rgba(0,0,0,.8)}
+.ifce-a11y-dialog h2{font-size:1.4rem;font-weight:800;margin:0 0 8px;color:#124d2c}
+.ifce-a11y-dialog p{font-size:1rem}
+.ifce-a11y-opcao{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  width:100%;min-height:48px;text-align:left;margin:8px 0;
+  border:2px solid #275c37;border-radius:8px;padding:10px 12px;
+  background:#fff;color:#172719;font-weight:700;
+}
+.ifce-a11y-opcao[aria-pressed="true"]{background:#def6e2;border-color:#124d2c}
+.ifce-a11y-opcao span{font-weight:600;font-size:.85rem}
+.ifce-a11y-status{min-height:22px;font-size:.9rem;margin-top:12px}
+:is(button,a,input,textarea,select,summary,[role="button"],[tabindex]):focus-visible{
+  outline:3px solid #0466db!important;outline-offset:3px!important;
+}
+html.ifce-a11y-texto-grande{font-size:125%!important}
+html.ifce-a11y-texto-grande #screen-onboarding{overflow-y:auto!important;overflow-x:hidden!important}
+html.ifce-a11y-texto-grande #bottom-nav button{
+  font-size:.9rem!important;min-width:75px;white-space:normal
+}
+html.ifce-a11y-texto-grande #painel-admin,
+html.ifce-a11y-texto-grande #portal-aluno{overflow-wrap:anywhere}
+html.ifce-a11y-texto-grande :is(input,select,textarea,button){
+  line-height:1.4;min-height:44px
+}
+html.ifce-a11y-alto-contraste #portal-aluno{
+  background:#fff!important;color:#101510!important
+}
+html.ifce-a11y-alto-contraste #portal-aluno .card-custom{
+  background:#fff!important;color:#101510!important;
+  border:2px solid #1d271e!important;box-shadow:none!important
+}
+html.ifce-a11y-alto-contraste #portal-aluno .text-muted,
+html.ifce-a11y-alto-contraste #portal-aluno .text-muted-custom{color:#252c27!important}
+html.ifce-a11y-alto-contraste #portal-aluno .list-group-item{
+  background:#fff!important;color:#111!important;border:2px solid #292929!important
+}
+html.ifce-a11y-alto-contraste #painel-admin .card-custom,
+html.ifce-a11y-alto-contraste #tela-login-admin .card-custom{
+  background:#080c09!important;color:#fff!important;
+  border:2px solid #fff!important;box-shadow:none!important
+}
+html.ifce-a11y-alto-contraste #painel-admin .text-muted-custom,
+html.ifce-a11y-alto-contraste #tela-login-admin .text-muted-custom{color:#f5fff7!important}
+html.ifce-a11y-alto-contraste #painel-admin :is(input,select,textarea),
+html.ifce-a11y-alto-contraste #tela-login-admin :is(input,select,textarea){
+  border:2px solid #fff!important
+}
+html.ifce-a11y-alto-contraste :focus-visible{
+  outline:4px solid #ffd600!important;outline-offset:3px!important
+}
+@media(prefers-reduced-motion:reduce){
+  html:focus-within{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important;
+    scroll-behavior:auto!important}
+}
+html.ifce-a11y-reduzir-movimento:focus-within{scroll-behavior:auto!important}
+html.ifce-a11y-reduzir-movimento *,
+html.ifce-a11y-reduzir-movimento *::before,
+html.ifce-a11y-reduzir-movimento *::after{
+  animation-duration:.01ms!important;animation-iteration-count:1!important;
+  transition-duration:.01ms!important;scroll-behavior:auto!important
+}
