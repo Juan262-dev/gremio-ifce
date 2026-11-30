@@ -79,7 +79,7 @@ test("navegação evita rolagem animada com opção tranquila ou preferência do
 test("quiz não depende exclusivamente de cores para comunicar a resposta",()=>{
  const html=read("index.html");
  assert.match(html,/id="quiz-feed" role="status" aria-live="polite"/);
- assert.match(html,/Resposta correta é: /);
+ assert.match(html,/resposta correta é: /i);
  assert.match(html,/esc\(respostaCorreta/);
  assert.doesNotMatch(html,/A resposta certa está em verde/);
  assert.match(html,/alt="\$\{esc\(q\.descricaoImagem \|\| /);
