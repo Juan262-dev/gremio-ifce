@@ -107,7 +107,7 @@ test("modo tranquilo, leitura clara e toque maior preservam o conteúdo",()=>{
  const html=read("index.html");
  assert.match(html,/ifce-a11y-guia/);
  assert.match(html,/Como usar: 1\. Escolha uma área/);
- assert.match(html,/sem descrição textual disponível/);
+ assert.match(read("acessibilidade-ifce.js"),/não possui descrição textual revisada/);
  assert.match(html,/ifce-a11y-modo-tranquilo'\)\) return/);
  const admin=read("admin.html");
  assert.match(admin,/Para entrar: 1\. Digite seu e-mail/);
