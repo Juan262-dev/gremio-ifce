@@ -85,8 +85,9 @@ test('offline cacheia só arquivos públicos, sem administrar ou guardar parâme
  assert.equal((await env.dispatch('portal-eventos-v2.js','same-origin','POST')).intercepted,false);
  env.offline(true);
  assert.equal((await env.dispatch('portal-eventos-v2.js')).result.ok,true);
+ assert.equal((await env.dispatch('portal-experiencia-2027.js')).result.ok,true);
  assert.ok((await env.dispatch('carteirinha-aluno.js')).error);
- assert.equal(env.stored.size,2);
+ assert.equal(env.stored.size,3);
 });
 test('cache não armazena erros HTTP nem devolve HTML quando falta JavaScript',async()=>{
  const env=environment();
