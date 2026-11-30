@@ -111,7 +111,7 @@ test("busca da interface navega sem novas consultas ou persistência",()=>{
 test("UI do Painel filtra mês e nega leitura a cargos sem permissão",async()=>{
  const src=read("admin-08-resumo-abas.js");
  const begin=src.indexOf("async function carregarRelatorioParticipacao()");
- const end=src.indexOf("/* ================= RESUMO ================= */",begin);
+ const end=src.indexOf("async function carregarResumo()",begin);
  assert.ok(begin>=0&&end>begin);
  const elements={"relatorio-participacao-2027":{textContent:"",style:{}},
   "relatorio-eventos-mes":{value:"2026-12"}};
@@ -150,7 +150,7 @@ test("acessibilidade mantém controles de teclado, status e aparência IFCE",()=
    'id="busca-geral-aluno"','id="busca-geral-status"','id="busca-geral-mes"',
    "if (e.key === 'Escape')","PortalExperiencia2027.ativarTecla(e)",
    "guardaOperacoesAluno.executar('sugestao'","guardaOperacoesAluno.executar('reivindicacao'",
-   "guardaOperacoesAluno.executar('material:' + id)"])
+   "guardaOperacoesAluno.executar('material:' + id,"])
   assert.ok(html.includes(token),token);
  assert.match(adminHTML,/id="relatorio-participacao-2027"/);
  assert.match(adminHTML,/admin-participacao-2027\.js/);
