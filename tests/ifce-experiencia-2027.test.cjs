@@ -43,7 +43,7 @@ test("notificações de inscrição respeitam sessão e nunca revelam identifica
  ]);
  assert.deepEqual(situacoes.map(x=>x.alvo),["sec-eventos","sec-eventos"]);
  assert.match(situacoes[0].txt,/Inscrição confirmada/);
- assert.match(situacoes[1].txt,/lista de espera/);
+ assert.match(situacoes[1].txt,/Aguardando vaga/);
  assert.doesNotMatch(JSON.stringify(situacoes),/uid-privado|privado@example.org/);
  assert.deepEqual(portal.situacoesInscricoes(null),[]);
 });

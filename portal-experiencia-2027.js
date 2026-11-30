@@ -67,7 +67,7 @@
       if(!e||!e.minhaInscricao)return [];
       const estado=e.minhaInscricao.status;
       const rotulo=estado==="registered"?"Inscrição confirmada":
-        estado==="waitlisted"?"Na lista de espera":null;
+        estado==="waitlisted"?"Aguardando vaga":null;
       if(!rotulo)return [];
       return [{txt:rotulo+" — "+String(e.titulo||"Evento").slice(0,100),
         alvo:"sec-eventos",tipo:"situacao"}];

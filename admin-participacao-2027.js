@@ -11,7 +11,7 @@
   function calcular(eventos,mes="",hoje=""){
     if(!Array.isArray(eventos))throw Error("Lista inválida.");
     if(mes&&!/^\d{4}-\d{2}$/.test(mes))throw Error("Mês inválido.");
-    const r={eventos:0,confirmados:0,espera:0,proximos:0,
+    const r={eventos:0,confirmados:0,aguardando:0,proximos:0,
       inconsistentes:0,parcial:eventos.length>=250,
       criterio:"Contagens agregadas dos documentos de eventos v2; sem dados individuais."};
     for(const e of eventos){
@@ -27,7 +27,7 @@
       }
       r.eventos++;
       r.confirmados+=ok;
-      r.espera+=fila;
+      r.aguardando+=fila;
       if(data&&hoje&&data>=hoje)r.proximos++;
     }
     return r;

@@ -18,7 +18,7 @@ async function carregarRelatorioParticipacao() {
     const res = AdminParticipacao2027.calcular(snap.docs.map(d=>d.data()),mes,hoje);
     saida.textContent = 'Eventos válidos: ' + res.eventos +
       ' • Inscrições confirmadas: ' + res.confirmados +
-      ' • Lista de espera: ' + res.espera +
+      ' • Aguardando vaga: ' + res.aguardando +
       ' • Próximos eventos: ' + res.proximos +
       (res.inconsistentes ? ' • Contagens a revisar: ' + res.inconsistentes : '') +
       (res.parcial ? '\nAmostra parcial (limite de 250 registros), não interpretar como total geral.' : '') +
