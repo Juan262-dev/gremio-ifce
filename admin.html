@@ -93,8 +93,29 @@
           #bottom-nav button{font-size:10px}
         }
     </style>
+    <link rel="stylesheet" href="acessibilidade-ifce.css">
 </head>
 <body>
+<a class="ifce-pular" href="#painel-admin" onclick="return IFCEAcessibilidade.pular(event)">Pular para entrada ou conteúdo principal</a>
+
+<dialog id="ifce-a11y-dialog" class="ifce-a11y-dialog" aria-labelledby="ifce-a11y-titulo" aria-describedby="ifce-a11y-descricao">
+  <h2 id="ifce-a11y-titulo">Acessibilidade</h2>
+  <p id="ifce-a11y-descricao">Personalize a leitura e a navegação. As escolhas são guardadas somente neste dispositivo.</p>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="textoGrande" aria-pressed="false">Texto maior <span data-ifce-a11y-estado="textoGrande">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="altoContraste" aria-pressed="false">Alto contraste <span data-ifce-a11y-estado="altoContraste">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="reduzirMovimento" aria-pressed="false">Reduzir animações <span data-ifce-a11y-estado="reduzirMovimento">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="leituraClara" aria-pressed="false">Leitura clara e espaçada <span data-ifce-a11y-estado="leituraClara">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="modoTranquilo" aria-pressed="false">Modo tranquilo, sem estímulos e gestos inesperados <span data-ifce-a11y-estado="modoTranquilo">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="alvosMaiores" aria-pressed="false">Botões e áreas de toque maiores <span data-ifce-a11y-estado="alvosMaiores">Desativado</span></button>
+  <p class="small mb-1">As opções podem ser combinadas. Leitores de tela como TalkBack, VoiceOver e NVDA funcionam pelo próprio aparelho; não é preciso informar deficiência ou ativar um perfil especial.</p>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="semCronometro" aria-pressed="false">Exercícios sem cronômetro <span data-ifce-a11y-estado="semCronometro">Desativado</span></button>
+  <p class="small">Esta opção vale para o quiz de estudo, não altera votações ou prazos oficiais.</p>
+  <p id="ifce-a11y-status" class="ifce-a11y-status" role="status" aria-live="polite"></p>
+  <div class="d-flex gap-2 flex-wrap mt-3">
+    <button type="button" class="btn btn-outline-success btn-sm" data-ifce-a11y-restaurar>Restaurar padrão</button>
+    <button type="button" class="btn btn-success btn-sm ms-auto" data-ifce-a11y-fechar>Concluir</button>
+  </div>
+</dialog>
 
     <nav class="navbar navbar-dark navbar-ifce mb-4 sticky-top">
         <div class="container d-flex justify-content-between align-items-center">
@@ -104,6 +125,7 @@
                 </button>
                 <span class="navbar-brand-chem m-0">🧪 IFCE | <span>PAINEL ADMIN</span></span>
             </div>
+            <button type="button" class="btn btn-outline-success btn-sm ifce-a11y-abrir" onclick="IFCEAcessibilidade.abrir(this)">Acessibilidade</button>
             <button id="btn-instalar-admin" onclick="instalarAdmin()" class="btn btn-outline-success btn-sm fw-bold" style="display:none;border-radius:8px;">📲 Instalar</button>
             <button id="btn-logout-admin" onclick="fazerLogoutAdmin()" class="btn btn-outline-danger btn-sm d-none fw-bold" style="border-radius: 8px;">Sair do Admin</button>
         </div>
@@ -148,19 +170,20 @@
 
     <!-- LOGIN (somente e-mail + senha) -->
     <div class="container" id="tela-login-admin" style="max-width: 420px; margin-top: 40px;">
+        <p class="ifce-a11y-guia" role="note">Para entrar: 1. Digite seu e-mail. 2. Digite sua senha. 3. Pressione “Entrar”. O acesso continua restrito à equipe autorizada.</p>
         <div class="card card-custom p-4">
             <div class="text-center mb-3">
                 <span style="font-size: 3rem;">🔬</span>
                 <h4 class="fw-bold mt-2" style="color: var(--ifce-accent-green);">Acesso Restrito</h4>
                 <p class="small text-muted-custom">Gestão do Grêmio Estudantil IFCE</p>
             </div>
-            <div id="login-erro" class="alert alert-danger d-none p-2 small text-center" style="border-radius: 8px;"></div>
+            <div id="login-erro" role="alert" aria-live="assertive" class="alert alert-danger d-none p-2 small text-center" style="border-radius: 8px;"></div>
             <div class="mb-3">
-                <label class="form-label fw-bold">E-mail</label>
+                <label class="form-label fw-bold" for="admin-email">E-mail</label>
                 <input type="email" id="admin-email" class="form-control" placeholder="seu.email@ifce.edu.br" autocomplete="username">
             </div>
             <div class="mb-3">
-                <label class="form-label fw-bold">Senha</label>
+                <label class="form-label fw-bold" for="admin-senha">Senha</label>
                 <input type="password" id="admin-senha" class="form-control" placeholder="******" autocomplete="current-password">
             </div>
             <button onclick="fazerLoginAdmin()" class="btn btn-ifce w-100">Entrar</button>
@@ -168,7 +191,8 @@
     </div>
 
     <!-- PAINEL -->
-    <div class="container pb-5" id="painel-admin" style="max-width: 1080px;">
+    <div class="container pb-5" id="painel-admin" role="main" tabindex="-1" style="max-width: 1080px;">
+        <p class="ifce-a11y-guia" role="note">Como usar o Painel: 1. Abra o menu. 2. Escolha uma ferramenta. 3. Confira os dados antes de confirmar alterações. Se tiver dúvida, consulte a ajuda disponível no Painel.</p>
         <div id="aviso-ti" class="alert alert-info fw-bold mb-3 py-2 d-none"></div>
         <div id="banner-preview" class="alert alert-warning d-none mb-3 py-2 justify-content-between align-items-center" style="position: sticky; top: 64px; z-index: 1020;">
             <span>👁️ Vendo como <strong id="preview-nome"></strong></span>
@@ -691,10 +715,18 @@
                     <div class="col-md-6"><input type="text" id="q-alt1" class="form-control" maxlength="200" placeholder="Alternativa B"></div>
                     <div class="col-md-6"><input type="text" id="q-alt2" class="form-control" maxlength="200" placeholder="Alternativa C"></div>
                     <div class="col-md-6"><input type="text" id="q-alt3" class="form-control" maxlength="200" placeholder="Alternativa D"></div>
-                    <div class="col-12"><input type="text" id="q-img" class="form-control" maxlength="300" placeholder="Imagem (opcional): link https://... ou caminho imagens/arquivo.png"></div>
+                    <div class="col-12"><label class="form-label" for="q-img">Imagem (opcional)</label><input type="text" id="q-img" class="form-control" maxlength="300" placeholder="Imagem (opcional): link https://... ou caminho imagens/arquivo.png"></div>
+                    <div class="col-12"><label class="form-label" for="q-desc-img">Descrição acessível da imagem (obrigatória quando há imagem)</label>
+                      <textarea id="q-desc-img" class="form-control" rows="3" maxlength="240" placeholder="Descreva os elementos e os dados importantes da imagem, sem revelar a resposta."></textarea>
+                      <p class="small text-muted-custom">Será incluída no enunciado para leitura por voz, linha Braille e leitura em texto. Não escreva a alternativa correta aqui.</p></div>
                     <div class="col-12"><textarea id="q-expl" class="form-control" rows="2" maxlength="600" placeholder="Explicação (aparece para o aluno depois de responder)"></textarea></div>
                 </div>
                 <button onclick="criarQuestao()" class="btn btn-ifce mb-3">Publicar questão</button>
+                <section aria-label="Verificação de descrições das questões">
+                    <h6 class="fw-bold mt-2">Conferência de acessibilidade das questões</h6>
+                    <p class="small text-muted-custom">As imagens precisam de descrições que transmitam os dados relevantes sem revelar a resposta.</p>
+                    <p id="a11y-auditoria-questoes" class="small text-muted-custom" role="status" aria-live="polite">Carregando verificação...</p>
+                </section>
                 <div id="lista-questoes-admin"><p class="text-muted-custom small">Carregando...</p></div>
             </div>
 
@@ -781,12 +813,21 @@
                 <h5 class="card-title-chem mb-2">Vídeos de Aula Prática</h5>
                 <p class="text-muted-custom small mb-2">Grátis e sem limite de tamanho: <strong>1)</strong> envie o vídeo pelo app do YouTube (toque no "+", "Enviar vídeo") e em "Visibilidade" escolha <strong>Não listado</strong>; <strong>2)</strong> copie o link e cole aqui. O vídeo toca dentro do portal dos alunos. Também funciona com link do Google Drive (compartilhado como "qualquer pessoa com o link").</p>
                 <div class="row g-2 mb-3">
-                    <div class="col-12"><label class="form-label fw-bold">Título</label><input type="text" id="vid-titulo" class="form-control" maxlength="120" placeholder="Ex: Titulação ácido-base"></div>
-                    <div class="col-12"><label class="form-label fw-bold">Link do vídeo (YouTube ou Drive)</label><input type="url" id="vid-link" class="form-control" placeholder="https://youtu.be/..."></div>
-                    <div class="col-12"><label class="form-label fw-bold">Descrição (opcional)</label><textarea id="vid-desc" class="form-control" rows="2" maxlength="500"></textarea></div>
+                    <div class="col-12"><label class="form-label fw-bold">Título</label><input type="text" id="vid-titulo" aria-label="Título do vídeo" class="form-control" maxlength="120" placeholder="Ex: Titulação ácido-base"></div>
+                    <div class="col-12"><label class="form-label fw-bold">Link do vídeo (YouTube ou Drive)</label><input type="url" id="vid-link" aria-label="Endereço do vídeo" class="form-control" placeholder="https://youtu.be/..."></div>
+                    <div class="col-12"><label class="form-label fw-bold" for="vid-desc">Descrição (opcional)</label><textarea id="vid-desc" aria-label="Descrição curta do vídeo" class="form-control" rows="2" maxlength="500"></textarea></div>
+                    <div class="col-12"><label class="form-label fw-bold" for="vid-transcricao">Transcrição textual revisada (obrigatória para novos vídeos)</label><textarea id="vid-transcricao" class="form-control" rows="5" maxlength="10000" placeholder="Descreva o áudio, os passos realizados e o que aparece de essencial na tela."></textarea></div>
+                    <div class="col-12"><label class="form-label fw-bold" for="vid-audiodescricao">Audiodescrição textual (opcional)</label><textarea id="vid-audiodescricao" class="form-control" rows="3" maxlength="4000" placeholder="Descreva as ações e elementos visuais relevantes."></textarea></div>
+                    <div class="col-12"><label class="form-label fw-bold" for="vid-libras">Versão em Libras (link do YouTube ou Drive, se houver)</label><input type="url" id="vid-libras" class="form-control" maxlength="400" placeholder="https://youtu.be/..."></div>
+                    <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="vid-legendas-ok"><label class="form-check-label" for="vid-legendas-ok">Confirmei manualmente que as legendas estão corretas e sincronizadas</label></div></div>
                 </div>
                 <button onclick="publicarVideo()" class="btn btn-ifce">Publicar vídeo</button>
                 <hr style="border-color: var(--ifce-card-border);" class="my-4">
+                <section aria-label="Verificação de acessibilidade dos vídeos" class="mb-3">
+                    <h6 class="fw-bold">Conferência dos vídeos publicados</h6>
+                    <p class="small text-muted-custom">Contagem de pendências dos registros já carregados neste módulo. O sistema não certifica legendas, Libras ou audiodescrição.</p>
+                    <p id="a11y-auditoria-videos" class="small text-muted-custom" role="status" aria-live="polite">Carregando verificação...</p>
+                </section>
                 <div id="lista-videos-admin"><p class="text-muted-custom small">Carregando...</p></div>
             </div>
 
@@ -1606,6 +1647,8 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script src="acessibilidade-ifce.js"></script>
+    <script src="admin-qualidade-acessibilidade.js"></script>
     <script src="admin-participacao-2027.js"></script>
     <script src="admin-auditoria-privacidade.js"></script>
     <script src="admin-backup-revisao.js"></script>

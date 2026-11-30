@@ -178,14 +178,31 @@
       b.hidden = !estaDisponivel(b.dataset.portalAlvo);
     });
   }
+  function tipoDeRolagem() {
+    const doc=typeof document!=="undefined"?document:null;
+    const html=doc&&doc.documentElement;
+    const escolha=html&&html.classList&&
+      (html.classList.contains("ifce-a11y-reduzir-movimento") ||
+       html.classList.contains("ifce-a11y-modo-tranquilo"));
+    const sistema=typeof matchMedia==="function" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return escolha||sistema?"auto":"smooth";
+  }
+  function anunciarArea(grupo) {
+    const status=typeof document!=="undefined"&&
+      document.getElementById("ifce-a11y-navegacao-status");
+    if(status)status.textContent="Área selecionada: "+GRUPOS[grupo].nome+
+      ". Escolha uma ferramenta da área.";
+  }
   function abrir(grupo, alvo, rolar) {
     if (!GRUPOS[grupo]) return false;
     grupoAtual = grupo;
     secaoAtual = alvo && GRUPOS[grupo].secoes.includes(alvo) && estaDisponivel(alvo) ? alvo : null;
     atualizarInterface();
+    anunciarArea(grupo);
     if (rolar) {
       const painel = document.getElementById("portal-app-painel");
-      if (painel && painel.scrollIntoView) painel.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (painel && painel.scrollIntoView) painel.scrollIntoView({ behavior: tipoDeRolagem(), block: "start" });
     }
     return true;
   }
@@ -194,7 +211,7 @@
     if (!grupo || !estaDisponivel(id)) return false;
     abrir(grupo, id, false);
     const el = document.getElementById(id);
-    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: tipoDeRolagem(), block: "start" });
     return true;
   }
   function atualizarRecursos(novos) {
