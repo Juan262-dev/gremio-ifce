@@ -792,6 +792,14 @@ auth.onAuthStateChanged(async user => {
   if (user && cadastrandoAluno) return;
   if (!user) {
     usuarioAtual = null;
+    // Limpa conteúdo da sessão anterior, inclusive situação de inscrições.
+    Object.keys(novidades).forEach(k => novidades[k] = []);
+    buscaMateriaisCache = [];
+    guardaOperacoesAluno.limpar();
+    document.getElementById('lista-notif').replaceChildren();
+    document.getElementById('sino-badge').style.display = 'none';
+    document.getElementById('painel-notif').style.display = 'none';
+    document.getElementById('btn-sino').setAttribute('aria-expanded','false');
     limparListeners();
     document.getElementById('screen-onboarding').style.display = 'flex';
     document.getElementById('portal-aluno').style.display = 'none';

@@ -153,6 +153,9 @@ test("acessibilidade mantém controles de teclado, status e aparência IFCE",()=
   assert.ok(html.includes(token),token);
  assert.match(adminHTML,/id="relatorio-participacao-2027"/);
  assert.match(adminHTML,/admin-participacao-2027\.js/);
+ assert.match(html,/Object.keys\(novidades\).forEach\(k => novidades\[k\] = \[\]\)/);
+ assert.match(html,/document.getElementById\('lista-notif'\).replaceChildren\(\)/);
+ assert.match(read("sw.js"),/portal-experiencia-2027\.js/);
  assert.match(html,/navbar-ifce/);
  assert.match(html,/portal-navegacao\.js/);
  assert.match(html,/portal-eventos-v2\.js/);

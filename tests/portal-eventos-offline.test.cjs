@@ -77,6 +77,7 @@ test('offline cacheia só arquivos públicos, sem administrar ou guardar parâme
  const env=environment();
  assert.equal((await env.dispatch('index.html','navigate')).intercepted,true);
  assert.equal((await env.dispatch('portal-eventos-v2.js')).intercepted,true);
+ assert.equal((await env.dispatch('portal-experiencia-2027.js')).intercepted,true);
  assert.equal((await env.dispatch('admin.html','navigate')).intercepted,false);
  assert.equal((await env.dispatch('admin-01-base-login.js')).intercepted,false);
  assert.equal((await env.dispatch('index.html?token=privado','navigate')).intercepted,false);
