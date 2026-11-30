@@ -195,3 +195,34 @@ html.ifce-a11y-leitura-clara .ifce-caa-frases button{
   }
   :focus-visible{outline:3px solid Highlight!important}
 }
+
+
+/* Aplicativo utilizável em telas estreitas, zoom alto e com controles assistivos. */
+.ifce-a11y-dialog{
+  max-height:calc(100dvh - 24px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.ifce-video-conteudo{min-width:0;max-width:100%}
+.ifce-video-conteudo iframe{max-width:100%}
+html.ifce-a11y-texto-grande .ifce-a11y-dialog,
+html.ifce-a11y-leitura-clara .ifce-a11y-dialog{
+  line-height:1.6;
+}
+@media(max-width:360px), (max-height:550px){
+  #screen-onboarding{
+    overflow-y:auto!important;overflow-x:hidden!important;
+    justify-content:flex-start!important;
+  }
+  #screen-onboarding .slides-wrapper-chem{min-height:380px;flex:1 0 auto}
+  .navbar-ifce .container{gap:8px;flex-wrap:wrap}
+  .ifce-a11y-dialog{padding:12px}
+  #portal-aluno,#painel-admin{min-width:0!important}
+  .card-custom{overflow-wrap:anywhere}
+  .ifce-caa-frases button{flex:1 1 100%}
+  #bottom-nav button{min-width:70px;padding:9px 4px}
+}
+@media(prefers-contrast:more){
+  .ifce-a11y-dialog{border:3px solid currentColor}
+  .ifce-a11y-opcao{border-width:3px}
+}

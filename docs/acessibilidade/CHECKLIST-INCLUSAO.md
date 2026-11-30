@@ -82,3 +82,13 @@ A aprovação de testes automáticos do GitHub ou Firebase Emulator **não certi
 Os campos adicionais de `videos` são admitidos pela permissão existente
 de Marketing; questões usam o campo `enunciado` já previsto nas regras.
 **Não foram alteradas regras, índices nem dados em produção.**
+
+## Auditoria administrativa no código
+
+Os cartões de Vídeos e Banco de questões exibem **apenas números** de
+pendências, aproveitando os documentos já carregados e respeitando as
+permissões existentes. O limite de 50 vídeos e 200 questões é sinalizado
+como amostra parcial. O resultado não garante legendas sincronizadas,
+Libras correto, descrição adequada nem ausência de flashes. Fazer revisão
+humana dos documentos e testar zoom 200–400% no celular, inclusive com teclado,
+leitor de tela e acionadores adaptados.

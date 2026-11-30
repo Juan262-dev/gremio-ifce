@@ -327,10 +327,11 @@ body{background-color:#f4f6f9}
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">📚 Estudos</h5>
     <p class="text-muted small mb-3">Materiais para estudar para as provas: resumos, listas de exercícios, provas antigas e vídeos.</p>
     <div id="lista-provas-aluno" class="mb-3"></div>
+    <p class="small text-muted">Arquivos externos podem não ter acessibilidade suficiente. Se precisar de versão em texto, legenda, descrição de imagem ou formato acessível, use a seção Ajuda.</p>
     <div class="row g-2 mb-3">
-      <div class="col-6"><select id="est-disc" class="form-select form-select-sm" onchange="renderEstudos()"><option value="">Todas as disciplinas</option></select></div>
-      <div class="col-6"><select id="est-tipo" class="form-select form-select-sm" onchange="renderEstudos()"><option value="">Todos os tipos</option><option>Resumo</option><option>Lista de exercícios</option><option>Prova antiga</option><option>Vídeo</option><option>Link</option></select></div>
-      <div class="col-12"><input type="search" id="est-busca" class="form-control form-control-sm" placeholder="🔍 Buscar material..." oninput="renderEstudos()"></div>
+      <div class="col-6"><label class="visually-hidden" for="est-disc">Filtrar por disciplina</label><select id="est-disc" class="form-select form-select-sm" onchange="renderEstudos()"><option value="">Todas as disciplinas</option></select></div>
+      <div class="col-6"><label class="visually-hidden" for="est-tipo">Filtrar por tipo de material</label><select id="est-tipo" class="form-select form-select-sm" onchange="renderEstudos()"><option value="">Todos os tipos</option><option>Resumo</option><option>Lista de exercícios</option><option>Prova antiga</option><option>Vídeo</option><option>Link</option></select></div>
+      <div class="col-12"><label class="visually-hidden" for="est-busca">Buscar material pelo título, disciplina ou descrição</label><input type="search" id="est-busca" class="form-control form-control-sm" placeholder="🔍 Buscar material..." oninput="renderEstudos()"></div>
     </div>
     <div id="lista-estudos-aluno"><p class="text-muted small">Carregando materiais...</p></div>
   </div>
@@ -1275,8 +1276,9 @@ function renderEstudos() {
         <span class="badge ${cor[e.tipo] || 'bg-secondary'} ms-2" style="white-space:nowrap">${esc(e.tipo || 'Link')}</span>
       </div>
       ${e.descricao ? `<p class="mb-2 small text-dark" style="white-space:pre-wrap">${esc(e.descricao)}</p>` : ''}
-      ${ok ? playerHTML(e.link) : ''}
-      ${ok ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ifce fw-bold mt-2">Abrir material ↗</a>` : ''}
+      ${ok ? playerHTML(e.link,e.titulo) : ''}
+      ${!e.descricao ? '<p class="small text-muted mb-1">Descrição do material não informada. Solicite uma alternativa acessível se precisar.</p>' : ''}
+      ${ok ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir material: ${esc(e.titulo)} (nova aba)" class="btn btn-sm btn-ifce fw-bold mt-2">Abrir material (nova aba)</a>` : ''}
     </div>`;
   };
   const ord = [...lista].sort((a, b) => (a.disciplina || 'Sem disciplina').localeCompare(b.disciplina || 'Sem disciplina') || ordem.indexOf(a.tipo) - ordem.indexOf(b.tipo));
@@ -1300,7 +1302,7 @@ function playerHTML(url,titulo) {
     data-ifce-abrir-video="${esc(url)}" data-ifce-titulo-video="${esc(titulo || 'Aula prática')}">▶ Reproduzir vídeo: ${esc(titulo || 'Aula prática')}.
     Pode conter luzes e movimento.</button></div>`;
 }
-document.getElementById('lista-videos-aluno').addEventListener('click', evento => {
+['lista-videos-aluno','lista-estudos-aluno'].forEach(id => document.getElementById(id).addEventListener('click', evento => {
   const botao = evento.target.closest('[data-ifce-abrir-video]');
   if (!botao) return;
   const e = embedDe(botao.dataset.ifceAbrirVideo || '');
@@ -1313,7 +1315,7 @@ document.getElementById('lista-videos-aluno').addEventListener('click', evento =
   quadro.allowFullscreen = true;
   quadro.referrerPolicy = 'strict-origin-when-cross-origin';
   area.replaceChildren(quadro);
-});
+}));
 function carregarVideos() {
   lista('lista-videos-aluno', db.collection('videos').orderBy('criadoEm', 'desc'), 'Nenhum vídeo publicado por enquanto. As aulas práticas aparecem aqui.', v => `
     <div class="list-group-item">

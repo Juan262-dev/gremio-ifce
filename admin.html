@@ -722,6 +722,11 @@
                     <div class="col-12"><textarea id="q-expl" class="form-control" rows="2" maxlength="600" placeholder="Explicação (aparece para o aluno depois de responder)"></textarea></div>
                 </div>
                 <button onclick="criarQuestao()" class="btn btn-ifce mb-3">Publicar questão</button>
+                <section aria-label="Verificação de descrições das questões">
+                    <h6 class="fw-bold mt-2">Conferência de acessibilidade das questões</h6>
+                    <p class="small text-muted-custom">As imagens precisam de descrições que transmitam os dados relevantes sem revelar a resposta.</p>
+                    <p id="a11y-auditoria-questoes" class="small text-muted-custom" role="status" aria-live="polite">Carregando verificação...</p>
+                </section>
                 <div id="lista-questoes-admin"><p class="text-muted-custom small">Carregando...</p></div>
             </div>
 
@@ -818,6 +823,11 @@
                 </div>
                 <button onclick="publicarVideo()" class="btn btn-ifce">Publicar vídeo</button>
                 <hr style="border-color: var(--ifce-card-border);" class="my-4">
+                <section aria-label="Verificação de acessibilidade dos vídeos" class="mb-3">
+                    <h6 class="fw-bold">Conferência dos vídeos publicados</h6>
+                    <p class="small text-muted-custom">Contagem de pendências dos registros já carregados neste módulo. O sistema não certifica legendas, Libras ou audiodescrição.</p>
+                    <p id="a11y-auditoria-videos" class="small text-muted-custom" role="status" aria-live="polite">Carregando verificação...</p>
+                </section>
                 <div id="lista-videos-admin"><p class="text-muted-custom small">Carregando...</p></div>
             </div>
 
@@ -1638,6 +1648,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="acessibilidade-ifce.js"></script>
+    <script src="admin-qualidade-acessibilidade.js"></script>
     <script src="admin-participacao-2027.js"></script>
     <script src="admin-auditoria-privacidade.js"></script>
     <script src="admin-backup-revisao.js"></script>

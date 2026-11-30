@@ -113,3 +113,14 @@ audiodescrição ou transcrição automática: são conteúdos/tecnologias
 assistivas que exigem **produção, validação humana e testes em equipamentos
 reais**. As adaptações do navegador podem auxiliar, mas não substituem
 compatibilidade plena com dispositivos externos.
+
+## Revisão de materiais acessíveis (PR #40)
+
+Os módulos já autorizados de Marketing (vídeos) e Presidência (questões)
+agora exibem contagens de pendências de acessibilidade calculadas nos próprios
+resultados carregados, **sem novas consultas**, IDs ou dados pessoais.
+Os vídeos são uma amostra de até 50 e as questões, de até 200 documentos,
+conforme o limite já usado. Legendas, Libras e audiodescrição só podem ser
+validadas por revisão humana. O Portal também identifica arquivos externos
+com nome específico para leitores de tela, utiliza o botão de reprodução
+manual nos vídeos da área Estudos e melhora zoom e telas pequenas.

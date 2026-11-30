@@ -675,6 +675,8 @@
         function carregarVideos() {
             ouvir(db.collection('videos').orderBy('criadoEm', 'desc').limit(50), snap => {
                 const c = document.getElementById('lista-videos-admin');
+                AdminQualidadeA11y.exibir(document,'a11y-auditoria-videos','videos',
+                    snap.docs.map(d=>d.data()));
                 if (snap.empty) { c.innerHTML = '<p class="text-muted-custom small mb-0">Nenhum vídeo publicado ainda.</p>'; return; }
                 c.innerHTML = '<div class="list-group">' + snap.docs.map(d => {
                     const v = d.data();
@@ -1000,6 +1002,7 @@
             ouvir(db.collection('questoes').orderBy('criadoEm', 'desc').limit(200), snap => {
                 const c = document.getElementById('lista-questoes-admin');
                 cacheQuestoes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                AdminQualidadeA11y.exibir(document,'a11y-auditoria-questoes','questoes',cacheQuestoes);
                 document.getElementById('q-disc-lista').innerHTML = [...new Set(cacheQuestoes.map(q => q.disciplina).filter(Boolean))].sort().map(d => `<option value="${esc(d)}">`).join('');
                 if (!cacheQuestoes.length) { c.innerHTML = '<p class="text-muted-custom small mb-0">Nenhuma questão ainda. Cadastre a primeira acima; ela aparece no quiz do portal.</p>'; return; }
                 c.innerHTML = '<div class="list-group">' + cacheQuestoes.map(q => `
