@@ -90,3 +90,26 @@ O visual e as funções IFCE originais permanecem no modo padrão. Para homologa
 acessibilidade, ainda são necessários testes com leitores de tela, contraste,
 zoom a 200%/400%, navegação apenas por teclado, vídeos com legendas reais
 e participação de pessoas com diferentes necessidades.
+
+## Inclusão: alternativas de participação e materiais acessíveis
+
+Além das opções de alto contraste, leitura espaçada e modo tranquilo, o
+**Portal e Painel** oferecem configuração de **quiz de estudo sem cronômetro**
+(não altera votação), frases opcionais de **comunicação alternativa (CAA)**
+para compor pedidos e sugestões sem precisar falar, e orientações sem
+diagnósticos obrigatórios.
+
+Para **novos vídeos**, a equipe de Marketing informa uma transcrição textual
+revisada; pode também registrar uma descrição de informações visuais, um
+link validado para versão em Libras e confirmação manual das legendas. Vídeos
+já antigos permanecem, mas têm pendências explicitadas para revisão. Nenhum
+vídeo externo começa a carregar antes do estudante escolher reproduzir,
+reduzindo estímulos inesperados. Novas questões com imagem precisam de
+descrição escrita no **enunciado** para manter o esquema do Firestore atual.
+
+Não foi implementado reconhecimento automático de Libras, leitura em voz
+sintética obrigatória, tradução de legendas, controle de linha Braille,
+audiodescrição ou transcrição automática: são conteúdos/tecnologias
+assistivas que exigem **produção, validação humana e testes em equipamentos
+reais**. As adaptações do navegador podem auxiliar, mas não substituem
+compatibilidade plena com dispositivos externos.

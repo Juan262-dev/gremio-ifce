@@ -7,17 +7,17 @@ const vm=require("node:vm");
 const path=require("node:path");
 const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8");
 const modulo=require("../acessibilidade-ifce.js");
-test("seis preferências de uso, sem exigir diagnóstico ou expor dados pessoais",()=>{
+test("sete preferências de uso, sem exigir diagnóstico ou expor dados pessoais",()=>{
  assert.deepEqual(Object.keys(modulo.OPCOES),[
   "textoGrande","altoContraste","reduzirMovimento",
-  "leituraClara","modoTranquilo","alvosMaiores"
+  "leituraClara","modoTranquilo","alvosMaiores","semCronometro"
  ]);
  const salvo=modulo.validar({textoGrande:true,modoTranquilo:true,
   alvosMaiores:true,diagnostico:"não deve existir",email:"privado@exemplo.org"});
  assert.equal(salvo.textoGrande,true);
  assert.equal(salvo.modoTranquilo,true);
  assert.equal(salvo.alvosMaiores,true);
- assert.equal(Object.keys(salvo).length,6);
+ assert.equal(Object.keys(salvo).length,7);
  assert.doesNotMatch(JSON.stringify(salvo),/diagnostico|privado@exemplo.org/);
  assert.equal(Object.values(modulo.PADRAO).every(x=>x===false),true);
 });
@@ -82,8 +82,9 @@ test("quiz não depende exclusivamente de cores para comunicar a resposta",()=>{
  assert.match(html,/resposta correta é: /i);
  assert.match(html,/esc\(respostaCorreta/);
  assert.doesNotMatch(html,/A resposta certa está em verde/);
- assert.match(html,/alt="\$\{esc\(q\.descricaoImagem \|\| /);
- assert.match(html,/<iframe title="Vídeo: \$\{esc\(titulo \|\|/);
+ assert.match(html,/IFCEAcessibilidade\.descricaoDaQuestao\(q\)/);
+ assert.match(html,/data-ifce-abrir-video/);
+ assert.match(html,/quadro\.title = 'Vídeo: '/);
  assert.match(html,/playerHTML\(v\.url,v\.titulo\)/);
 });
 test("notificações não anunciam uma lista inteira a cada atualização",()=>{

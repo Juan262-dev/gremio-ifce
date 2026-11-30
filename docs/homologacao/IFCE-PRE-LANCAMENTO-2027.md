@@ -269,3 +269,20 @@ Consulte `docs/acessibilidade/CHECKLIST-INCLUSAO.md` para os grupos de
 necessidades contemplados, limitações e testes manuais ainda pendentes.
 Nenhuma adequação garante, sozinha, atendimento integral a todas as
 deficiências. Não há coleta de diagnósticos nem mudança de regras do Firebase.
+
+## Ampliação adicional de acessibilidade — materiais e comunicação (PR #40)
+
+Cadastro de novos vídeos exige transcrição escrita e aceita legendas
+revisadas, descrição textual de imagens/ações e link de vídeo em Libras
+validado; o Portal oferece alternativas escritas, só inicia vídeos após
+clique e sinaliza pendências dos vídeos antigos. Enunciados de novas
+questões com imagem devem incluir descrição textual **sem revelar
+resposta**. Suporte e sugestões têm frases de CAA editáveis e nenhum
+envio automático. Quiz educacional admite retirar cronômetro quando
+escolhido nas preferências, sem afetar eleições ou regras de inscrição.
+
+Checklist de riscos e validações em
+`docs/acessibilidade/CHECKLIST-INCLUSAO.md`. Exige revisão de conteúdo
+por pessoas e testes com leitores de tela, tecnologia Braille e
+dispositivos alternativos. **Não há certificação ou homologação real
+automática.**

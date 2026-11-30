@@ -43,7 +43,7 @@ function fakeDoc(){
  };
  return {doc,classes,labels,state,dialog,elems,listeners,element};
 }
-test("preferências só admitem seis booleanos e ficam locais ao navegador",()=>{
+test("preferências só admitem sete booleanos e ficam locais ao navegador",()=>{
  const db=storage();
  assert.deepEqual(a11y.carregar(db),a11y.PADRAO);
  const valores={textoGrande:true,altoContraste:1,reduzirMovimento:true,
@@ -51,7 +51,7 @@ test("preferências só admitem seis booleanos e ficam locais ao navegador",()=>
  assert.equal(a11y.salvar(db,valores),true);
  const r=a11y.carregar(db);
  assert.deepEqual(r,{textoGrande:true,altoContraste:false,reduzirMovimento:true,
-  leituraClara:false,modoTranquilo:false,alvosMaiores:false});
+  leituraClara:false,modoTranquilo:false,alvosMaiores:false,semCronometro:false});
  assert.equal(Object.hasOwn(r,"uid"),false);
  assert.doesNotMatch(db.value(a11y.CHAVE),/campoPrivado|dados sensíveis|aluno123/);
  db.setItem(a11y.CHAVE,"{inválido");
