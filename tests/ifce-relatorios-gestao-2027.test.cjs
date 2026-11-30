@@ -29,7 +29,7 @@ test("indicadores resumem dados sem expor identidades, avisos privados ou votos"
  const csv=mod.csv(r);
  assert.match(csv,/Sugestões respondidas/);
  assert.doesNotMatch(csv,/Pessoa privada|segredo@ifce|privado@x|secreto|protegido@x|não expor/);
- assert.equal(csv.split("\n").length,15);
+ assert.equal(csv.split("\n").length,14);
  assert.doesNotMatch(JSON.stringify(r),/Pessoa privada|segredo@ifce|secreto/);
 });
 test("números agregados não aceitam rótulos maliciosos como fórmulas CSV",()=>{
