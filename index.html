@@ -1295,14 +1295,42 @@ function embedDe(url) {
 function playerHTML(url,titulo) {
   const e = embedDe(url);
   if (!e) return '';
-  return `<div style="position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#000"><iframe title="Vídeo: ${esc(titulo || 'Aula prática')}" src="${e.src}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>`;
+  // O vídeo só começa a carregar após ação explícita, evitando surpresas sensoriais.
+  return `<div class="ifce-video-conteudo"><button type="button" class="ifce-video-iniciar"
+    data-ifce-abrir-video="${esc(url)}" data-ifce-titulo-video="${esc(titulo || 'Aula prática')}">▶ Reproduzir vídeo: ${esc(titulo || 'Aula prática')}.
+    Pode conter luzes e movimento.</button></div>`;
 }
+document.getElementById('lista-videos-aluno').addEventListener('click', evento => {
+  const botao = evento.target.closest('[data-ifce-abrir-video]');
+  if (!botao) return;
+  const e = embedDe(botao.dataset.ifceAbrirVideo || '');
+  const area = botao.closest('.ifce-video-conteudo');
+  if (!e || !area) return;
+  const quadro = document.createElement('iframe');
+  quadro.title = 'Vídeo: ' + (botao.dataset.ifceTituloVideo || 'Aula prática');
+  quadro.src = e.src;
+  quadro.allow = 'picture-in-picture; fullscreen';
+  quadro.allowFullscreen = true;
+  quadro.referrerPolicy = 'strict-origin-when-cross-origin';
+  area.replaceChildren(quadro);
+});
 function carregarVideos() {
   lista('lista-videos-aluno', db.collection('videos').orderBy('criadoEm', 'desc'), 'Nenhum vídeo publicado por enquanto. As aulas práticas aparecem aqui.', v => `
     <div class="list-group-item">
       <h6 class="fw-bold text-success mb-1">${esc(v.titulo)}</h6>
       ${v.descricao ? `<p class="mb-2 small text-dark" style="white-space:pre-wrap">${esc(v.descricao)}</p>` : ''}
+      <p class="small text-dark mb-2">Escolha reproduzir apenas quando quiser. O material externo pode conter luzes e movimento.</p>
       ${playerHTML(v.url,v.titulo)}
+      <p class="small text-dark mt-2 mb-1">${v.legendasRevisadas === true ? 'Legendas revisadas pela equipe.' : 'Legendas não confirmadas.'}</p>
+      ${v.transcricao
+        ? `<details class="ifce-midia-alternativa"><summary>Transcrição textual do vídeo</summary><p class="ifce-midia-texto mt-2 mb-0">${esc(v.transcricao)}</p></details>`
+        : '<p class="small text-dark">Transcrição ainda não disponível. Peça uma alternativa em texto ao Grêmio.</p>'}
+      ${v.audiodescricao
+        ? `<details class="ifce-midia-alternativa"><summary>Descrição das informações visuais</summary><p class="ifce-midia-texto mt-2 mb-0">${esc(v.audiodescricao)}</p></details>`
+        : '<p class="small text-dark">Audiodescrição ainda não publicada.</p>'}
+      ${v.librasUrl && embedDe(v.librasUrl)
+        ? `<p class="mt-2 mb-1"><a href="${esc(v.librasUrl)}" target="_blank" rel="noopener noreferrer">Assistir à versão em Libras (abre nova aba)</a></p>`
+        : '<p class="small text-dark">Versão em Libras não informada.</p>'}
       ${v.criadoEm ? `<span class="badge bg-light text-muted border mt-2">${esc(dataHoraBR(v.criadoEm))}</span>` : ''}
     </div>`);
 }
@@ -2736,30 +2764,34 @@ function quizIniciar() {
   if (!fila.length) { aviso('Não há questões nessas matérias ainda.', 'warning'); return; }
   if (fila.length < pedidas) aviso(`Só consegui montar ${fila.length} questão(ões) nessas matérias.`, 'warning');
   if (quiz && quiz.timer) clearInterval(quiz.timer);
-  quiz = { fila, i: 0, respostas: [], respondida: false, modo, timer: null, fim: modo === 'prova' ? Date.now() + fila.length * 2 * 60000 : 0 };
-  if (modo === 'prova') quiz.timer = setInterval(quizTique, 1000);
+  const cronometrado = modo === 'prova' &&
+    !document.documentElement.classList.contains('ifce-a11y-sem-cronometro');
+  quiz = { fila, i: 0, respostas: [], respondida: false, modo, timer: null,
+    fim: cronometrado ? Date.now() + fila.length * 2 * 60000 : 0 };
+  if (cronometrado) quiz.timer = setInterval(quizTique, 1000);
   quizMostrar();
 }
 function quizTique() {
-  if (!quiz) return;
+  if (!quiz || !quiz.fim) return;
   const resta = quiz.fim - Date.now();
   if (resta <= 0) { quizResultado(true); return; }
   const el = document.getElementById('quiz-tempo');
   if (el) el.textContent = 'Tempo: ' + String(Math.floor(resta / 60000)).padStart(2, '0') + ':' + String(Math.floor(resta % 60000 / 1000)).padStart(2, '0');
 }
 const imgQuestao = q => (q.imagem && /^(https:\/\/|imagens\/)/i.test(q.imagem))
-  ? `<img src="${esc(q.imagem)}" alt="${esc(q.descricaoImagem || 'Imagem da questão sem descrição textual disponível. Peça uma alternativa acessível ao Grêmio.')}" loading="lazy" class="img-fluid rounded mb-2 d-block mx-auto" style="max-height:340px">`
+  ? `<img src="${esc(q.imagem)}" alt="${esc(q.descricaoImagem || IFCEAcessibilidade.descricaoDaQuestao(q))}" loading="lazy" class="img-fluid rounded mb-2 d-block mx-auto" style="max-height:340px">`
   : '';
 function quizMostrar() {
   const box = document.getElementById('quiz-box');
   if (quiz.i >= quiz.fila.length) { quizResultado(false); return; }
   const q = quiz.fila[quiz.i];
-  const tempo = quiz.modo === 'prova' ? '<div id="quiz-tempo" class="small fw-bold text-danger mb-1"></div>' : '';
+  const tempo = quiz.fim ? '<div id="quiz-tempo" class="small fw-bold text-danger mb-1"></div>' :
+    quiz.modo === 'prova' ? '<p class="small text-success">Quiz de estudo sem cronômetro.</p>' : '';
   box.innerHTML = `${tempo}${imgQuestao(q)}<div class="small text-muted mb-1">Questão ${quiz.i + 1} de ${quiz.fila.length} • ${esc(q.disciplina || '')}</div>
-    <p class="fw-bold">${esc(q.enunciado)}</p>
+    <p class="fw-bold" style="white-space:pre-wrap">${esc(q.enunciado)}</p>
     <div class="list-group mb-2">${(q.alternativas || []).map((t, k) => `<button type="button" class="list-group-item list-group-item-action" data-quiz="resp" data-opcao="${k}">${'ABCD'[k]}) ${esc(t)}</button>`).join('')}</div>
     <div id="quiz-feed" role="status" aria-live="polite"></div>`;
-  if (quiz.modo === 'prova') quizTique();
+  if (quiz.fim) quizTique();
 }
 function responderQuiz(k) {
   if (!quiz || quiz.respondida) return;
