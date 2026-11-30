@@ -50,7 +50,8 @@
   function atualizar(chave){
     if(!(chave in OPCOES))return false;
     preferencias=aplicar(doc,{...preferencias,[chave]:!preferencias[chave]});
-    const persistiu=win&&win.localStorage&&salvar(win.localStorage,preferencias);
+    let persistiu=false;
+    try{persistiu=!!win&&salvar(win.localStorage,preferencias);}catch(_){persistiu=false;}
     anunciar(persistiu?"Preferência salva neste dispositivo.":"Preferência aplicada nesta página, sem salvar no dispositivo.");
     return true;
   }
@@ -95,7 +96,9 @@
   }
   function iniciar(documento,janela){
     doc=documento;win=janela;
-    preferencias=aplicar(doc,carregar(win.localStorage));
+    let storage=null;
+    try{storage=win.localStorage;}catch(_){}
+    preferencias=aplicar(doc,carregar(storage||{getItem:()=>null}));
     const modal=doc.getElementById("ifce-a11y-dialog");
     if(modal){
       modal.addEventListener("click",evento=>{
