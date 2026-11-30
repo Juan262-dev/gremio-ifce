@@ -73,3 +73,16 @@ créditos originais verificados localmente.
 
 **Nenhuma dessas verificações aprova a produção por conta própria.**
 Consulte `docs/homologacao/IFCE-PRE-LANCAMENTO-2027.md`.
+
+## Central de orientação aos estudantes
+
+A seção **Preciso de ajuda** incorpora 11 orientações locais, pesquisáveis,
+sobre acesso, Libras, leitores de tela, participação, carteirinha e dados.
+A opção **Relatar uma barreira de acessibilidade** seleciona a categoria do
+formulário existente e leva ao campo de texto; não envia nada até o estudante
+confirmar. O acompanhamento **Meus pedidos** continua usando os chamados
+autenticados e as Security Rules já existentes, sem banco adicional,
+diagnóstico ou armazenamento do texto pesquisado. Perguntas frequentes
+podem ser consultadas offline quando o Portal e o script público estiverem
+em cache. Suporte humano e produção de materiais acessíveis permanecem
+necessários.
