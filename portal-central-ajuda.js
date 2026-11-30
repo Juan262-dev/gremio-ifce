@@ -26,11 +26,12 @@
     Object.freeze({titulo:"Proteção dos seus dados",resposta:"Não informe diagnóstico ou documento pessoal para relatar uma dificuldade de acessibilidade. Os pedidos enviados são tratados pelo sistema de suporte existente, conforme as regras de privacidade.",tags:"privacidade dados deficiência diagnóstico"}),
     Object.freeze({titulo:"Problemas de conexão",resposta:"Se estiver sem internet, algumas funções mostram informações antigas e não aceitam envios. Conecte-se novamente, confira o estado do Portal e tente outra vez.",tags:"offline internet rede envio"})
   ]);
-  function normalizar(valor){
-    return String(valor||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().slice(0,90);
+  function normalizar(valor,limite=1200){
+    const max=Number.isSafeInteger(limite)&&limite>0?Math.min(limite,1200):1200;
+    return String(valor||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().slice(0,max);
   }
   function buscar(texto,limite=20){
-    const consulta=normalizar(texto);
+    const consulta=normalizar(texto,90);
     if(!consulta)return TOPICOS.slice(0,limitacao(limite));
     const partes=consulta.split(/\s+/).filter(Boolean);
     return TOPICOS.filter(item=>{
