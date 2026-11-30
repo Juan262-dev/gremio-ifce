@@ -45,6 +45,23 @@ segurança operacional, recursos completos e homologação. A instalação IFCE,
 seu banco e o visual original continuam preservados.
 
 
+## Funcionalidades propostas para 2027 (PR separado)
+
+A experiência do Portal agora amplia a central de notificações existente
+com o estado privado de inscrições da sessão atual, busca local de
+avisos/eventos/materiais/estudos com filtros, travas de cliques repetidos
+em envios de reivindicações, sugestões e solicitações de materiais e
+melhor navegação por teclado. O Painel inclui relatório de contagens
+agregadas de eventos v2 (até 250 registros por consulta), sem nomes,
+inscrições individuais ou resultados eleitorais privados.
+
+**Limites:** a busca só cobre o conteúdo já recebido pela sessão,
+não faz pesquisa global no Firestore; notificações são somente dentro
+do Portal, não push externo; a trava de envios opera nesta aba, sem
+garantia entre dispositivos; o relatório não é censo institucional.
+As inscrições v2 continuam protegidas pelas transações existentes.
+Nenhuma nova regra, índice ou publicação é efetuada automaticamente.
+
 ## Revisão operacional adicional (sem alterar o visual)
 
 O Painel IFCE agora apresenta pendências de homologação 2027 e

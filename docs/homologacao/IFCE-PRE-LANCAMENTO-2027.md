@@ -182,6 +182,36 @@ reais automaticamente**. Não houve migração, alteração de regras publicadas
 homologação, deploy nem liberação de inscrições por essa mudança.
 
 
+## Experiência de 2027 — seis melhorias adicionais (PR independente)
+
+1. **Notificações dentro do Portal:** a central existente lista a situação
+   de inscrições v2 da conta atual (confirmada/espera), sem persistir
+   e-mails, UIDs, notificações ou tokens em novas coleções.
+2. **Busca e filtros:** pesquisa local nos avisos, eventos, materiais e estudos
+   já acessíveis ao estudante, com mês, tipo e situação; os dados não
+   são recuperados globalmente por busca de texto no Firestore.
+3. **Envios duplicados:** proteção adicional na aba ativa para sugestão,
+   reivindicação e material, com liberação da trava após sucesso/falha.
+   Inscrições v2 continuam usando transações existentes no backend.
+   A trava de cliente **não equivale** a idempotência entre dispositivos.
+4. **Acessibilidade:** teclado para etapas do onboarding, Escape e
+   foco no painel de notificações, rótulos e status acessíveis para a busca.
+   Verificação manual com leitor de tela e aparelhos reais é pendente.
+5. **Relatório administrativo:** contagens agregadas da coleção de eventos
+   v2 com dados consistentes, amostra máxima de 250; nenhum acesso às
+   subcoleções privadas de inscrições ou votos. O relatório é parcial
+   quando o limite é atingido.
+6. **Testes:** testes automatizados de comportamento para pesquisa,
+   acessibilidade, notificações privadas, travas simultâneas,
+   resumo administrativo, permissão simulada, falhas e sintaxe.
+   CI cobre também Firestore Emulator já existente. Testes manuais
+   de ponta a ponta em aparelhos, navegadores e Firebase de homologação
+   permanecem pendentes.
+
+**O estado de lançamento permanece NÃO HOMOLOGADO.** Essas alterações
+não modificam as regras, os índices, Cloud Functions ou dados de
+produção. O PR #38 já foi integrado à main; as alterações deste PR foram reconciliadas preservando a paginação e as verificações anteriores.
+
 ## Rodada complementar — seis melhorias sem publicação automática
 
 1. **Segurança Firebase:** painel TI mostra uma lista explícita de
