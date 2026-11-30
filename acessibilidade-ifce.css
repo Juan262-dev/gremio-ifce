@@ -169,3 +169,29 @@ html.ifce-a11y-texto-grande #portal-aluno .card-custom,
 html.ifce-a11y-leitura-clara #portal-aluno .card-custom{
   min-width:0;overflow-wrap:anywhere
 }
+
+/* Comunicação sem fala, conteúdo alternativo e controle de estímulos */
+.ifce-caa-frases{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.ifce-caa-frases button{min-height:48px;white-space:normal;text-align:left}
+.ifce-video-iniciar{background:#102117;color:#fff;border:2px solid #99edb0;
+  border-radius:10px;min-height:65px;width:100%;padding:14px;cursor:pointer}
+.ifce-video-iniciar:focus-visible{outline:4px solid #ffd600!important}
+.ifce-video-conteudo{aspect-ratio:16/9;background:#102117;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ifce-video-conteudo iframe{width:100%;height:100%;border:0}
+.ifce-midia-texto{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.ifce-midia-alternativa{border:1px solid #286f3c;border-radius:9px;
+  padding:9px 12px;margin-top:9px;background:#f1fff4;color:#123b22}
+.ifce-midia-alternativa summary{cursor:pointer;font-weight:700}
+html.ifce-a11y-alto-contraste .ifce-midia-alternativa{
+  background:#000!important;color:#fff!important;border:2px solid #fff!important
+}
+html.ifce-a11y-leitura-clara .ifce-caa-frases button{
+  line-height:1.7;font-size:1rem
+}
+@media (forced-colors: active){
+  .ifce-video-iniciar,.ifce-caa-frases button,.ifce-midia-alternativa{
+    forced-color-adjust:auto;border:2px solid ButtonText
+  }
+  :focus-visible{outline:3px solid Highlight!important}
+}

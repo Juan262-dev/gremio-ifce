@@ -108,6 +108,8 @@
   <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="modoTranquilo" aria-pressed="false">Modo tranquilo, sem estímulos e gestos inesperados <span data-ifce-a11y-estado="modoTranquilo">Desativado</span></button>
   <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="alvosMaiores" aria-pressed="false">Botões e áreas de toque maiores <span data-ifce-a11y-estado="alvosMaiores">Desativado</span></button>
   <p class="small mb-1">As opções podem ser combinadas. Leitores de tela como TalkBack, VoiceOver e NVDA funcionam pelo próprio aparelho; não é preciso informar deficiência ou ativar um perfil especial.</p>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="semCronometro" aria-pressed="false">Exercícios sem cronômetro <span data-ifce-a11y-estado="semCronometro">Desativado</span></button>
+  <p class="small">Esta opção vale para o quiz de estudo, não altera votações ou prazos oficiais.</p>
   <p id="ifce-a11y-status" class="ifce-a11y-status" role="status" aria-live="polite"></p>
   <div class="d-flex gap-2 flex-wrap mt-3">
     <button type="button" class="btn btn-outline-success btn-sm" data-ifce-a11y-restaurar>Restaurar padrão</button>
@@ -803,9 +805,13 @@
                 <h5 class="card-title-chem mb-2">Vídeos de Aula Prática</h5>
                 <p class="text-muted-custom small mb-2">Grátis e sem limite de tamanho: <strong>1)</strong> envie o vídeo pelo app do YouTube (toque no "+", "Enviar vídeo") e em "Visibilidade" escolha <strong>Não listado</strong>; <strong>2)</strong> copie o link e cole aqui. O vídeo toca dentro do portal dos alunos. Também funciona com link do Google Drive (compartilhado como "qualquer pessoa com o link").</p>
                 <div class="row g-2 mb-3">
-                    <div class="col-12"><label class="form-label fw-bold">Título</label><input type="text" id="vid-titulo" class="form-control" maxlength="120" placeholder="Ex: Titulação ácido-base"></div>
-                    <div class="col-12"><label class="form-label fw-bold">Link do vídeo (YouTube ou Drive)</label><input type="url" id="vid-link" class="form-control" placeholder="https://youtu.be/..."></div>
-                    <div class="col-12"><label class="form-label fw-bold">Descrição (opcional)</label><textarea id="vid-desc" class="form-control" rows="2" maxlength="500"></textarea></div>
+                    <div class="col-12"><label class="form-label fw-bold">Título</label><input type="text" id="vid-titulo" aria-label="Título do vídeo" class="form-control" maxlength="120" placeholder="Ex: Titulação ácido-base"></div>
+                    <div class="col-12"><label class="form-label fw-bold">Link do vídeo (YouTube ou Drive)</label><input type="url" id="vid-link" aria-label="Endereço do vídeo" class="form-control" placeholder="https://youtu.be/..."></div>
+                    <div class="col-12"><label class="form-label fw-bold" for="vid-desc">Descrição (opcional)</label><textarea id="vid-desc" aria-label="Descrição curta do vídeo" class="form-control" rows="2" maxlength="500"></textarea></div>
+                    <div class="col-12"><label class="form-label fw-bold" for="vid-transcricao">Transcrição textual revisada (obrigatória para novos vídeos)</label><textarea id="vid-transcricao" class="form-control" rows="5" maxlength="10000" placeholder="Descreva o áudio, os passos realizados e o que aparece de essencial na tela."></textarea></div>
+                    <div class="col-12"><label class="form-label fw-bold" for="vid-audiodescricao">Audiodescrição textual (opcional)</label><textarea id="vid-audiodescricao" class="form-control" rows="3" maxlength="4000" placeholder="Descreva as ações e elementos visuais relevantes."></textarea></div>
+                    <div class="col-12"><label class="form-label fw-bold" for="vid-libras">Versão em Libras (link do YouTube ou Drive, se houver)</label><input type="url" id="vid-libras" class="form-control" maxlength="400" placeholder="https://youtu.be/..."></div>
+                    <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="vid-legendas-ok"><label class="form-check-label" for="vid-legendas-ok">Confirmei manualmente que as legendas estão corretas e sincronizadas</label></div></div>
                 </div>
                 <button onclick="publicarVideo()" class="btn btn-ifce">Publicar vídeo</button>
                 <hr style="border-color: var(--ifce-card-border);" class="my-4">

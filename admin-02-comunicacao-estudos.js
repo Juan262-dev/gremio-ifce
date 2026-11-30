@@ -645,16 +645,31 @@
             const titulo = document.getElementById('vid-titulo').value.trim();
             const url = document.getElementById('vid-link').value.trim();
             const descricao = document.getElementById('vid-desc').value.trim();
+            const transcricao = document.getElementById('vid-transcricao').value.trim();
+            const audiodescricao = document.getElementById('vid-audiodescricao').value.trim();
+            const librasUrl = document.getElementById('vid-libras').value.trim();
+            const legendasRevisadas = document.getElementById('vid-legendas-ok').checked;
             if (!titulo || !url) { toast('Dê um título e cole o link do vídeo.', 'warning'); return; }
             const e = embedDe(url);
             if (!e) { toast('Use um link do YouTube (youtu.be ou youtube.com) ou do Google Drive.', 'warning'); return; }
+            if (transcricao.length < 40) {
+                toast('Antes de publicar, escreva uma transcrição textual revisada (mínimo 40 caracteres).', 'warning');
+                return;
+            }
+            if (librasUrl && !embedDe(librasUrl)) {
+                toast('A versão em Libras precisa de um link válido do YouTube ou Drive.', 'warning');
+                return;
+            }
             db.collection('videos').add({
                 titulo, descricao, url, tipo: e.tipo,
+                transcricao, audiodescricao, librasUrl, legendasRevisadas,
                 autor: document.getElementById('user-name-display').textContent, criadoEm: TS()
             }).then(() => {
                 toast('Vídeo publicado para os alunos! 🎬');
                 registrarAcao('Vídeo publicado', titulo);
-                ['vid-titulo', 'vid-link', 'vid-desc'].forEach(i => document.getElementById(i).value = '');
+                ['vid-titulo', 'vid-link', 'vid-desc', 'vid-transcricao',
+                  'vid-audiodescricao', 'vid-libras'].forEach(i => document.getElementById(i).value = '');
+                document.getElementById('vid-legendas-ok').checked = false;
             }).catch(err => erroDB(err, 'publicarVideo'));
         }
         function carregarVideos() {
@@ -670,6 +685,7 @@
                             <button data-acao="excluirVideo" data-id="${esc(d.id)}" class="btn btn-outline-danger btn-sm py-0" style="font-size: 11px;">Excluir</button>
                         </div>
                         ${playerHTML(v.url)}
+                        <small class="text-muted-custom d-block mt-2">Transcrição: ${v.transcricao ? 'publicada' : 'pendente'} • Legendas: ${v.legendasRevisadas ? 'revisadas' : 'não confirmadas'} • Libras: ${v.librasUrl ? 'link informado' : 'pendente'}</small>
                     </div>`;
                 }).join('') + '</div>';
             });
