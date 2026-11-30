@@ -61,3 +61,15 @@ do Portal, não push externo; a trava de envios opera nesta aba, sem
 garantia entre dispositivos; o relatório não é censo institucional.
 As inscrições v2 continuam protegidas pelas transações existentes.
 Nenhuma nova regra, índice ou publicação é efetuada automaticamente.
+
+## Revisão operacional adicional (sem alterar o visual)
+
+O Painel IFCE agora apresenta pendências de homologação 2027 e
+revisão local de arquivos de backup; logs administrativos novos
+recebem ocultação preventiva de dados pessoais. O inventário de
+coleções utiliza contagens agregadas e o Portal oferece avisos
+paginados. O instalador experimental de outras escolas mantém
+créditos originais verificados localmente.
+
+**Nenhuma dessas verificações aprova a produção por conta própria.**
+Consulte `docs/homologacao/IFCE-PRE-LANCAMENTO-2027.md`.
