@@ -77,3 +77,13 @@ html.ifce-a11y-reduzir-movimento *::after{
   animation-duration:.01ms!important;animation-iteration-count:1!important;
   transition-duration:.01ms!important;scroll-behavior:auto!important
 }
+
+/* Leitura com contraste reforçado na etapa de entrada. */
+html.ifce-a11y-alto-contraste #screen-onboarding{
+  background:#000!important;background-image:none!important;color:#fff!important
+}
+html.ifce-a11y-alto-contraste #screen-onboarding .subtitle-chem,
+html.ifce-a11y-alto-contraste #screen-onboarding .login-card-chem p,
+html.ifce-a11y-alto-contraste #screen-onboarding .input-group-chem label{color:#fff!important}
+html.ifce-a11y-alto-contraste #screen-onboarding .login-card-chem{border:2px solid #fff!important}
+.ifce-a11y-abrir{min-height:44px}
