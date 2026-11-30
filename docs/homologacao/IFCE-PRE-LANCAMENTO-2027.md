@@ -255,3 +255,17 @@ pelo Portal, sem dados pessoais em cache.
 uso por teclado sem mouse; zoom 200% e 400%; legendas, transcrições e
 audiodescrição reais de cada vídeo; avaliação com estudantes com deficiência
 e revisão WCAG 2.2. Não há alegação de certificação automática nem publicação.
+
+## Ampliação de inclusão (PR #40, fase complementar)
+
+As preferências de acessibilidade cobrem agora leitura clara, modo tranquilo
+e botões maiores, combináveis com texto maior, contraste e movimento reduzido.
+Etapas de entrada que não aparecem visualmente ficam inertes para teclado e
+leitores de tela; avisos de navegação e quiz são textuais. Vídeos recebem
+títulos acessíveis e imagens de questões admitem descrição, com aviso quando
+ausente. **Descrições genéricas não substituem revisão humana da mídia**.
+
+Consulte `docs/acessibilidade/CHECKLIST-INCLUSAO.md` para os grupos de
+necessidades contemplados, limitações e testes manuais ainda pendentes.
+Nenhuma adequação garante, sozinha, atendimento integral a todas as
+deficiências. Não há coleta de diagnósticos nem mudança de regras do Firebase.
