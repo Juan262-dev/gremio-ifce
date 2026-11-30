@@ -139,6 +139,10 @@ body{background-color:#f4f6f9}
   <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="textoGrande" aria-pressed="false">Texto maior <span data-ifce-a11y-estado="textoGrande">Desativado</span></button>
   <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="altoContraste" aria-pressed="false">Alto contraste <span data-ifce-a11y-estado="altoContraste">Desativado</span></button>
   <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="reduzirMovimento" aria-pressed="false">Reduzir animações <span data-ifce-a11y-estado="reduzirMovimento">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="leituraClara" aria-pressed="false">Leitura clara e espaçada <span data-ifce-a11y-estado="leituraClara">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="modoTranquilo" aria-pressed="false">Modo tranquilo, sem estímulos e gestos inesperados <span data-ifce-a11y-estado="modoTranquilo">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="alvosMaiores" aria-pressed="false">Botões e áreas de toque maiores <span data-ifce-a11y-estado="alvosMaiores">Desativado</span></button>
+  <p class="small mb-1">As opções podem ser combinadas. Leitores de tela como TalkBack, VoiceOver e NVDA funcionam pelo próprio aparelho; não é preciso informar deficiência ou ativar um perfil especial.</p>
   <p id="ifce-a11y-status" class="ifce-a11y-status" role="status" aria-live="polite"></p>
   <div class="d-flex gap-2 flex-wrap mt-3">
     <button type="button" class="btn btn-outline-success btn-sm" data-ifce-a11y-restaurar>Restaurar padrão</button>
@@ -149,18 +153,19 @@ body{background-color:#f4f6f9}
 <div id="screen-onboarding">
   <div class="top-logo-chem">🏫 GRÊMIO IFCE</div>
   <button type="button" class="btn btn-outline-light btn-sm ifce-a11y-abrir" onclick="IFCEAcessibilidade.abrir(this)">Acessibilidade</button>
+  <p class="ifce-a11y-guia" role="note">Para entrar no Portal: 1. Vá para a etapa 3 (Entrar). 2. Digite seu e-mail e senha. 3. Pressione “Acessar Portal”. Você pode usar somente o teclado.</p>
   <div class="slides-wrapper-chem" id="slidesWrapperChem">
-    <div class="slide-chem">
+    <div class="slide-chem" aria-hidden="false">
       <div class="chem-icon-box">🤝</div>
       <h1 class="highlight-title-chem">O GRÊMIO É <span>SEU</span></h1>
       <p class="subtitle-chem">Um espaço para estudantes de todos os cursos do IFCE Crateús ficarem informados e participarem.</p>
     </div>
-    <div class="slide-chem">
+    <div class="slide-chem" aria-hidden="true" inert>
       <div class="chem-icon-box">📣</div>
       <h1 class="highlight-title-chem">TUDO EM <span>UM LUGAR</span></h1>
       <p class="subtitle-chem">Acompanhe avisos e eventos, use a carteirinha, encontre materiais de estudo e envie sugestões ao Grêmio.</p>
     </div>
-    <div class="slide-chem">
+    <div class="slide-chem" aria-hidden="true" inert>
       <div class="login-card-chem">
         <h2>Entre no Portal</h2>
         <p>Use seu e-mail institucional para entrar no portal do <strong style="color:var(--ifce-accent-green)">Grêmio Estudantil IFCE</strong>.</p>
@@ -183,6 +188,7 @@ body{background-color:#f4f6f9}
       </div>
     </div>
   </div>
+  <p id="ifce-onboarding-status" class="visually-hidden" role="status" aria-live="polite">Etapa 1 de 3: conheça o Grêmio.</p>
   <div class="dots-container-chem">
     <div class="dot-chem active" onclick="irParaSlide(0)" role="button" tabindex="0" aria-label="Etapa 1: conheça o Grêmio" aria-pressed="true"></div>
     <div class="dot-chem" onclick="irParaSlide(1)" role="button" tabindex="0" aria-label="Etapa 2: descubra as funções" aria-pressed="false"></div>
@@ -198,6 +204,8 @@ body{background-color:#f4f6f9}
 </nav>
 
 <div class="container pb-5" id="portal-aluno" role="main" tabindex="-1" style="max-width:800px">
+  <p id="ifce-a11y-navegacao-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <p class="ifce-a11y-guia" role="note">Como usar: 1. Escolha uma área no menu inferior. 2. Selecione um conteúdo. 3. Leia as informações e use os botões. Para pedir ajuda, abra a área Perfil e escolha Ajuda.</p>
   <div id="estado-conexao-portal" class="alert alert-warning small mb-3" role="status" aria-live="polite" hidden></div>
   <div id="banner-portal" class="alert alert-warning text-center fw-bold mb-3 py-2" style="display:none"></div>
   <div class="card card-custom p-3 mb-4 bg-success-subtle border-0">
@@ -740,6 +748,15 @@ let slideAtual = 0;
 function irParaSlide(i) {
   slideAtual = i;
   document.getElementById('slidesWrapperChem').style.transform = `translateX(-${i * 100}%)`;
+  // Slides fora da tela deixam de aceitar foco e leitura por tecnologias assistivas.
+  document.querySelectorAll('.slide-chem').forEach((painel,n)=>{
+    painel.setAttribute('aria-hidden',String(n !== i));
+    if(n === i) painel.removeAttribute('inert');
+    else painel.setAttribute('inert','');
+  });
+  const status = document.getElementById('ifce-onboarding-status');
+  if(status) status.textContent = ['Etapa 1 de 3: conheça o Grêmio.',
+    'Etapa 2 de 3: conheça os recursos.','Etapa 3 de 3: entrar ou solicitar cadastro.'][i] || '';
   document.querySelectorAll('.dot-chem').forEach((d, n) => {
     const ativo = n === i;
     d.classList.toggle('active', ativo);
@@ -757,6 +774,7 @@ let startX = 0;
 const ob = document.getElementById('screen-onboarding');
 ob.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
 ob.addEventListener('touchend', e => {
+  if (document.documentElement.classList.contains('ifce-a11y-modo-tranquilo')) return;
   if (e.target.closest('input,button')) return;
   const dx = e.changedTouches[0].clientX - startX;
   if (dx < -50 && slideAtual < 2) irParaSlide(slideAtual + 1);
@@ -1248,17 +1266,17 @@ function embedDe(url) {
   if (m) return { tipo: 'Google Drive', src: 'https://drive.google.com/file/d/' + m[1] + '/preview' };
   return null;
 }
-function playerHTML(url) {
+function playerHTML(url,titulo) {
   const e = embedDe(url);
   if (!e) return '';
-  return `<div style="position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#000"><iframe src="${e.src}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>`;
+  return `<div style="position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#000"><iframe title="Vídeo: ${esc(titulo || 'Aula prática')}" src="${e.src}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>`;
 }
 function carregarVideos() {
   lista('lista-videos-aluno', db.collection('videos').orderBy('criadoEm', 'desc'), 'Nenhum vídeo publicado por enquanto. As aulas práticas aparecem aqui.', v => `
     <div class="list-group-item">
       <h6 class="fw-bold text-success mb-1">${esc(v.titulo)}</h6>
       ${v.descricao ? `<p class="mb-2 small text-dark" style="white-space:pre-wrap">${esc(v.descricao)}</p>` : ''}
-      ${playerHTML(v.url)}
+      ${playerHTML(v.url,v.titulo)}
       ${v.criadoEm ? `<span class="badge bg-light text-muted border mt-2">${esc(dataHoraBR(v.criadoEm))}</span>` : ''}
     </div>`);
 }
@@ -2697,7 +2715,7 @@ function quizTique() {
   if (el) el.textContent = 'Tempo: ' + String(Math.floor(resta / 60000)).padStart(2, '0') + ':' + String(Math.floor(resta % 60000 / 1000)).padStart(2, '0');
 }
 const imgQuestao = q => (q.imagem && /^(https:\/\/|imagens\/)/i.test(q.imagem))
-  ? `<img src="${esc(q.imagem)}" alt="Imagem da questão" loading="lazy" class="img-fluid rounded mb-2 d-block mx-auto" style="max-height:340px">`
+  ? `<img src="${esc(q.imagem)}" alt="${esc(q.descricaoImagem || 'Imagem da questão sem descrição textual disponível. Peça uma alternativa acessível ao Grêmio.')}" loading="lazy" class="img-fluid rounded mb-2 d-block mx-auto" style="max-height:340px">`
   : '';
 function quizMostrar() {
   const box = document.getElementById('quiz-box');

@@ -104,6 +104,10 @@
   <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="textoGrande" aria-pressed="false">Texto maior <span data-ifce-a11y-estado="textoGrande">Desativado</span></button>
   <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="altoContraste" aria-pressed="false">Alto contraste <span data-ifce-a11y-estado="altoContraste">Desativado</span></button>
   <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="reduzirMovimento" aria-pressed="false">Reduzir animações <span data-ifce-a11y-estado="reduzirMovimento">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="leituraClara" aria-pressed="false">Leitura clara e espaçada <span data-ifce-a11y-estado="leituraClara">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="modoTranquilo" aria-pressed="false">Modo tranquilo, sem estímulos e gestos inesperados <span data-ifce-a11y-estado="modoTranquilo">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="alvosMaiores" aria-pressed="false">Botões e áreas de toque maiores <span data-ifce-a11y-estado="alvosMaiores">Desativado</span></button>
+  <p class="small mb-1">As opções podem ser combinadas. Leitores de tela como TalkBack, VoiceOver e NVDA funcionam pelo próprio aparelho; não é preciso informar deficiência ou ativar um perfil especial.</p>
   <p id="ifce-a11y-status" class="ifce-a11y-status" role="status" aria-live="polite"></p>
   <div class="d-flex gap-2 flex-wrap mt-3">
     <button type="button" class="btn btn-outline-success btn-sm" data-ifce-a11y-restaurar>Restaurar padrão</button>
@@ -164,6 +168,7 @@
 
     <!-- LOGIN (somente e-mail + senha) -->
     <div class="container" id="tela-login-admin" style="max-width: 420px; margin-top: 40px;">
+        <p class="ifce-a11y-guia" role="note">Para entrar: 1. Digite seu e-mail. 2. Digite sua senha. 3. Pressione “Entrar”. O acesso continua restrito à equipe autorizada.</p>
         <div class="card card-custom p-4">
             <div class="text-center mb-3">
                 <span style="font-size: 3rem;">🔬</span>
@@ -185,6 +190,7 @@
 
     <!-- PAINEL -->
     <div class="container pb-5" id="painel-admin" role="main" tabindex="-1" style="max-width: 1080px;">
+        <p class="ifce-a11y-guia" role="note">Como usar o Painel: 1. Abra o menu. 2. Escolha uma ferramenta. 3. Confira os dados antes de confirmar alterações. Se tiver dúvida, consulte a ajuda disponível no Painel.</p>
         <div id="aviso-ti" class="alert alert-info fw-bold mb-3 py-2 d-none"></div>
         <div id="banner-preview" class="alert alert-warning d-none mb-3 py-2 justify-content-between align-items-center" style="position: sticky; top: 64px; z-index: 1020;">
             <span>👁️ Vendo como <strong id="preview-nome"></strong></span>
