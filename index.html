@@ -566,6 +566,20 @@ body{background-color:#f4f6f9}
     <div id="plantao-box" class="alert alert-light small mb-3 d-none"></div>
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">🆘 Preciso de ajuda</h5>
     <p class="text-muted small mb-3">Algo não funciona no portal ou você tem uma dúvida? Conte aqui que o responsável pelo sistema responde.</p>
+    <section aria-labelledby="ajuda-orientacoes-titulo" class="mb-3">
+      <h6 class="fw-bold" id="ajuda-orientacoes-titulo">Orientações rápidas para estudantes</h6>
+      <label for="ajuda-orientacoes-busca" class="form-label small">Buscar orientação</label>
+      <div class="d-flex gap-2 mb-2">
+        <input id="ajuda-orientacoes-busca" type="search" class="form-control"
+          placeholder="Ex.: Libras, senha, teclado, materiais..." autocomplete="off">
+        <button id="ajuda-orientacoes-limpar" type="button" class="btn btn-outline-success">Limpar</button>
+      </div>
+      <p id="ajuda-orientacoes-estado" class="small text-muted" role="status" aria-live="polite"></p>
+      <div id="ajuda-orientacoes-lista"></div>
+      <button type="button" class="btn btn-outline-success btn-sm mt-3"
+        id="ajuda-relatar-barreira">Relatar uma barreira de acessibilidade</button>
+      <p class="small text-muted mt-1">Não é preciso informar diagnóstico. O botão seleciona a categoria e leva ao campo de mensagem.</p>
+    </section>
     <fieldset class="mb-2"><legend class="small fw-bold">Frases prontas para pedir ajuda sem precisar falar</legend>
       <p class="small text-muted">Escolha uma frase, edite sua mensagem e pressione “Enviar pedido” somente quando quiser.</p>
       <div class="ifce-caa-frases">
@@ -576,15 +590,16 @@ body{background-color:#f4f6f9}
       </div>
     </fieldset>
     <label class="form-label" for="aj-cat">Tipo de pedido</label>
-    <select id="aj-cat" class="form-select mb-2"><option>Algo não funciona</option><option>Não consigo acessar algo</option><option>Dúvida de como usar</option><option>Outro</option></select>
+    <select id="aj-cat" class="form-select mb-2"><option>Algo não funciona</option><option>Não consigo acessar algo</option><option>Dúvida de como usar</option><option value="Barreira de acessibilidade">Barreira de acessibilidade</option><option>Outro</option></select>
     <label for="aj-desc" class="form-label">Escreva ou escolha uma frase para seu pedido</label>
     <textarea id="aj-desc" class="form-control mb-2" rows="3" maxlength="800" placeholder="Descreva o que aconteceu..."></textarea>
     <button id="aj-btn" onclick="criarChamadoAluno()" class="btn btn-ifce fw-bold w-100">Enviar pedido</button>
-    <div id="aj-msg" class="small mt-2"></div>
+    <div id="aj-msg" role="status" aria-live="polite" class="small mt-2"></div>
     <div class="text-muted" style="font-size:11px">Portal v<span class="versao-portal"></span></div>
     <hr class="my-4">
     <h6 class="fw-bold mb-2">Meus pedidos</h6>
-    <div id="lista-meus-chamados"><p class="text-muted small mb-0">Carregando...</p></div>
+    <p class="small text-muted">Aberto: recebido. Em andamento: sendo atendido. Resolvido: finalizado. As respostas aparecem aqui quando disponíveis.</p>
+    <div id="lista-meus-chamados" role="region" aria-label="Acompanhamento dos meus pedidos"><p class="text-muted small mb-0">Carregando...</p></div>
   </div>
 
   <div id="sec-sugestoes" class="card card-custom p-4 mb-4">
@@ -656,6 +671,7 @@ body{background-color:#f4f6f9}
 <script src="portal-navegacao.js"></script>
 <script src="portal-eventos-v2.js"></script>
 <script src="portal-experiencia-2027.js"></script>
+<script src="portal-central-ajuda.js"></script>
 <script src="acessibilidade-ifce.js"></script>
 
 <script>
