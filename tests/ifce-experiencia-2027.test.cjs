@@ -116,15 +116,16 @@ test("UI do Painel filtra mês e nega leitura a cargos sem permissão",async()=>
  const elements={"relatorio-participacao-2027":{textContent:"",style:{}},
   "relatorio-eventos-mes":{value:"2026-12"}};
  const calls=[];
- const db={collection:(n)=>{calls.push(["collection",n]);return {
-  where:(f,op,v)=>{calls.push(["where",f,op,v]);return {
-    limit:(k)=>{calls.push(["limit",k]);return {
-      get:async(opts)=>{calls.push(["get",opts.source]);return {
-        docs:[{data:()=>({privacidadeVersao:2,dataISO:"2026-12-05",
-          vagas:5,inscritosCount:2,esperaCount:0,proximaOrdem:2})}]
-      };}}
-    };}
-  };}}};
+ const consulta={
+  where(f,op,v){calls.push(["where",f,op,v]);return this;},
+  limit(k){calls.push(["limit",k]);return this;},
+  async get(opts){
+    calls.push(["get",opts.source]);
+    return {docs:[{data:()=>({privacidadeVersao:2,dataISO:"2026-12-05",
+      vagas:5,inscritosCount:2,esperaCount:0,proximaOrdem:2})}]};
+  }
+ };
+ const db={collection(n){calls.push(["collection",n]);return consulta;}};
  const ctx={document:{getElementById:id=>elements[id]},nivelReal:"membro",
   db,AdminParticipacao2027:admin,Intl,Date};
  const call=vm.runInNewContext("("+src.slice(begin,end).trim()+")",ctx);
