@@ -355,6 +355,43 @@ body{background-color:#f4f6f9}
       <p class="small text-muted mb-1">Simulação por nota, sem considerar frequência, arredondamentos do sistema acadêmico ou decisões do conselho. A frequência mínima também é necessária; consulte o resultado oficial.</p>
       <a class="small" href="https://portal.ifce.edu.br/documents/14996/ROD_atualizado_ngOS82R.pdf">Consultar ROD do IFCE (arts. 97 a 105, PDF)</a>
     </details>
+    <details id="calculadora-frequencia" class="border rounded p-3 mb-3">
+      <summary class="fw-bold" style="color:var(--ifce-green)">Calculadora de faltas e frequência</summary>
+      <p id="freq-unidade" class="small mt-3">Use a mesma unidade em todos os campos: aulas de igual duração ou horas inteiras. Uma falta-aula não é um dia de ausência. Confira os registros oficiais; se houver durações diferentes ou frações de hora, use minutos inteiros em todos os campos (o resultado será em minutos). Os números chamados de faltas e presenças no resultado representam a unidade escolhida. Dados não são salvos nem enviados pelo recurso.</p>
+      <form id="freq-ifce" autocomplete="off" novalidate class="mb-3">
+        <h6 class="fw-bold">Aprovação por frequência no IFCE (75%)</h6>
+        <label for="freq-ifce-modalidade" class="form-label">Modalidade</label>
+        <select id="freq-ifce-modalidade" class="form-select mb-2"><option value="integrado">Técnico integrado — período letivo inteiro</option><option value="disciplina">Técnico concomitante, subsequente ou graduação — por disciplina</option></select>
+        <p class="small">No integrado, some todas as disciplinas do período letivo. Nas outras modalidades, informe apenas a disciplina que deseja avaliar.</p>
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-sm-6"><label for="freq-ifce-total" class="form-label">Total previsto para o período ou disciplina</label><input id="freq-ifce-total" type="text" inputmode="numeric" maxlength="6" class="form-control" autocomplete="off" aria-describedby="freq-unidade" required></div>
+          <div class="col-12 col-sm-6"><label for="freq-ifce-realizadas" class="form-label">Total de aulas/horas já realizadas</label><input id="freq-ifce-realizadas" type="text" inputmode="numeric" maxlength="6" class="form-control" autocomplete="off" aria-describedby="freq-unidade" required></div>
+          <div class="col-12 col-sm-6"><label for="freq-ifce-faltas" class="form-label">Faltas registradas</label><input id="freq-ifce-faltas" type="text" inputmode="numeric" maxlength="6" class="form-control" autocomplete="off" aria-describedby="freq-unidade" required></div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mb-2"><button type="submit" class="btn btn-success">Calcular frequência</button><button type="reset" class="btn btn-outline-secondary">Limpar</button></div>
+        <p id="freq-ifce-erro" role="alert" class="small mb-2"></p>
+        <p id="freq-ifce-resultado" role="status" aria-live="polite" aria-atomic="true" class="fw-bold mb-2"></p>
+        <p class="small text-muted">A aprovação também depende das notas. O resultado é apenas uma simulação.</p>
+        <a class="small" href="https://portal.ifce.edu.br/campus/acarau/ensino/regulamento-de-organizacao-didatica-rod/">ROD do IFCE (arts. 99 e 104)</a>
+      </form>
+      <hr>
+      <form id="freq-pe" autocomplete="off" novalidate>
+        <h6 class="fw-bold">Pé-de-Meia — Incentivo Frequência (80%)</h6>
+        <p class="small">Para beneficiários do ensino médio público. Informe todas as aulas computadas pelo programa, não apenas uma disciplina. O acumulado inclui o mês analisado.</p>
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-sm-6"><label for="freq-pe-total" class="form-label">Total previsto de aulas/horas no mês</label><input id="freq-pe-total" type="text" inputmode="numeric" maxlength="6" class="form-control" autocomplete="off" aria-describedby="freq-unidade" required></div>
+          <div class="col-12 col-sm-6"><label for="freq-pe-realizadas" class="form-label">Aulas/horas já realizadas no mês</label><input id="freq-pe-realizadas" type="text" inputmode="numeric" maxlength="6" class="form-control" autocomplete="off" aria-describedby="freq-unidade" required></div>
+          <div class="col-12 col-sm-6"><label for="freq-pe-faltas" class="form-label">Faltas do mês</label><input id="freq-pe-faltas" type="text" inputmode="numeric" maxlength="6" class="form-control" autocomplete="off" aria-describedby="freq-unidade" required></div>
+          <div class="col-12 col-sm-6"><label for="freq-pe-acumuladas" class="form-label">Aulas/horas acumuladas no ano até o mês (opcional)</label><input id="freq-pe-acumuladas" type="text" inputmode="numeric" maxlength="6" class="form-control" autocomplete="off" aria-describedby="freq-unidade"></div>
+          <div class="col-12 col-sm-6"><label for="freq-pe-faltas-acumuladas" class="form-label">Faltas acumuladas no ano até o mês (opcional)</label><input id="freq-pe-faltas-acumuladas" type="text" inputmode="numeric" maxlength="6" class="form-control" autocomplete="off" aria-describedby="freq-unidade"></div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mb-2"><button type="submit" class="btn btn-success">Calcular frequência</button><button type="reset" class="btn btn-outline-secondary">Limpar</button></div>
+        <p id="freq-pe-erro" role="alert" class="small mb-2"></p>
+        <p id="freq-pe-resultado" role="status" aria-live="polite" aria-atomic="true" class="fw-bold mb-2"></p>
+        <p class="small text-muted">A frequência mensal e a acumulada são analisadas pelo MEC. A suspensão e a liberação das parcelas dependem dos registros oficiais, demais critérios de elegibilidade e calendário. Recuperar 80% no acumulado pode permitir a liberação de parcelas suspensas. Os limites não são incentivo a faltar: procure manter a presença e justificar ausências conforme as orientações da escola.</p>
+        <a class="small" href="https://www.gov.br/mec/pt-br/pe-de-meia">Consultar situação oficial do Pé-de-Meia</a>
+      </form>
+    </details>
     <div id="lista-provas-aluno" class="mb-3"></div>
     <p class="small text-muted">Arquivos externos podem não ter acessibilidade suficiente. Se precisar de versão em texto, legenda, descrição de imagem ou formato acessível, use a seção Ajuda.</p>
     <div class="row g-2 mb-3">
@@ -699,6 +736,7 @@ body{background-color:#f4f6f9}
 <script src="laboratorio-avancado.js"></script>
 <script src="portal-navegacao.js"></script>
 <script src="portal-notas.js"></script>
+<script src="portal-frequencia.js"></script>
 <script src="portal-eventos-v2.js"></script>
 <script src="portal-experiencia-2027.js"></script>
 <script src="portal-central-ajuda.js"></script>
@@ -901,6 +939,7 @@ auth.onAuthStateChanged(async user => {
   if (!user) {
     usuarioAtual = null;
     if (window.PortalNotas) PortalNotas.limpar(document);
+    if (window.PortalFrequencia) PortalFrequencia.limpar(document);
     // Limpa conteúdo da sessão anterior, inclusive situação de inscrições.
     Object.keys(novidades).forEach(k => novidades[k] = []);
     buscaMateriaisCache = [];
