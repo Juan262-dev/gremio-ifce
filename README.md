@@ -73,3 +73,13 @@ créditos originais verificados localmente.
 
 **Nenhuma dessas verificações aprova a produção por conta própria.**
 Consulte `docs/homologacao/IFCE-PRE-LANCAMENTO-2027.md`.
+
+## Relatórios operacionais agregados
+
+O Resumo da Presidência mantém os indicadores originais e passa a oferecer
+uma tabela acessível de **12 totais operacionais**, com exportação CSV apenas
+de números e rótulos fixos. A tabela reutiliza as consultas já realizadas
+por `carregarResumo()` e não busca novos dados ou informações pessoais.
+O relatório é um retrato dos registros carregados, **não** uma série
+histórica nem um levantamento certificado. A proteção real depende das
+Security Rules publicadas; somente o painel da Presidência apresenta a função.
