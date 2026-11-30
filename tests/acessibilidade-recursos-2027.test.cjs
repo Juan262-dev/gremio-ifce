@@ -136,7 +136,7 @@ test("modo sem cronômetro não altera eleições nem contagem de acertos",()=>{
 test("recursos de inclusão preservam conteúdo textual e não dependem de novas permissões",()=>{
  const html=ler("index.html"),css=ler("acessibilidade-ifce.css");
  for(const token of ["Não consegue usar o QR Code?","data-ifce-caa-frase=",
-   "Descrição da imagem:","sem descrição textual","Exercícios sem cronômetro"])
+   "IFCEAcessibilidade.descricaoDaQuestao(q)","Transcrição ainda não disponível","Exercícios sem cronômetro"])
    assert.ok(html.includes(token),token);
  for(const token of ["@media (forced-colors: active)","ifce-video-iniciar",
    "min-height:48px","ifce-a11y-modo-tranquilo","prefers-reduced-motion"])
