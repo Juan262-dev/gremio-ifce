@@ -1,0 +1,228 @@
+/* Complementos de acessibilidade: só alteram a aparência quando solicitados.
+ * Identidade IFCE permanece padrão. Respeita preferência do sistema.
+ */
+.ifce-pular{
+  position:fixed;top:-120px;left:12px;z-index:100500;
+  background:#fff;color:#102a18;border:3px solid #102a18;border-radius:8px;
+  padding:10px 14px;font-weight:700;text-decoration:none;
+}
+.ifce-pular:focus-visible{top:12px;outline:3px solid #ffd600;outline-offset:2px}
+.ifce-a11y-abrir{white-space:nowrap;flex-shrink:0;font-weight:700}
+.ifce-a11y-dialog{
+  border:2px solid #2d8647;border-radius:14px;max-width:min(440px,calc(100vw - 24px));
+  width:100%;padding:20px;color:#172719;background:#fff;
+  box-shadow:0 12px 40px rgba(0,0,0,.35);
+}
+.ifce-a11y-dialog::backdrop{background:rgba(0,0,0,.8)}
+.ifce-a11y-dialog h2{font-size:1.4rem;font-weight:800;margin:0 0 8px;color:#124d2c}
+.ifce-a11y-dialog p{font-size:1rem}
+.ifce-a11y-opcao{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  width:100%;min-height:48px;text-align:left;margin:8px 0;
+  border:2px solid #275c37;border-radius:8px;padding:10px 12px;
+  background:#fff;color:#172719;font-weight:700;
+}
+.ifce-a11y-opcao[aria-pressed="true"]{background:#def6e2;border-color:#124d2c}
+.ifce-a11y-opcao span{font-weight:600;font-size:.85rem}
+.ifce-a11y-status{min-height:22px;font-size:.9rem;margin-top:12px}
+:is(button,a,input,textarea,select,summary,[role="button"],[tabindex]):focus-visible{
+  outline:3px solid #0466db!important;outline-offset:3px!important;
+}
+html.ifce-a11y-texto-grande{font-size:125%!important}
+html.ifce-a11y-texto-grande #screen-onboarding{overflow-y:auto!important;overflow-x:hidden!important}
+html.ifce-a11y-texto-grande #bottom-nav button{
+  font-size:.9rem!important;min-width:75px;white-space:normal
+}
+html.ifce-a11y-texto-grande #painel-admin,
+html.ifce-a11y-texto-grande #portal-aluno{overflow-wrap:anywhere}
+html.ifce-a11y-texto-grande :is(input,select,textarea,button){
+  line-height:1.4;min-height:44px
+}
+html.ifce-a11y-alto-contraste #portal-aluno{
+  background:#fff!important;color:#101510!important
+}
+html.ifce-a11y-alto-contraste #portal-aluno .card-custom{
+  background:#fff!important;color:#101510!important;
+  border:2px solid #1d271e!important;box-shadow:none!important
+}
+html.ifce-a11y-alto-contraste #portal-aluno .text-muted,
+html.ifce-a11y-alto-contraste #portal-aluno .text-muted-custom{color:#252c27!important}
+html.ifce-a11y-alto-contraste #portal-aluno .list-group-item{
+  background:#fff!important;color:#111!important;border:2px solid #292929!important
+}
+html.ifce-a11y-alto-contraste #painel-admin .card-custom,
+html.ifce-a11y-alto-contraste #tela-login-admin .card-custom{
+  background:#080c09!important;color:#fff!important;
+  border:2px solid #fff!important;box-shadow:none!important
+}
+html.ifce-a11y-alto-contraste #painel-admin .text-muted-custom,
+html.ifce-a11y-alto-contraste #tela-login-admin .text-muted-custom{color:#f5fff7!important}
+html.ifce-a11y-alto-contraste #painel-admin :is(input,select,textarea),
+html.ifce-a11y-alto-contraste #tela-login-admin :is(input,select,textarea){
+  border:2px solid #fff!important
+}
+html.ifce-a11y-alto-contraste :focus-visible{
+  outline:4px solid #ffd600!important;outline-offset:3px!important
+}
+@media(prefers-reduced-motion:reduce){
+  html:focus-within{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important;
+    scroll-behavior:auto!important}
+}
+html.ifce-a11y-reduzir-movimento:focus-within{scroll-behavior:auto!important}
+html.ifce-a11y-reduzir-movimento *,
+html.ifce-a11y-reduzir-movimento *::before,
+html.ifce-a11y-reduzir-movimento *::after{
+  animation-duration:.01ms!important;animation-iteration-count:1!important;
+  transition-duration:.01ms!important;scroll-behavior:auto!important
+}
+
+/* Leitura com contraste reforçado na etapa de entrada. */
+html.ifce-a11y-alto-contraste #screen-onboarding{
+  background:#000!important;background-image:none!important;color:#fff!important
+}
+html.ifce-a11y-alto-contraste #screen-onboarding .subtitle-chem,
+html.ifce-a11y-alto-contraste #screen-onboarding .login-card-chem p,
+html.ifce-a11y-alto-contraste #screen-onboarding .input-group-chem label{color:#fff!important}
+html.ifce-a11y-alto-contraste #screen-onboarding .login-card-chem{border:2px solid #fff!important}
+.ifce-a11y-abrir{min-height:44px}
+
+
+/* Perfis por necessidade de uso, combináveis e opcionais.
+ * Leitura clara: linhas e parágrafos fáceis de acompanhar, sem ocultar conteúdo.
+ */
+html.ifce-a11y-leitura-clara :is(p,li,blockquote,summary,.list-group-item){
+  line-height:1.8!important;letter-spacing:.015em!important;word-spacing:.08em!important
+}
+html.ifce-a11y-leitura-clara :is(p,li,blockquote){
+  max-width:76ch
+}
+html.ifce-a11y-leitura-clara :is(p,li){margin-bottom:.95em}
+html.ifce-a11y-leitura-clara :is(input,textarea,select){
+  line-height:1.6!important
+}
+.ifce-a11y-guia{display:none}
+html.ifce-a11y-leitura-clara .ifce-a11y-guia,
+html.ifce-a11y-modo-tranquilo .ifce-a11y-guia{
+  display:block;background:#f3fff6;color:#133923;
+  padding:12px;border-left:4px solid #1e6a38;border-radius:6px;
+  font-size:1rem;line-height:1.7;max-width:70ch;margin:10px 0 16px
+}
+html.ifce-a11y-modo-tranquilo #tela-login-admin .ifce-a11y-guia,
+html.ifce-a11y-modo-tranquilo #painel-admin .ifce-a11y-guia,
+html.ifce-a11y-leitura-clara #tela-login-admin .ifce-a11y-guia,
+html.ifce-a11y-leitura-clara #painel-admin .ifce-a11y-guia{
+  background:#12291b;color:#fff;border-color:#a0ffc4
+}
+/* Menos estímulos: sem animações, gestos automáticos de navegação ou brilhos. */
+html.ifce-a11y-modo-tranquilo,
+html.ifce-a11y-modo-tranquilo body{
+  scroll-behavior:auto!important;background-image:none!important
+}
+html.ifce-a11y-modo-tranquilo *,
+html.ifce-a11y-modo-tranquilo *::before,
+html.ifce-a11y-modo-tranquilo *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+  text-shadow:none!important
+}
+html.ifce-a11y-modo-tranquilo .card-custom,
+html.ifce-a11y-modo-tranquilo .login-card-chem{
+  box-shadow:none!important
+}
+html.ifce-a11y-modo-tranquilo .chem-icon-box{filter:none!important}
+html.ifce-a11y-modo-tranquilo #screen-onboarding{
+  background-image:none!important;overflow-y:auto!important
+}
+/* Melhor uso com limitações motoras, tremor e toque por assistência. */
+html.ifce-a11y-alvos-maiores :is(button,[role="button"],a.btn,summary,
+  input[type="checkbox"],input[type="radio"]){
+  min-height:48px!important;min-width:48px
+}
+html.ifce-a11y-alvos-maiores :is(input:not([type="checkbox"]):not([type="radio"]),
+  select,textarea){min-height:48px!important}
+html.ifce-a11y-alvos-maiores #bottom-nav button{padding:12px!important}
+html.ifce-a11y-alvos-maiores .dot-chem{
+  min-width:48px;min-height:48px;background-clip:content-box!important;
+  padding:15px!important
+}
+html.ifce-a11y-texto-grande .navbar .container,
+html.ifce-a11y-alvos-maiores .navbar .container{gap:.5rem;flex-wrap:wrap}
+html.ifce-a11y-texto-grande .form-label,
+html.ifce-a11y-texto-grande .small,
+html.ifce-a11y-texto-grande #bottom-nav button{
+  font-size:1rem!important
+}
+html.ifce-a11y-texto-grande #painel-admin :is(button,input,select,textarea),
+html.ifce-a11y-texto-grande #portal-aluno :is(button,input,select,textarea){
+  font-size:1rem!important
+}
+
+/* O cadastro e a apresentação precisam continuar navegáveis com letras maiores. */
+html.ifce-a11y-leitura-clara #screen-onboarding{
+  overflow-y:auto!important;overflow-x:hidden!important
+}
+html.ifce-a11y-leitura-clara #screen-onboarding .slides-wrapper-chem{
+  min-height:0
+}
+html.ifce-a11y-texto-grande #portal-aluno .card-custom,
+html.ifce-a11y-leitura-clara #portal-aluno .card-custom{
+  min-width:0;overflow-wrap:anywhere
+}
+
+/* Comunicação sem fala, conteúdo alternativo e controle de estímulos */
+.ifce-caa-frases{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.ifce-caa-frases button{min-height:48px;white-space:normal;text-align:left}
+.ifce-video-iniciar{background:#102117;color:#fff;border:2px solid #99edb0;
+  border-radius:10px;min-height:65px;width:100%;padding:14px;cursor:pointer}
+.ifce-video-iniciar:focus-visible{outline:4px solid #ffd600!important}
+.ifce-video-conteudo{aspect-ratio:16/9;background:#102117;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ifce-video-conteudo iframe{width:100%;height:100%;border:0}
+.ifce-midia-texto{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.ifce-midia-alternativa{border:1px solid #286f3c;border-radius:9px;
+  padding:9px 12px;margin-top:9px;background:#f1fff4;color:#123b22}
+.ifce-midia-alternativa summary{cursor:pointer;font-weight:700}
+html.ifce-a11y-alto-contraste .ifce-midia-alternativa{
+  background:#000!important;color:#fff!important;border:2px solid #fff!important
+}
+html.ifce-a11y-leitura-clara .ifce-caa-frases button{
+  line-height:1.7;font-size:1rem
+}
+@media (forced-colors: active){
+  .ifce-video-iniciar,.ifce-caa-frases button,.ifce-midia-alternativa{
+    forced-color-adjust:auto;border:2px solid ButtonText
+  }
+  :focus-visible{outline:3px solid Highlight!important}
+}
+
+
+/* Aplicativo utilizável em telas estreitas, zoom alto e com controles assistivos. */
+.ifce-a11y-dialog{
+  max-height:calc(100dvh - 24px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.ifce-video-conteudo{min-width:0;max-width:100%}
+.ifce-video-conteudo iframe{max-width:100%}
+html.ifce-a11y-texto-grande .ifce-a11y-dialog,
+html.ifce-a11y-leitura-clara .ifce-a11y-dialog{
+  line-height:1.6;
+}
+@media(max-width:360px), (max-height:550px){
+  #screen-onboarding{
+    overflow-y:auto!important;overflow-x:hidden!important;
+    justify-content:flex-start!important;
+  }
+  #screen-onboarding .slides-wrapper-chem{min-height:380px;flex:1 0 auto}
+  .navbar-ifce .container{gap:8px;flex-wrap:wrap}
+  .ifce-a11y-dialog{padding:12px}
+  #portal-aluno,#painel-admin{min-width:0!important}
+  .card-custom{overflow-wrap:anywhere}
+  .ifce-caa-frases button{flex:1 1 100%}
+  #bottom-nav button{min-width:70px;padding:9px 4px}
+}
+@media(prefers-contrast:more){
+  .ifce-a11y-dialog{border:3px solid currentColor}
+  .ifce-a11y-opcao{border-width:3px}
+}

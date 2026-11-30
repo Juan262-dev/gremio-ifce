@@ -128,27 +128,50 @@ body{background-color:#f4f6f9}
   .slides-wrapper-chem,.chem-icon-box{transition:none!important;animation:none!important}
 }
 </style>
+<link rel="stylesheet" href="acessibilidade-ifce.css">
 </head>
 <body>
+<a class="ifce-pular" href="#portal-aluno" onclick="return IFCEAcessibilidade.pular(event)">Pular para entrada ou conteúdo principal</a>
+
+<dialog id="ifce-a11y-dialog" class="ifce-a11y-dialog" aria-labelledby="ifce-a11y-titulo" aria-describedby="ifce-a11y-descricao">
+  <h2 id="ifce-a11y-titulo">Acessibilidade</h2>
+  <p id="ifce-a11y-descricao">Personalize a leitura e a navegação. As escolhas são guardadas somente neste dispositivo.</p>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="textoGrande" aria-pressed="false">Texto maior <span data-ifce-a11y-estado="textoGrande">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="altoContraste" aria-pressed="false">Alto contraste <span data-ifce-a11y-estado="altoContraste">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="reduzirMovimento" aria-pressed="false">Reduzir animações <span data-ifce-a11y-estado="reduzirMovimento">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="leituraClara" aria-pressed="false">Leitura clara e espaçada <span data-ifce-a11y-estado="leituraClara">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="modoTranquilo" aria-pressed="false">Modo tranquilo, sem estímulos e gestos inesperados <span data-ifce-a11y-estado="modoTranquilo">Desativado</span></button>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="alvosMaiores" aria-pressed="false">Botões e áreas de toque maiores <span data-ifce-a11y-estado="alvosMaiores">Desativado</span></button>
+  <p class="small mb-1">As opções podem ser combinadas. Leitores de tela como TalkBack, VoiceOver e NVDA funcionam pelo próprio aparelho; não é preciso informar deficiência ou ativar um perfil especial.</p>
+  <button type="button" class="ifce-a11y-opcao" data-ifce-a11y-opcao="semCronometro" aria-pressed="false">Exercícios sem cronômetro <span data-ifce-a11y-estado="semCronometro">Desativado</span></button>
+  <p class="small">Esta opção vale para o quiz de estudo, não altera votações ou prazos oficiais.</p>
+  <p id="ifce-a11y-status" class="ifce-a11y-status" role="status" aria-live="polite"></p>
+  <div class="d-flex gap-2 flex-wrap mt-3">
+    <button type="button" class="btn btn-outline-success btn-sm" data-ifce-a11y-restaurar>Restaurar padrão</button>
+    <button type="button" class="btn btn-success btn-sm ms-auto" data-ifce-a11y-fechar>Concluir</button>
+  </div>
+</dialog>
 
 <div id="screen-onboarding">
   <div class="top-logo-chem">🏫 GRÊMIO IFCE</div>
+  <button type="button" class="btn btn-outline-light btn-sm ifce-a11y-abrir" onclick="IFCEAcessibilidade.abrir(this)">Acessibilidade</button>
+  <p class="ifce-a11y-guia" role="note">Para entrar no Portal: 1. Vá para a etapa 3 (Entrar). 2. Digite seu e-mail e senha. 3. Pressione “Acessar Portal”. Você pode usar somente o teclado.</p>
   <div class="slides-wrapper-chem" id="slidesWrapperChem">
-    <div class="slide-chem">
+    <div class="slide-chem" aria-hidden="false">
       <div class="chem-icon-box">🤝</div>
       <h1 class="highlight-title-chem">O GRÊMIO É <span>SEU</span></h1>
       <p class="subtitle-chem">Um espaço para estudantes de todos os cursos do IFCE Crateús ficarem informados e participarem.</p>
     </div>
-    <div class="slide-chem">
+    <div class="slide-chem" aria-hidden="true" inert>
       <div class="chem-icon-box">📣</div>
       <h1 class="highlight-title-chem">TUDO EM <span>UM LUGAR</span></h1>
       <p class="subtitle-chem">Acompanhe avisos e eventos, use a carteirinha, encontre materiais de estudo e envie sugestões ao Grêmio.</p>
     </div>
-    <div class="slide-chem">
+    <div class="slide-chem" aria-hidden="true" inert>
       <div class="login-card-chem">
         <h2>Entre no Portal</h2>
         <p>Use seu e-mail institucional para entrar no portal do <strong style="color:var(--ifce-accent-green)">Grêmio Estudantil IFCE</strong>.</p>
-        <div id="login-erro-aluno" class="alert alert-danger d-none p-2 small text-center mb-3"></div>
+        <div id="login-erro-aluno" role="alert" aria-live="assertive" class="alert alert-danger d-none p-2 small text-center mb-3"></div>
         <div class="input-group-chem"><label for="aluno-email-input">E-mail institucional</label><input type="email" id="aluno-email-input" placeholder="aluno@aluno.ifce.edu.br" autocomplete="username"></div>
         <div class="input-group-chem"><label for="aluno-senha-input">Senha</label><input type="password" id="aluno-senha-input" placeholder="******" autocomplete="current-password"></div>
         <button id="btn-login-aluno" onclick="fazerLoginAluno()" class="btn-green-chem">Acessar Portal</button>
@@ -156,10 +179,10 @@ body{background-color:#f4f6f9}
                     <p class="small text-center mt-2 mb-0" style="color:#a0b3a6;font-size:11px">Ao entrar ou criar conta, você concorda com a política de privacidade e os termos de uso (na seção Privacidade do portal). O portal guarda dados no seu aparelho para funcionar offline.</p>
                     <div id="cad-aluno" class="d-none mt-2">
                       <p class="small text-center mb-2" style="color:#a0b3a6">Use seu e-mail institucional (@aluno.ifce.edu.br). Após o envio, a gestão do Grêmio analisará o cadastro antes de liberar o acesso.</p>
-                      <input type="text" id="cad-nome" class="form-control form-control-sm mb-2" maxlength="80" placeholder="Nome completo">
-                      <input type="email" id="cad-email" class="form-control form-control-sm mb-2" maxlength="120" placeholder="seuemail@aluno.ifce.edu.br">
-                      <input type="password" id="cad-senha" class="form-control form-control-sm mb-2" maxlength="60" placeholder="Senha (mínimo 6 caracteres)">
-                      <input type="password" id="cad-senha2" class="form-control form-control-sm mb-2" maxlength="60" placeholder="Repita a senha">
+                      <input type="text" id="cad-nome" aria-label="Nome completo" class="form-control form-control-sm mb-2" maxlength="80" placeholder="Nome completo">
+                      <input type="email" id="cad-email" aria-label="E-mail institucional para cadastro" class="form-control form-control-sm mb-2" maxlength="120" placeholder="seuemail@aluno.ifce.edu.br">
+                      <input type="password" id="cad-senha" aria-label="Senha para cadastro" class="form-control form-control-sm mb-2" maxlength="60" placeholder="Senha (mínimo 6 caracteres)">
+                      <input type="password" id="cad-senha2" aria-label="Confirme a senha para cadastro" class="form-control form-control-sm mb-2" maxlength="60" placeholder="Repita a senha">
                       <button onclick="enviarCadastroAluno()" id="btn-cad-aluno" class="btn btn-sm btn-ifce w-100 fw-bold">Enviar cadastro</button>
                       <button onclick="document.getElementById('cad-aluno').classList.add('d-none')" class="btn btn-sm btn-link w-100 text-muted">Voltar ao login</button>
                     </div>
@@ -167,6 +190,7 @@ body{background-color:#f4f6f9}
       </div>
     </div>
   </div>
+  <p id="ifce-onboarding-status" class="visually-hidden" role="status" aria-live="polite">Etapa 1 de 3: conheça o Grêmio.</p>
   <div class="dots-container-chem">
     <div class="dot-chem active" onclick="irParaSlide(0)" role="button" tabindex="0" aria-label="Etapa 1: conheça o Grêmio" aria-pressed="true"></div>
     <div class="dot-chem" onclick="irParaSlide(1)" role="button" tabindex="0" aria-label="Etapa 2: descubra as funções" aria-pressed="false"></div>
@@ -177,11 +201,14 @@ body{background-color:#f4f6f9}
 <nav class="navbar navbar-dark navbar-ifce mb-4 sticky-top">
   <div class="container d-flex justify-content-between align-items-center">
     <span class="navbar-brand fw-bold m-0">Portal do Aluno - Grêmio IFCE</span>
-    <div class="d-flex align-items-center gap-2"><button id="btn-instalar" onclick="instalarApp()" class="btn btn-outline-light btn-sm" style="display:none">📲 Instalar</button><button id="btn-logout-aluno" onclick="fazerLogoutAluno()" class="btn btn-outline-light btn-sm d-none">Sair</button><button id="btn-sino" type="button" onclick="alternarPainelNotif()" aria-label="Novidades" aria-expanded="false" aria-controls="painel-notif">🔔<span id="sino-badge">0</span></button></div>
+    <div class="d-flex align-items-center gap-2"><button type="button" class="btn btn-outline-light btn-sm ifce-a11y-abrir" aria-label="Opções de acessibilidade" title="Acessibilidade" onclick="IFCEAcessibilidade.abrir(this)">Aa</button><button id="btn-instalar" onclick="instalarApp()" class="btn btn-outline-light btn-sm" style="display:none">📲 Instalar</button><button id="btn-logout-aluno" onclick="fazerLogoutAluno()" class="btn btn-outline-light btn-sm d-none">Sair</button><button id="btn-sino" type="button" onclick="alternarPainelNotif()" aria-label="Novidades" aria-expanded="false" aria-controls="painel-notif">🔔<span id="sino-badge">0</span></button></div>
   </div>
 </nav>
 
-<div class="container pb-5" id="portal-aluno" style="max-width:800px">
+<div class="container pb-5" id="portal-aluno" role="main" tabindex="-1" style="max-width:800px">
+  <p id="ifce-a11y-navegacao-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <p id="ifce-caa-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <p class="ifce-a11y-guia" role="note">Como usar: 1. Escolha uma área no menu inferior. 2. Selecione um conteúdo. 3. Leia as informações e use os botões. Para pedir ajuda, abra a área Perfil e escolha Ajuda.</p>
   <div id="estado-conexao-portal" class="alert alert-warning small mb-3" role="status" aria-live="polite" hidden></div>
   <div id="banner-portal" class="alert alert-warning text-center fw-bold mb-3 py-2" style="display:none"></div>
   <div class="card card-custom p-3 mb-4 bg-success-subtle border-0">
@@ -263,8 +290,9 @@ body{background-color:#f4f6f9}
       <div class="small opacity-75 mb-3">Carteirinha digital de participação</div>
       <div id="carteirinha-nome"></div>
       <div class="small mt-1">Turma: <strong id="carteirinha-turma"></strong></div>
-      <div id="carteirinha-qr" aria-label="QR Code para conferência no Painel Administrativo"></div>
+      <div id="carteirinha-qr" role="img" aria-label="QR Code gráfico, não necessário para leitura do nome e da turma"></div>
       <div class="small text-center">Escaneie para conferir o cadastro no Painel Administrativo</div>
+      <p class="small text-center mt-2">Não consegue usar o QR Code? Seu nome e turma estão escritos acima. Peça à equipe uma conferência acessível, sem divulgar dados pessoais.</p>
       <div class="small opacity-75 text-center" id="carteirinha-emissao"></div>
     </div>
     <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
@@ -299,10 +327,11 @@ body{background-color:#f4f6f9}
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">📚 Estudos</h5>
     <p class="text-muted small mb-3">Materiais para estudar para as provas: resumos, listas de exercícios, provas antigas e vídeos.</p>
     <div id="lista-provas-aluno" class="mb-3"></div>
+    <p class="small text-muted">Arquivos externos podem não ter acessibilidade suficiente. Se precisar de versão em texto, legenda, descrição de imagem ou formato acessível, use a seção Ajuda.</p>
     <div class="row g-2 mb-3">
-      <div class="col-6"><select id="est-disc" class="form-select form-select-sm" onchange="renderEstudos()"><option value="">Todas as disciplinas</option></select></div>
-      <div class="col-6"><select id="est-tipo" class="form-select form-select-sm" onchange="renderEstudos()"><option value="">Todos os tipos</option><option>Resumo</option><option>Lista de exercícios</option><option>Prova antiga</option><option>Vídeo</option><option>Link</option></select></div>
-      <div class="col-12"><input type="search" id="est-busca" class="form-control form-control-sm" placeholder="🔍 Buscar material..." oninput="renderEstudos()"></div>
+      <div class="col-6"><label class="visually-hidden" for="est-disc">Filtrar por disciplina</label><select id="est-disc" class="form-select form-select-sm" onchange="renderEstudos()"><option value="">Todas as disciplinas</option></select></div>
+      <div class="col-6"><label class="visually-hidden" for="est-tipo">Filtrar por tipo de material</label><select id="est-tipo" class="form-select form-select-sm" onchange="renderEstudos()"><option value="">Todos os tipos</option><option>Resumo</option><option>Lista de exercícios</option><option>Prova antiga</option><option>Vídeo</option><option>Link</option></select></div>
+      <div class="col-12"><label class="visually-hidden" for="est-busca">Buscar material pelo título, disciplina ou descrição</label><input type="search" id="est-busca" class="form-control form-control-sm" placeholder="🔍 Buscar material..." oninput="renderEstudos()"></div>
     </div>
     <div id="lista-estudos-aluno"><p class="text-muted small">Carregando materiais...</p></div>
   </div>
@@ -485,10 +514,11 @@ body{background-color:#f4f6f9}
     <p class="text-muted small mb-2">Escolha as matérias, quantas questões quer e o modo. As questões são sorteadas na hora. Suas respostas não são guardadas.</p>
     <div id="quiz-discs" class="mb-2"></div>
     <div class="row g-2 mb-2">
-      <div class="col-4"><select id="quiz-qtd" class="form-select form-select-sm"><option value="5">5 questões</option><option value="10">10 questões</option><option value="15">15 questões</option></select></div>
-      <div class="col-8"><select id="quiz-modo" class="form-select form-select-sm"><option value="treino">Treino (resposta na hora)</option><option value="prova">Prova simulada (2 min por questão)</option></select></div>
+      <div class="col-4"><label class="visually-hidden" for="quiz-qtd">Quantidade de questões</label><select id="quiz-qtd" class="form-select form-select-sm"><option value="5">5 questões</option><option value="10">10 questões</option><option value="15">15 questões</option></select></div>
+      <div class="col-8"><label class="visually-hidden" for="quiz-modo">Modo de estudo</label><select id="quiz-modo" class="form-select form-select-sm"><option value="treino">Treino (resposta na hora)</option><option value="prova">Prova simulada (2 min por questão)</option></select></div>
       <div class="col-12"><button onclick="quizIniciar()" class="btn btn-ifce btn-sm fw-bold w-100">Gerar e começar</button></div>
     </div>
+    <p class="small text-muted mb-1">Se precisar de mais tempo, ative “Exercícios sem cronômetro” em Acessibilidade. Essa opção vale somente para o quiz de estudo.</p>
     <small id="quiz-info" class="text-muted d-block mb-2"></small>
     <div id="quiz-box"></div>
   </div>
@@ -502,7 +532,7 @@ body{background-color:#f4f6f9}
 
   <div id="sec-videos" class="card card-custom p-4 mb-4">
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">🎬 Vídeos de Aula Prática</h5>
-    <p class="text-muted small mb-3">Reveja as aulas práticas do laboratório quando quiser.</p>
+    <p class="text-muted small mb-3">Reveja as aulas práticas do laboratório quando quiser. Se o vídeo não tiver legendas, peça ao Grêmio uma alternativa em texto. As principais informações também ficam nos comunicados.</p>
     <div id="lista-videos-aluno"><p class="text-muted small">Carregando vídeos...</p></div>
   </div>
 
@@ -536,7 +566,18 @@ body{background-color:#f4f6f9}
     <div id="plantao-box" class="alert alert-light small mb-3 d-none"></div>
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">🆘 Preciso de ajuda</h5>
     <p class="text-muted small mb-3">Algo não funciona no portal ou você tem uma dúvida? Conte aqui que o responsável pelo sistema responde.</p>
+    <fieldset class="mb-2"><legend class="small fw-bold">Frases prontas para pedir ajuda sem precisar falar</legend>
+      <p class="small text-muted">Escolha uma frase, edite sua mensagem e pressione “Enviar pedido” somente quando quiser.</p>
+      <div class="ifce-caa-frases">
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="ajuda" data-ifce-caa-alvo="aj-desc">Preciso de ajuda</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="acesso" data-ifce-caa-alvo="aj-desc">Não consigo acessar</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="escrito" data-ifce-caa-alvo="aj-desc">Orientação por escrito</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="alternativa" data-ifce-caa-alvo="aj-desc">Solicitar conteúdo acessível</button>
+      </div>
+    </fieldset>
+    <label class="form-label" for="aj-cat">Tipo de pedido</label>
     <select id="aj-cat" class="form-select mb-2"><option>Algo não funciona</option><option>Não consigo acessar algo</option><option>Dúvida de como usar</option><option>Outro</option></select>
+    <label for="aj-desc" class="form-label">Escreva ou escolha uma frase para seu pedido</label>
     <textarea id="aj-desc" class="form-control mb-2" rows="3" maxlength="800" placeholder="Descreva o que aconteceu..."></textarea>
     <button id="aj-btn" onclick="criarChamadoAluno()" class="btn btn-ifce fw-bold w-100">Enviar pedido</button>
     <div id="aj-msg" class="small mt-2"></div>
@@ -549,6 +590,15 @@ body{background-color:#f4f6f9}
   <div id="sec-sugestoes" class="card card-custom p-4 mb-4">
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">💡 Enviando Sugestões ao Grêmio</h5>
     <p class="text-muted small mb-3">Mande suas ideias, críticas ou dúvidas para a gestão do Grêmio Estudantil.</p>
+    <fieldset class="mb-2"><legend class="small fw-bold">Formas de começar sua mensagem</legend>
+      <p class="small text-muted">Frases opcionais de comunicação alternativa. Nenhuma mensagem é enviada automaticamente.</p>
+      <div class="ifce-caa-frases">
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="participar" data-ifce-caa-alvo="sugestao-texto">Quero participar</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="sugestao" data-ifce-caa-alvo="sugestao-texto">Tenho uma sugestão</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="escrito" data-ifce-caa-alvo="sugestao-texto">Preferência por texto</button>
+      </div>
+    </fieldset>
+    <label for="sugestao-texto" class="form-label">Sua mensagem para o Grêmio</label>
     <div class="mb-3"><textarea id="sugestao-texto" class="form-control" rows="3" maxlength="1000" placeholder="Escreva sua sugestão aqui..."></textarea></div>
     <button onclick="enviarSugestao()" class="btn btn-ifce fw-bold w-100">Enviar Sugestão</button>
     <hr class="my-4">
@@ -579,7 +629,8 @@ body{background-color:#f4f6f9}
     <strong>🔔 Novidades</strong>
     <button class="btn btn-sm btn-outline-success" onclick="marcarLidas()">Marcar como lidas</button>
   </div>
-  <div id="lista-notif" aria-live="polite"></div>
+  <p id="ifce-a11y-notificacoes-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="lista-notif" aria-live="off"></div>
 </div>
 
 <div id="aviso-offline" class="d-none text-center small fw-bold py-2 px-3" style="position:fixed;top:0;left:0;right:0;z-index:1080;background:#fff3cd;color:#664d03;border-bottom:1px solid #ffe69c">Sem conexão: você está vendo os dados guardados. Votos, inscrições e envios voltam quando a internet voltar.</div>
@@ -605,6 +656,7 @@ body{background-color:#f4f6f9}
 <script src="portal-navegacao.js"></script>
 <script src="portal-eventos-v2.js"></script>
 <script src="portal-experiencia-2027.js"></script>
+<script src="acessibilidade-ifce.js"></script>
 
 <script>
 const firebaseConfig = {
@@ -723,6 +775,15 @@ let slideAtual = 0;
 function irParaSlide(i) {
   slideAtual = i;
   document.getElementById('slidesWrapperChem').style.transform = `translateX(-${i * 100}%)`;
+  // Slides fora da tela deixam de aceitar foco e leitura por tecnologias assistivas.
+  document.querySelectorAll('.slide-chem').forEach((painel,n)=>{
+    painel.setAttribute('aria-hidden',String(n !== i));
+    if(n === i) painel.removeAttribute('inert');
+    else painel.setAttribute('inert','');
+  });
+  const status = document.getElementById('ifce-onboarding-status');
+  if(status) status.textContent = ['Etapa 1 de 3: conheça o Grêmio.',
+    'Etapa 2 de 3: conheça os recursos.','Etapa 3 de 3: entrar ou solicitar cadastro.'][i] || '';
   document.querySelectorAll('.dot-chem').forEach((d, n) => {
     const ativo = n === i;
     d.classList.toggle('active', ativo);
@@ -740,6 +801,7 @@ let startX = 0;
 const ob = document.getElementById('screen-onboarding');
 ob.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
 ob.addEventListener('touchend', e => {
+  if (document.documentElement.classList.contains('ifce-a11y-modo-tranquilo')) return;
   if (e.target.closest('input,button')) return;
   const dx = e.changedTouches[0].clientX - startX;
   if (dx < -50 && slideAtual < 2) irParaSlide(slideAtual + 1);
@@ -1214,8 +1276,9 @@ function renderEstudos() {
         <span class="badge ${cor[e.tipo] || 'bg-secondary'} ms-2" style="white-space:nowrap">${esc(e.tipo || 'Link')}</span>
       </div>
       ${e.descricao ? `<p class="mb-2 small text-dark" style="white-space:pre-wrap">${esc(e.descricao)}</p>` : ''}
-      ${ok ? playerHTML(e.link) : ''}
-      ${ok ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ifce fw-bold mt-2">Abrir material ↗</a>` : ''}
+      ${ok ? playerHTML(e.link,e.titulo) : ''}
+      ${!e.descricao ? '<p class="small text-muted mb-1">Descrição do material não informada. Solicite uma alternativa acessível se precisar.</p>' : ''}
+      ${ok ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir material: ${esc(e.titulo)} (nova aba)" class="btn btn-sm btn-ifce fw-bold mt-2">Abrir material (nova aba)</a>` : ''}
     </div>`;
   };
   const ord = [...lista].sort((a, b) => (a.disciplina || 'Sem disciplina').localeCompare(b.disciplina || 'Sem disciplina') || ordem.indexOf(a.tipo) - ordem.indexOf(b.tipo));
@@ -1231,17 +1294,45 @@ function embedDe(url) {
   if (m) return { tipo: 'Google Drive', src: 'https://drive.google.com/file/d/' + m[1] + '/preview' };
   return null;
 }
-function playerHTML(url) {
+function playerHTML(url,titulo) {
   const e = embedDe(url);
   if (!e) return '';
-  return `<div style="position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#000"><iframe src="${e.src}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>`;
+  // O vídeo só começa a carregar após ação explícita, evitando surpresas sensoriais.
+  return `<div class="ifce-video-conteudo"><button type="button" class="ifce-video-iniciar"
+    data-ifce-abrir-video="${esc(url)}" data-ifce-titulo-video="${esc(titulo || 'Aula prática')}">▶ Reproduzir vídeo: ${esc(titulo || 'Aula prática')}.
+    Pode conter luzes e movimento.</button></div>`;
 }
+['lista-videos-aluno','lista-estudos-aluno'].forEach(id => document.getElementById(id).addEventListener('click', evento => {
+  const botao = evento.target.closest('[data-ifce-abrir-video]');
+  if (!botao) return;
+  const e = embedDe(botao.dataset.ifceAbrirVideo || '');
+  const area = botao.closest('.ifce-video-conteudo');
+  if (!e || !area) return;
+  const quadro = document.createElement('iframe');
+  quadro.title = 'Vídeo: ' + (botao.dataset.ifceTituloVideo || 'Aula prática');
+  quadro.src = e.src;
+  quadro.allow = 'picture-in-picture; fullscreen';
+  quadro.allowFullscreen = true;
+  quadro.referrerPolicy = 'strict-origin-when-cross-origin';
+  area.replaceChildren(quadro);
+}));
 function carregarVideos() {
   lista('lista-videos-aluno', db.collection('videos').orderBy('criadoEm', 'desc'), 'Nenhum vídeo publicado por enquanto. As aulas práticas aparecem aqui.', v => `
     <div class="list-group-item">
       <h6 class="fw-bold text-success mb-1">${esc(v.titulo)}</h6>
       ${v.descricao ? `<p class="mb-2 small text-dark" style="white-space:pre-wrap">${esc(v.descricao)}</p>` : ''}
-      ${playerHTML(v.url)}
+      <p class="small text-dark mb-2">Escolha reproduzir apenas quando quiser. O material externo pode conter luzes e movimento.</p>
+      ${playerHTML(v.url,v.titulo)}
+      <p class="small text-dark mt-2 mb-1">${v.legendasRevisadas === true ? 'Legendas revisadas pela equipe.' : 'Legendas não confirmadas.'}</p>
+      ${v.transcricao
+        ? `<details class="ifce-midia-alternativa"><summary>Transcrição textual do vídeo</summary><p class="ifce-midia-texto mt-2 mb-0">${esc(v.transcricao)}</p></details>`
+        : '<p class="small text-dark">Transcrição ainda não disponível. Peça uma alternativa em texto ao Grêmio.</p>'}
+      ${v.audiodescricao
+        ? `<details class="ifce-midia-alternativa"><summary>Descrição das informações visuais</summary><p class="ifce-midia-texto mt-2 mb-0">${esc(v.audiodescricao)}</p></details>`
+        : '<p class="small text-dark">Audiodescrição ainda não publicada.</p>'}
+      ${v.librasUrl && embedDe(v.librasUrl)
+        ? `<p class="mt-2 mb-1"><a href="${esc(v.librasUrl)}" target="_blank" rel="noopener noreferrer">Assistir à versão em Libras (abre nova aba)</a></p>`
+        : '<p class="small text-dark">Versão em Libras não informada.</p>'}
       ${v.criadoEm ? `<span class="badge bg-light text-muted border mt-2">${esc(dataHoraBR(v.criadoEm))}</span>` : ''}
     </div>`);
 }
@@ -1437,6 +1528,13 @@ function renderNotificacoes() {
   badge.textContent = itens.length > 9 ? '9+' : itens.length;
   badge.style.display = itens.length ? 'inline-block' : 'none';
   const alertas = [...itens, ...inscricoes];
+  const statusLeitor = document.getElementById('ifce-a11y-notificacoes-status');
+  const resumo = alertas.length ?
+    alertas.length + ' atualizações disponíveis. Abra Novidades para consultar.' :
+    'Não há atualizações disponíveis.';
+  if (statusLeitor && statusLeitor.textContent !== resumo) statusLeitor.textContent = resumo;
+  document.getElementById('btn-sino').setAttribute('aria-label', 'Novidades: ' +
+    alertas.length + (alertas.length === 1 ? ' atualização' : ' atualizações'));
   document.getElementById('lista-notif').innerHTML = alertas.length
     ? alertas.map(i => `<button type="button" class="item-notif" data-alvo="${i.alvo}">${esc(i.txt)}</button>`).join('')
     : '<p class="text-muted small px-3 pb-3 mb-0">Nada de novo por enquanto. 🎉</p>';
@@ -2668,30 +2766,34 @@ function quizIniciar() {
   if (!fila.length) { aviso('Não há questões nessas matérias ainda.', 'warning'); return; }
   if (fila.length < pedidas) aviso(`Só consegui montar ${fila.length} questão(ões) nessas matérias.`, 'warning');
   if (quiz && quiz.timer) clearInterval(quiz.timer);
-  quiz = { fila, i: 0, respostas: [], respondida: false, modo, timer: null, fim: modo === 'prova' ? Date.now() + fila.length * 2 * 60000 : 0 };
-  if (modo === 'prova') quiz.timer = setInterval(quizTique, 1000);
+  const cronometrado = modo === 'prova' &&
+    !document.documentElement.classList.contains('ifce-a11y-sem-cronometro');
+  quiz = { fila, i: 0, respostas: [], respondida: false, modo, timer: null,
+    fim: cronometrado ? Date.now() + fila.length * 2 * 60000 : 0 };
+  if (cronometrado) quiz.timer = setInterval(quizTique, 1000);
   quizMostrar();
 }
 function quizTique() {
-  if (!quiz) return;
+  if (!quiz || !quiz.fim) return;
   const resta = quiz.fim - Date.now();
   if (resta <= 0) { quizResultado(true); return; }
   const el = document.getElementById('quiz-tempo');
   if (el) el.textContent = 'Tempo: ' + String(Math.floor(resta / 60000)).padStart(2, '0') + ':' + String(Math.floor(resta % 60000 / 1000)).padStart(2, '0');
 }
 const imgQuestao = q => (q.imagem && /^(https:\/\/|imagens\/)/i.test(q.imagem))
-  ? `<img src="${esc(q.imagem)}" alt="Imagem da questão" loading="lazy" class="img-fluid rounded mb-2 d-block mx-auto" style="max-height:340px">`
+  ? `<img src="${esc(q.imagem)}" alt="${esc(q.descricaoImagem || IFCEAcessibilidade.descricaoDaQuestao(q))}" loading="lazy" class="img-fluid rounded mb-2 d-block mx-auto" style="max-height:340px">`
   : '';
 function quizMostrar() {
   const box = document.getElementById('quiz-box');
   if (quiz.i >= quiz.fila.length) { quizResultado(false); return; }
   const q = quiz.fila[quiz.i];
-  const tempo = quiz.modo === 'prova' ? '<div id="quiz-tempo" class="small fw-bold text-danger mb-1"></div>' : '';
+  const tempo = quiz.fim ? '<div id="quiz-tempo" class="small fw-bold text-danger mb-1"></div>' :
+    quiz.modo === 'prova' ? '<p class="small text-success">Quiz de estudo sem cronômetro.</p>' : '';
   box.innerHTML = `${tempo}${imgQuestao(q)}<div class="small text-muted mb-1">Questão ${quiz.i + 1} de ${quiz.fila.length} • ${esc(q.disciplina || '')}</div>
-    <p class="fw-bold">${esc(q.enunciado)}</p>
+    <p class="fw-bold" style="white-space:pre-wrap">${esc(q.enunciado)}</p>
     <div class="list-group mb-2">${(q.alternativas || []).map((t, k) => `<button type="button" class="list-group-item list-group-item-action" data-quiz="resp" data-opcao="${k}">${'ABCD'[k]}) ${esc(t)}</button>`).join('')}</div>
-    <div id="quiz-feed"></div>`;
-  if (quiz.modo === 'prova') quizTique();
+    <div id="quiz-feed" role="status" aria-live="polite"></div>`;
+  if (quiz.fim) quizTique();
 }
 function responderQuiz(k) {
   if (!quiz || quiz.respondida) return;
@@ -2704,7 +2806,8 @@ function responderQuiz(k) {
     if (idx === Number(q.correta)) b.classList.add('list-group-item-success');
     else if (idx === k) b.classList.add('list-group-item-danger');
   });
-  document.getElementById('quiz-feed').innerHTML = `<div class="alert ${certa ? 'alert-success' : 'alert-danger'} py-2 small fw-bold">${certa ? 'Isso mesmo! ✅' : 'Quase! A resposta certa está em verde. ❌'}</div>
+  const respostaCorreta = (q.alternativas || [])[Number(q.correta)];
+  document.getElementById('quiz-feed').innerHTML = `<div class="alert ${certa ? 'alert-success' : 'alert-danger'} py-2 small fw-bold">${certa ? 'Isso mesmo! ✅' : 'Quase! A resposta correta é: ' + esc(respostaCorreta || 'Consulte as alternativas indicadas.') + '.'}</div>
     ${q.explicacao ? `<p class="small text-dark" style="white-space:pre-wrap">${esc(q.explicacao)}</p>` : ''}
     <button data-quiz="prox" class="btn btn-ifce btn-sm fw-bold">${quiz.i + 1 < quiz.fila.length ? 'Próxima' : 'Ver resultado'}</button>`;
 }

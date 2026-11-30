@@ -238,3 +238,51 @@ produção. O PR #38 já foi integrado à main; as alterações deste PR foram r
 evidência de código, não de implantação de produção. Não houve
 publicação de regras, Functions, migração, restauração ou liberação de
 uso estudantil por esta rodada.
+
+## Revisão de acessibilidade e inclusão
+
+Acesso às preferências antes do login, sem enviar dados ao Firebase:
+texto maior, contraste alto e movimento reduzido (inclusive preferência do
+sistema operacional). O Portal e o Painel usam a mesma configuração local.
+
+Garantias testáveis por código: rótulos para campos essenciais, status de
+erros, foco visível, atalho para entrada/conteúdo, diálogo com botões de
+estado, saída com Escape no diálogo nativo, ajustes opcionais e retorno ao
+padrão. Assets públicos de acessibilidade podem ser armazenados offline
+pelo Portal, sem dados pessoais em cache.
+
+**Pendente para homologação humana:** testes com NVDA, TalkBack e VoiceOver;
+uso por teclado sem mouse; zoom 200% e 400%; legendas, transcrições e
+audiodescrição reais de cada vídeo; avaliação com estudantes com deficiência
+e revisão WCAG 2.2. Não há alegação de certificação automática nem publicação.
+
+## Ampliação de inclusão (PR #40, fase complementar)
+
+As preferências de acessibilidade cobrem agora leitura clara, modo tranquilo
+e botões maiores, combináveis com texto maior, contraste e movimento reduzido.
+Etapas de entrada que não aparecem visualmente ficam inertes para teclado e
+leitores de tela; avisos de navegação e quiz são textuais. Vídeos recebem
+títulos acessíveis e imagens de questões admitem descrição, com aviso quando
+ausente. **Descrições genéricas não substituem revisão humana da mídia**.
+
+Consulte `docs/acessibilidade/CHECKLIST-INCLUSAO.md` para os grupos de
+necessidades contemplados, limitações e testes manuais ainda pendentes.
+Nenhuma adequação garante, sozinha, atendimento integral a todas as
+deficiências. Não há coleta de diagnósticos nem mudança de regras do Firebase.
+
+## Ampliação adicional de acessibilidade — materiais e comunicação (PR #40)
+
+Cadastro de novos vídeos exige transcrição escrita e aceita legendas
+revisadas, descrição textual de imagens/ações e link de vídeo em Libras
+validado; o Portal oferece alternativas escritas, só inicia vídeos após
+clique e sinaliza pendências dos vídeos antigos. Enunciados de novas
+questões com imagem devem incluir descrição textual **sem revelar
+resposta**. Suporte e sugestões têm frases de CAA editáveis e nenhum
+envio automático. Quiz educacional admite retirar cronômetro quando
+escolhido nas preferências, sem afetar eleições ou regras de inscrição.
+
+Checklist de riscos e validações em
+`docs/acessibilidade/CHECKLIST-INCLUSAO.md`. Exige revisão de conteúdo
+por pessoas e testes com leitores de tela, tecnologia Braille e
+dispositivos alternativos. **Não há certificação ou homologação real
+automática.**
