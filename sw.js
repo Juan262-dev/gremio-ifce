@@ -5,7 +5,7 @@ const CACHE_PREFIX = 'gremio-';
 const SCOPE = new URL(self.registration.scope);
 const JS_PUBLICOS = new Set([
   'laboratorio-quimica.js', 'laboratorio-avancado.js',
-  'portal-navegacao.js', 'portal-notas.js', 'portal-frequencia.js', 'portal-eventos-v2.js', 'portal-experiencia-2027.js', 'portal-central-ajuda.js', 'acessibilidade-ifce.js', 'carteirinha-aluno.js'
+  'portal-navegacao.js', 'portal-notas.js', 'portal-frequencia.js', 'portal-academico.js', 'portal-eventos-v2.js', 'portal-experiencia-2027.js', 'portal-central-ajuda.js', 'acessibilidade-ifce.js', 'carteirinha-aluno.js'
 ]);
 const CSS_PUBLICOS = new Set(['acessibilidade-ifce.css']);
 function portalDocument(relativo) {
