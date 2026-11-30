@@ -87,3 +87,73 @@ html.ifce-a11y-alto-contraste #screen-onboarding .login-card-chem p,
 html.ifce-a11y-alto-contraste #screen-onboarding .input-group-chem label{color:#fff!important}
 html.ifce-a11y-alto-contraste #screen-onboarding .login-card-chem{border:2px solid #fff!important}
 .ifce-a11y-abrir{min-height:44px}
+
+
+/* Perfis por necessidade de uso, combináveis e opcionais.
+ * Leitura clara: linhas e parágrafos fáceis de acompanhar, sem ocultar conteúdo.
+ */
+html.ifce-a11y-leitura-clara :is(p,li,blockquote,summary,.list-group-item){
+  line-height:1.8!important;letter-spacing:.015em!important;word-spacing:.08em!important
+}
+html.ifce-a11y-leitura-clara :is(p,li,blockquote){
+  max-width:76ch
+}
+html.ifce-a11y-leitura-clara :is(p,li){margin-bottom:.95em}
+html.ifce-a11y-leitura-clara :is(input,textarea,select){
+  line-height:1.6!important
+}
+.ifce-a11y-guia{display:none}
+html.ifce-a11y-leitura-clara .ifce-a11y-guia,
+html.ifce-a11y-modo-tranquilo .ifce-a11y-guia{
+  display:block;background:#f3fff6;color:#133923;
+  padding:12px;border-left:4px solid #1e6a38;border-radius:6px;
+  font-size:1rem;line-height:1.7;max-width:70ch;margin:10px 0 16px
+}
+html.ifce-a11y-modo-tranquilo #tela-login-admin .ifce-a11y-guia,
+html.ifce-a11y-modo-tranquilo #painel-admin .ifce-a11y-guia,
+html.ifce-a11y-leitura-clara #tela-login-admin .ifce-a11y-guia,
+html.ifce-a11y-leitura-clara #painel-admin .ifce-a11y-guia{
+  background:#12291b;color:#fff;border-color:#a0ffc4
+}
+/* Menos estímulos: sem animações, gestos automáticos de navegação ou brilhos. */
+html.ifce-a11y-modo-tranquilo,
+html.ifce-a11y-modo-tranquilo body{
+  scroll-behavior:auto!important;background-image:none!important
+}
+html.ifce-a11y-modo-tranquilo *,
+html.ifce-a11y-modo-tranquilo *::before,
+html.ifce-a11y-modo-tranquilo *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+  text-shadow:none!important
+}
+html.ifce-a11y-modo-tranquilo .card-custom,
+html.ifce-a11y-modo-tranquilo .login-card-chem{
+  box-shadow:none!important
+}
+html.ifce-a11y-modo-tranquilo .chem-icon-box{filter:none!important}
+html.ifce-a11y-modo-tranquilo #screen-onboarding{
+  background-image:none!important;overflow-y:auto!important
+}
+/* Melhor uso com limitações motoras, tremor e toque por assistência. */
+html.ifce-a11y-alvos-maiores :is(button,[role="button"],a.btn,summary,
+  input[type="checkbox"],input[type="radio"]){
+  min-height:48px!important;min-width:48px
+}
+html.ifce-a11y-alvos-maiores :is(input:not([type="checkbox"]):not([type="radio"]),
+  select,textarea){min-height:48px!important}
+html.ifce-a11y-alvos-maiores #bottom-nav button{padding:12px!important}
+html.ifce-a11y-alvos-maiores .dot-chem{
+  min-width:48px;min-height:48px;background-clip:content-box!important;
+  padding:15px!important
+}
+html.ifce-a11y-texto-grande .navbar .container,
+html.ifce-a11y-alvos-maiores .navbar .container{gap:.5rem;flex-wrap:wrap}
+html.ifce-a11y-texto-grande .form-label,
+html.ifce-a11y-texto-grande .small,
+html.ifce-a11y-texto-grande #bottom-nav button{
+  font-size:1rem!important
+}
+html.ifce-a11y-texto-grande #painel-admin :is(button,input,select,textarea),
+html.ifce-a11y-texto-grande #portal-aluno :is(button,input,select,textarea){
+  font-size:1rem!important
+}

@@ -43,14 +43,15 @@ function fakeDoc(){
  };
  return {doc,classes,labels,state,dialog,elems,listeners,element};
 }
-test("preferências só admitem três booleanos e ficam locais ao navegador",()=>{
+test("preferências só admitem seis booleanos e ficam locais ao navegador",()=>{
  const db=storage();
  assert.deepEqual(a11y.carregar(db),a11y.PADRAO);
  const valores={textoGrande:true,altoContraste:1,reduzirMovimento:true,
   campoPrivado:"dados sensíveis",uid:"aluno123"};
  assert.equal(a11y.salvar(db,valores),true);
  const r=a11y.carregar(db);
- assert.deepEqual(r,{textoGrande:true,altoContraste:false,reduzirMovimento:true});
+ assert.deepEqual(r,{textoGrande:true,altoContraste:false,reduzirMovimento:true,
+  leituraClara:false,modoTranquilo:false,alvosMaiores:false});
  assert.equal(Object.hasOwn(r,"uid"),false);
  assert.doesNotMatch(db.value(a11y.CHAVE),/campoPrivado|dados sensíveis|aluno123/);
  db.setItem(a11y.CHAVE,"{inválido");
@@ -73,6 +74,13 @@ test("classe, estado aria-pressed e mensagem de status acompanham preferências"
  assert.equal(a11y.atualizar("opcaoNaoExiste"),false);
  assert.equal(a11y.atualizar("altoContraste"),true);
  assert.equal(e.classes.has("ifce-a11y-alto-contraste"),true);
+ for(const [key,klass] of [["leituraClara","ifce-a11y-leitura-clara"],
+   ["modoTranquilo","ifce-a11y-modo-tranquilo"],
+   ["alvosMaiores","ifce-a11y-alvos-maiores"]]){
+   assert.equal(a11y.atualizar(key),true);
+   assert.equal(e.classes.has(klass),true);
+   assert.equal(e.state["opcao:"+key].attributes["aria-pressed"],"true");
+ }
  a11y.fechar();
  assert.equal(e.dialog.open,false);
  assert.ok(button.focusCount>=1);
@@ -114,6 +122,8 @@ test("dois aplicativos preservam visual IFCE e oferecem controles sem exigir log
   assert.match(html,/data-ifce-a11y-opcao="textoGrande" aria-pressed="false"/);
   assert.match(html,/data-ifce-a11y-opcao="altoContraste" aria-pressed="false"/);
   assert.match(html,/data-ifce-a11y-opcao="reduzirMovimento" aria-pressed="false"/);
+  for(const id of ["leituraClara","modoTranquilo","alvosMaiores"])
+    assert.match(html,new RegExp('data-ifce-a11y-opcao="'+id+'" aria-pressed="false"'));
   assert.match(html,/onclick="IFCEAcessibilidade.abrir\(this\)"/);
   assert.match(html,/role="main" tabindex="-1"/);
   assert.match(html,/navbar-ifce/);
@@ -134,6 +144,8 @@ test("preferência de movimento do sistema e alta legibilidade têm alternativa 
  assert.match(css,/\.ifce-a11y-reduzir-movimento/);
  assert.match(css,/\.ifce-a11y-texto-grande/);
  assert.match(css,/\.ifce-a11y-alto-contraste/);
+ for(const opt of ["leitura-clara","modo-tranquilo","alvos-maiores"])
+   assert.ok(css.includes("ifce-a11y-"+opt),opt);
  assert.match(css,/:focus-visible/);
  assert.match(css,/#screen-onboarding/);
  assert.match(css,/min-height:44px/);

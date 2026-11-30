@@ -14,10 +14,14 @@
 })(typeof globalThis!=="undefined"?globalThis:this,function(){
   "use strict";
   const CHAVE="ifce-preferencias-acessibilidade-v1";
+  // Opções por necessidade funcional, nunca por diagnóstico ou identidade.
   const OPCOES=Object.freeze({textoGrande:"ifce-a11y-texto-grande",
     altoContraste:"ifce-a11y-alto-contraste",
-    reduzirMovimento:"ifce-a11y-reduzir-movimento"});
-  const PADRAO=Object.freeze({textoGrande:false,altoContraste:false,reduzirMovimento:false});
+    reduzirMovimento:"ifce-a11y-reduzir-movimento",
+    leituraClara:"ifce-a11y-leitura-clara",
+    modoTranquilo:"ifce-a11y-modo-tranquilo",
+    alvosMaiores:"ifce-a11y-alvos-maiores"});
+  const PADRAO=Object.freeze(Object.fromEntries(Object.keys(OPCOES).map(k=>[k,false])));
   let doc=null,win=null,anterior=null,preferencias={...PADRAO};
   function validar(valor){
     if(!valor||typeof valor!=="object"||Array.isArray(valor))return {...PADRAO};
