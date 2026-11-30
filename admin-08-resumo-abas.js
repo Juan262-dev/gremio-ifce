@@ -30,25 +30,6 @@ async function carregarRelatorioParticipacao() {
 }
 
 
-        let relatorioGestaoAtual = null;
-        function baixarRelatorioGestao() {
-            if (nivelReal !== 'admin' || !relatorioGestaoAtual) {
-                const aviso = document.getElementById('relatorio-gestao-estado');
-                if (aviso) aviso.textContent = 'Atualize o Resumo da Presidência antes de exportar.';
-                return false;
-            }
-            const blob = new Blob([AdminRelatorios2027.csv(relatorioGestaoAtual)], {
-                type: 'text/csv;charset=utf-8'
-            });
-            const endereco = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = endereco; link.download = 'gremio-ifce-indicadores-agregados.csv';
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            URL.revokeObjectURL(endereco);
-            return true;
-        }
         async function carregarResumo() {
             const grid = document.getElementById('resumo-grid');
             try {
@@ -93,6 +74,26 @@ async function carregarRelatorioParticipacao() {
         }
 
         
+        let relatorioGestaoAtual = null;
+        function baixarRelatorioGestao() {
+            if (nivelReal !== 'admin' || !relatorioGestaoAtual) {
+                const aviso = document.getElementById('relatorio-gestao-estado');
+                if (aviso) aviso.textContent = 'Atualize o Resumo da Presidência antes de exportar.';
+                return false;
+            }
+            const blob = new Blob([AdminRelatorios2027.csv(relatorioGestaoAtual)], {
+                type: 'text/csv;charset=utf-8'
+            });
+            const endereco = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = endereco; link.download = 'gremio-ifce-indicadores-agregados.csv';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(endereco);
+            return true;
+        }
+
 /* ================= ABAS DO PAINEL ================= */
         const ABAS = [
             ['inicio', 'Início', ['secao-resumo', 'secao-tarefas', 'secao-tarefas-admin', 'secao-novidades', 'secao-ajuda', 'secao-guia']],
