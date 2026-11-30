@@ -645,21 +645,38 @@
             const titulo = document.getElementById('vid-titulo').value.trim();
             const url = document.getElementById('vid-link').value.trim();
             const descricao = document.getElementById('vid-desc').value.trim();
+            const transcricao = document.getElementById('vid-transcricao').value.trim();
+            const audiodescricao = document.getElementById('vid-audiodescricao').value.trim();
+            const librasUrl = document.getElementById('vid-libras').value.trim();
+            const legendasRevisadas = document.getElementById('vid-legendas-ok').checked;
             if (!titulo || !url) { toast('Dê um título e cole o link do vídeo.', 'warning'); return; }
             const e = embedDe(url);
             if (!e) { toast('Use um link do YouTube (youtu.be ou youtube.com) ou do Google Drive.', 'warning'); return; }
+            if (transcricao.length < 40) {
+                toast('Antes de publicar, escreva uma transcrição textual revisada (mínimo 40 caracteres).', 'warning');
+                return;
+            }
+            if (librasUrl && !embedDe(librasUrl)) {
+                toast('A versão em Libras precisa de um link válido do YouTube ou Drive.', 'warning');
+                return;
+            }
             db.collection('videos').add({
                 titulo, descricao, url, tipo: e.tipo,
+                transcricao, audiodescricao, librasUrl, legendasRevisadas,
                 autor: document.getElementById('user-name-display').textContent, criadoEm: TS()
             }).then(() => {
                 toast('Vídeo publicado para os alunos! 🎬');
                 registrarAcao('Vídeo publicado', titulo);
-                ['vid-titulo', 'vid-link', 'vid-desc'].forEach(i => document.getElementById(i).value = '');
+                ['vid-titulo', 'vid-link', 'vid-desc', 'vid-transcricao',
+                  'vid-audiodescricao', 'vid-libras'].forEach(i => document.getElementById(i).value = '');
+                document.getElementById('vid-legendas-ok').checked = false;
             }).catch(err => erroDB(err, 'publicarVideo'));
         }
         function carregarVideos() {
             ouvir(db.collection('videos').orderBy('criadoEm', 'desc').limit(50), snap => {
                 const c = document.getElementById('lista-videos-admin');
+                AdminQualidadeA11y.exibir(document,'a11y-auditoria-videos','videos',
+                    snap.docs.map(d=>d.data()));
                 if (snap.empty) { c.innerHTML = '<p class="text-muted-custom small mb-0">Nenhum vídeo publicado ainda.</p>'; return; }
                 c.innerHTML = '<div class="list-group">' + snap.docs.map(d => {
                     const v = d.data();
@@ -670,6 +687,7 @@
                             <button data-acao="excluirVideo" data-id="${esc(d.id)}" class="btn btn-outline-danger btn-sm py-0" style="font-size: 11px;">Excluir</button>
                         </div>
                         ${playerHTML(v.url)}
+                        <small class="text-muted-custom d-block mt-2">Transcrição: ${v.transcricao ? 'publicada' : 'pendente'} • Legendas: ${v.legendasRevisadas ? 'revisadas' : 'não confirmadas'} • Libras: ${v.librasUrl ? 'link informado' : 'pendente'}</small>
                     </div>`;
                 }).join('') + '</div>';
             });
@@ -960,24 +978,31 @@
         let cacheQuestoes = [];
         function criarQuestao() {
             const g = id => document.getElementById(id).value.trim();
-            const disciplina = g('q-disc'), enunciado = g('q-enun'), explicacao = g('q-expl');
+            const disciplina = g('q-disc'), textoQuestao = g('q-enun'), explicacao = g('q-expl');
             const alternativas = [0, 1, 2, 3].map(i => g('q-alt' + i));
             const correta = Number(document.getElementById('q-corr').value);
-            if (!disciplina || enunciado.length < 5) { toast('Preencha a disciplina e o enunciado.', 'warning'); return; }
+            if (!disciplina || textoQuestao.length < 5) { toast('Preencha a disciplina e o enunciado.', 'warning'); return; }
             if (alternativas.some(a => !a)) { toast('Preencha as quatro alternativas.', 'warning'); return; }
             const imagem = document.getElementById('q-img').value.trim();
             if (imagem && !/^(https:\/\/|imagens\/)/i.test(imagem)) { toast('A imagem precisa ser um link https:// ou um caminho imagens/...', 'warning'); return; }
+            const descricaoImagem = g('q-desc-img');
+            if (imagem && descricaoImagem.length < 15) {
+                toast('Para publicar uma imagem, descreva seu conteúdo em texto (mínimo 15 caracteres).', 'warning');
+                return;
+            }
+            const enunciado = imagem ? textoQuestao + '\nDescrição da imagem: ' + descricaoImagem : textoQuestao;
             db.collection('questoes').add({ disciplina, enunciado, alternativas, correta, explicacao, ...(imagem ? { imagem } : {}), criadoPorEmail: emailLogado, criadoEm: TS() })
                 .then(() => {
                     toast('Questão publicada no quiz. ✅');
                     registrarAcao('Questão publicada', disciplina);
-                    ['q-disc', 'q-enun', 'q-alt0', 'q-alt1', 'q-alt2', 'q-alt3', 'q-expl', 'q-img'].forEach(i => document.getElementById(i).value = '');
+                    ['q-disc', 'q-enun', 'q-alt0', 'q-alt1', 'q-alt2', 'q-alt3', 'q-expl', 'q-img', 'q-desc-img'].forEach(i => document.getElementById(i).value = '');
                 }).catch(e => erroDB(e, 'criarQuestao'));
         }
         function carregarQuestoesAdmin() {
             ouvir(db.collection('questoes').orderBy('criadoEm', 'desc').limit(200), snap => {
                 const c = document.getElementById('lista-questoes-admin');
                 cacheQuestoes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                AdminQualidadeA11y.exibir(document,'a11y-auditoria-questoes','questoes',cacheQuestoes);
                 document.getElementById('q-disc-lista').innerHTML = [...new Set(cacheQuestoes.map(q => q.disciplina).filter(Boolean))].sort().map(d => `<option value="${esc(d)}">`).join('');
                 if (!cacheQuestoes.length) { c.innerHTML = '<p class="text-muted-custom small mb-0">Nenhuma questão ainda. Cadastre a primeira acima; ela aparece no quiz do portal.</p>'; return; }
                 c.innerHTML = '<div class="list-group">' + cacheQuestoes.map(q => `

@@ -46,14 +46,54 @@ async function carregarRelatorioParticipacao() {
                     ['📊', 'Enquetes ativas', en.filter(e => e.ativa).length],
                     ['🏆', 'Jogos agendados', jo.filter(j => j.status !== 'Encerrado').length]
                 ];
+                relatorioGestaoAtual = nivelReal === 'admin'
+                  ? AdminRelatorios2027.calcular({
+                    alunos:al,pautas:pa,sugestoes:su,eventos:ev,materiais:ma,
+                    enquetes:en,jogos:jo
+                  },hoje)
+                  : null;
+                const area = document.getElementById('relatorio-gestao-tabela');
+                const status = document.getElementById('relatorio-gestao-estado');
+                if (area && relatorioGestaoAtual) AdminRelatorios2027.renderizar(document,area,relatorioGestaoAtual);
+                if (status) status.textContent = relatorioGestaoAtual
+                  ? 'Indicadores atualizados. Nenhuma identificação pessoal será exibida ou exportada.'
+                  : 'Relatório disponível somente para a Presidência.';
                 grid.innerHTML = itens.map(([ic, t, n]) => `
                     <div class="col-6 col-md-3"><div class="p-3 rounded text-center" style="background: #121a14; border: 1px solid var(--ifce-card-border);">
                         <div style="font-size: 1.4rem;">${ic}</div><div class="fw-bold fs-4" style="color: var(--ifce-accent-green);">${n}</div><div class="small text-muted-custom">${t}</div>
                     </div></div>`).join('');
-            } catch (e) { grid.innerHTML = '<p class="text-muted-custom small mb-0">Não foi possível carregar o resumo.</p>'; console.error(e); }
+            } catch (e) {
+                relatorioGestaoAtual = null;
+                const area = document.getElementById('relatorio-gestao-tabela');
+                const status = document.getElementById('relatorio-gestao-estado');
+                if (area) area.replaceChildren();
+                if (status) status.textContent = 'Relatório indisponível. Confira as permissões e a conexão.';
+                grid.innerHTML = '<p class="text-muted-custom small mb-0">Não foi possível carregar o resumo.</p>';
+                console.error(e);
+            }
         }
 
         
+        let relatorioGestaoAtual = null;
+        function baixarRelatorioGestao() {
+            if (nivelReal !== 'admin' || !relatorioGestaoAtual) {
+                const aviso = document.getElementById('relatorio-gestao-estado');
+                if (aviso) aviso.textContent = 'Atualize o Resumo da Presidência antes de exportar.';
+                return false;
+            }
+            const blob = new Blob([AdminRelatorios2027.csv(relatorioGestaoAtual)], {
+                type: 'text/csv;charset=utf-8'
+            });
+            const endereco = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = endereco; link.download = 'gremio-ifce-indicadores-agregados.csv';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(endereco);
+            return true;
+        }
+
 /* ================= ABAS DO PAINEL ================= */
         const ABAS = [
             ['inicio', 'Início', ['secao-resumo', 'secao-tarefas', 'secao-tarefas-admin', 'secao-novidades', 'secao-ajuda', 'secao-guia']],

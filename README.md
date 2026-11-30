@@ -74,6 +74,67 @@ créditos originais verificados localmente.
 **Nenhuma dessas verificações aprova a produção por conta própria.**
 Consulte `docs/homologacao/IFCE-PRE-LANCAMENTO-2027.md`.
 
+## Inclusão e acessibilidade
+
+O Portal do Aluno e o Painel Administrativo oferecem preferências opcionais
+de **texto maior, alto contraste e redução de animações**, acionadas por
+"Acessibilidade" mesmo antes do login. Os ajustes são locais ao navegador,
+sem cadastro de deficiência, sem envio ao Firebase e sem alterar permissões.
+
+Foram adicionados acesso por teclado ao conteúdo principal, foco evidente,
+rótulos acessíveis nos formulários e mensagens de erro anunciadas por leitores
+de tela. Há uma orientação sobre solicitar versões em texto para vídeos sem
+legendas. Isso **não garante legendas ou audiodescrição automaticamente**.
+
+O visual e as funções IFCE originais permanecem no modo padrão. Para homologar
+acessibilidade, ainda são necessários testes com leitores de tela, contraste,
+zoom a 200%/400%, navegação apenas por teclado, vídeos com legendas reais
+e participação de pessoas com diferentes necessidades.
+
+## Inclusão: alternativas de participação e materiais acessíveis
+
+Além das opções de alto contraste, leitura espaçada e modo tranquilo, o
+**Portal e Painel** oferecem configuração de **quiz de estudo sem cronômetro**
+(não altera votação), frases opcionais de **comunicação alternativa (CAA)**
+para compor pedidos e sugestões sem precisar falar, e orientações sem
+diagnósticos obrigatórios.
+
+Para **novos vídeos**, a equipe de Marketing informa uma transcrição textual
+revisada; pode também registrar uma descrição de informações visuais, um
+link validado para versão em Libras e confirmação manual das legendas. Vídeos
+já antigos permanecem, mas têm pendências explicitadas para revisão. Nenhum
+vídeo externo começa a carregar antes do estudante escolher reproduzir,
+reduzindo estímulos inesperados. Novas questões com imagem precisam de
+descrição escrita no **enunciado** para manter o esquema do Firestore atual.
+
+Não foi implementado reconhecimento automático de Libras, leitura em voz
+sintética obrigatória, tradução de legendas, controle de linha Braille,
+audiodescrição ou transcrição automática: são conteúdos/tecnologias
+assistivas que exigem **produção, validação humana e testes em equipamentos
+reais**. As adaptações do navegador podem auxiliar, mas não substituem
+compatibilidade plena com dispositivos externos.
+
+## Revisão de materiais acessíveis (PR #40)
+
+Os módulos já autorizados de Marketing (vídeos) e Presidência (questões)
+agora exibem contagens de pendências de acessibilidade calculadas nos próprios
+resultados carregados, **sem novas consultas**, IDs ou dados pessoais.
+Os vídeos são uma amostra de até 50 e as questões, de até 200 documentos,
+conforme o limite já usado. Legendas, Libras e audiodescrição só podem ser
+validadas por revisão humana. O Portal também identifica arquivos externos
+com nome específico para leitores de tela, utiliza o botão de reprodução
+manual nos vídeos da área Estudos e melhora zoom e telas pequenas.
+
+## Relatórios operacionais agregados
+
+O Resumo da Presidência mantém os indicadores originais e passa a oferecer
+uma tabela acessível de **12 totais operacionais**, com exportação CSV apenas
+de números e rótulos fixos. A tabela reutiliza as consultas já realizadas
+por `carregarResumo()` e não busca novos dados ou informações pessoais.
+O relatório é um retrato dos registros carregados, **não** uma série
+histórica nem um levantamento certificado. A proteção real depende das
+Security Rules publicadas; somente o painel da Presidência apresenta a função.
+
 ## Central de orientação aos estudantes
 
 A seção **Preciso de ajuda** incorpora 11 orientações locais, pesquisáveis,
