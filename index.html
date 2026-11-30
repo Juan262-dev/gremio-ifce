@@ -678,10 +678,15 @@ function buscarNoPortal() {
     estudos:estudosCache,materiais:buscaMateriaisCache
   },{texto,tipo,status,mes});
   if (!texto.trim()&&!tipo&&!status&&!mes) {
+    box._resultados = [];
     box.textContent = 'Digite uma palavra ou escolha um filtro para encontrar conteúdos.';
     return;
   }
-  if (!resultados.length) { box.textContent = 'Nenhum resultado encontrado com esses filtros.'; return; }
+  if (!resultados.length) {
+    box._resultados = [];
+    box.textContent = 'Nenhum resultado encontrado com esses filtros.';
+    return;
+  }
   box.innerHTML = '<div class="list-group">' + resultados.map((i,pos) =>
     '<button type="button" class="list-group-item list-group-item-action text-start" data-busca-indice="' + pos + '">' +
     '<strong class="text-dark">' + esc(i.titulo) + '</strong> <small class="text-muted">' +
@@ -1061,6 +1066,7 @@ function carregarMateriais() {
   });
 }
 function solicitarMaterial(id, nome) {
+  if (guardaOperacoesAluno.ocupado('material:' + id)) return;
   if (!confirm(`Deseja solicitar o empréstimo de: ${nome}? A diretoria vai aprovar e definir o prazo.`)) return;
   const ref = db.collection('materiais').doc(id);
   return guardaOperacoesAluno.executar('material:' + id, () => db.runTransaction(async t => {

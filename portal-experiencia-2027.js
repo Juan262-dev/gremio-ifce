@@ -24,9 +24,11 @@
     if(typeof item.dataISO==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(item.dataISO))return item.dataISO;
     const ts=item.criadoEm;
     const date=ts&&typeof ts.toDate==="function"?ts.toDate():null;
-    return date instanceof Date&&Number.isFinite(date.getTime())?
-      new Intl.DateTimeFormat("en-CA",{timeZone:"America/Fortaleza",year:"numeric",
-      month:"2-digit",day:"2-digit"}).format(date):"";
+    if(!(date instanceof Date)||!Number.isFinite(date.getTime()))return "";
+    const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Fortaleza",
+      year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+    const x=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+    return x.year+"-"+x.month+"-"+x.day;
   }
   // Somente campos públicos necessários; nunca inclui minhaInscricao ou identidade.
   function extrair(fontes,hoje=hojeFortaleza()){

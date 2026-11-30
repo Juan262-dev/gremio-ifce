@@ -11,9 +11,10 @@ async function carregarRelatorioParticipacao() {
   try {
     const snap = await db.collection('eventos').where('privacidadeVersao','==',2)
       .limit(250).get({source:'server'});
-    const hoje = new Intl.DateTimeFormat('en-CA',{
+    const partes = Object.fromEntries(new Intl.DateTimeFormat('en-US',{
       timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'
-    }).format(new Date());
+    }).formatToParts(new Date()).map(p=>[p.type,p.value]));
+    const hoje = partes.year + '-' + partes.month + '-' + partes.day;
     const res = AdminParticipacao2027.calcular(snap.docs.map(d=>d.data()),mes,hoje);
     saida.textContent = 'Eventos válidos: ' + res.eventos +
       ' • Inscrições confirmadas: ' + res.confirmados +
