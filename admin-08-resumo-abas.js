@@ -1,5 +1,34 @@
 /* ================= RESUMO ================= */
 
+/* Consulta somente contadores agregados de eventos v2 já autorizados.
+ * Não acessa subcoleções com votos, inscrições ou identificadores pessoais.
+ */
+async function carregarRelatorioParticipacao() {
+  const saida = document.getElementById('relatorio-participacao-2027');
+  if (!saida || nivelReal !== 'admin') return;
+  saida.textContent = 'Consultando eventos v2 no servidor...';
+  const mes = document.getElementById('relatorio-eventos-mes').value;
+  try {
+    const snap = await db.collection('eventos').where('privacidadeVersao','==',2)
+      .limit(250).get({source:'server'});
+    const hoje = new Intl.DateTimeFormat('en-CA',{
+      timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'
+    }).format(new Date());
+    const res = AdminParticipacao2027.calcular(snap.docs.map(d=>d.data()),mes,hoje);
+    saida.textContent = 'Eventos válidos: ' + res.eventos +
+      ' • Inscrições confirmadas: ' + res.confirmados +
+      ' • Lista de espera: ' + res.espera +
+      ' • Próximos eventos: ' + res.proximos +
+      (res.inconsistentes ? ' • Contagens a revisar: ' + res.inconsistentes : '') +
+      (res.parcial ? '\nAmostra parcial (limite de 250 registros), não interpretar como total geral.' : '') +
+      '\nSem identificação pessoal. Consultas e homologação dependem das permissões publicadas.';
+    saida.style.whiteSpace = 'pre-line';
+  } catch (err) {
+    saida.textContent = 'Relatório indisponível. Confirme permissões e conexão; nenhum dado privado foi consultado.';
+  }
+}
+
+
         async function carregarResumo() {
             const grid = document.getElementById('resumo-grid');
             try {

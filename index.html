@@ -177,7 +177,7 @@ body{background-color:#f4f6f9}
 <nav class="navbar navbar-dark navbar-ifce mb-4 sticky-top">
   <div class="container d-flex justify-content-between align-items-center">
     <span class="navbar-brand fw-bold m-0">Portal do Aluno - Grêmio IFCE</span>
-    <div class="d-flex align-items-center gap-2"><button id="btn-instalar" onclick="instalarApp()" class="btn btn-outline-light btn-sm" style="display:none">📲 Instalar</button><button id="btn-logout-aluno" onclick="fazerLogoutAluno()" class="btn btn-outline-light btn-sm d-none">Sair</button><button id="btn-sino" type="button" onclick="alternarPainelNotif()" aria-label="Novidades">🔔<span id="sino-badge">0</span></button></div>
+    <div class="d-flex align-items-center gap-2"><button id="btn-instalar" onclick="instalarApp()" class="btn btn-outline-light btn-sm" style="display:none">📲 Instalar</button><button id="btn-logout-aluno" onclick="fazerLogoutAluno()" class="btn btn-outline-light btn-sm d-none">Sair</button><button id="btn-sino" type="button" onclick="alternarPainelNotif()" aria-label="Novidades" aria-expanded="false" aria-controls="painel-notif">🔔<span id="sino-badge">0</span></button></div>
   </div>
 </nav>
 
@@ -187,6 +187,23 @@ body{background-color:#f4f6f9}
   <div class="card card-custom p-3 mb-4 bg-success-subtle border-0">
     <h5 class="fw-bold mb-1" style="color:var(--ifce-green)">Olá, <span id="nome-aluno-display">Aluno</span>! 👋</h5>
     <small class="text-muted" id="email-aluno-display"></small>
+  </div>
+  <div class="card card-custom p-3 mb-4">
+    <label for="busca-geral-aluno" class="form-label fw-bold small" style="color:var(--ifce-green)">🔎 Buscar no Portal</label>
+    <input id="busca-geral-aluno" type="search" class="form-control form-control-sm mb-2" maxlength="80" placeholder="Avisos, eventos, materiais e estudos" autocomplete="off" oninput="buscarNoPortal()" aria-controls="busca-geral-resultado">
+    <div class="row g-2 mb-2">
+      <div class="col-6"><label for="busca-geral-tipo" class="visually-hidden">Tipo de conteúdo</label>
+        <select id="busca-geral-tipo" class="form-select form-select-sm" onchange="buscarNoPortal()">
+          <option value="">Todas as áreas</option><option value="avisos">Avisos</option><option value="eventos">Eventos</option><option value="materiais">Materiais</option><option value="estudos">Estudos</option>
+        </select></div>
+      <div class="col-6"><label for="busca-geral-status" class="visually-hidden">Situação</label>
+        <select id="busca-geral-status" class="form-select form-select-sm" onchange="buscarNoPortal()">
+          <option value="">Todas as situações</option><option value="Programado">Programado</option><option value="Encerrado">Encerrado</option><option value="Disponível">Disponível</option><option value="Publicado">Publicado</option>
+        </select></div>
+      <div class="col-12"><label for="busca-geral-mes" class="form-label small mb-1">Mês (opcional)</label>
+        <input type="month" id="busca-geral-mes" class="form-control form-control-sm" onchange="buscarNoPortal()"></div>
+    </div>
+    <div id="busca-geral-resultado" class="small" role="status" aria-live="polite">Digite uma palavra ou escolha um filtro para encontrar conteúdos.</div>
   </div>
 
   <div id="sec-primeiro" class="card card-custom p-4 mb-4" style="display:none">
@@ -557,12 +574,12 @@ body{background-color:#f4f6f9}
   <p id="manutencao-msg" class="text-secondary" style="max-width:340px">Voltamos em breve.</p>
 </div>
 
-<div id="painel-notif">
+<div id="painel-notif" role="region" aria-label="Central de notificações" tabindex="-1">
   <div class="d-flex justify-content-between align-items-center p-3">
     <strong>🔔 Novidades</strong>
     <button class="btn btn-sm btn-outline-success" onclick="marcarLidas()">Marcar como lidas</button>
   </div>
-  <div id="lista-notif"></div>
+  <div id="lista-notif" aria-live="polite"></div>
 </div>
 
 <div id="aviso-offline" class="d-none text-center small fw-bold py-2 px-3" style="position:fixed;top:0;left:0;right:0;z-index:1080;background:#fff3cd;color:#664d03;border-bottom:1px solid #ffe69c">Sem conexão: você está vendo os dados guardados. Votos, inscrições e envios voltam quando a internet voltar.</div>
@@ -587,6 +604,7 @@ body{background-color:#f4f6f9}
 <script src="laboratorio-avancado.js"></script>
 <script src="portal-navegacao.js"></script>
 <script src="portal-eventos-v2.js"></script>
+<script src="portal-experiencia-2027.js"></script>
 
 <script>
 const firebaseConfig = {
@@ -646,10 +664,50 @@ function dataHoraBR(ts) {
   const d = ts.toDate();
   return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 }
+let buscaMateriaisCache = [];
+const guardaOperacoesAluno = PortalExperiencia2027.criarGuarda();
+function buscarNoPortal() {
+  const box = document.getElementById('busca-geral-resultado');
+  if (!box || !usuarioAtual) return;
+  const texto = document.getElementById('busca-geral-aluno').value;
+  const tipo = document.getElementById('busca-geral-tipo').value;
+  const status = document.getElementById('busca-geral-status').value;
+  const mes = document.getElementById('busca-geral-mes').value;
+  const resultados = PortalExperiencia2027.buscar({
+    avisos:novidades.avisos,eventos:novidades.eventos,
+    estudos:estudosCache,materiais:buscaMateriaisCache
+  },{texto,tipo,status,mes});
+  if (!texto.trim()&&!tipo&&!status&&!mes) {
+    box.textContent = 'Digite uma palavra ou escolha um filtro para encontrar conteúdos.';
+    return;
+  }
+  if (!resultados.length) { box.textContent = 'Nenhum resultado encontrado com esses filtros.'; return; }
+  box.innerHTML = '<div class="list-group">' + resultados.map((i,pos) =>
+    '<button type="button" class="list-group-item list-group-item-action text-start" data-busca-indice="' + pos + '">' +
+    '<strong class="text-dark">' + esc(i.titulo) + '</strong> <small class="text-muted">' +
+    esc(i.tipo + ' • ' + i.status + (i.dataISO ? ' • ' + i.dataISO : '')) + '</small></button>'
+  ).join('') + '</div>';
+  box._resultados = resultados;
+}
+document.getElementById('busca-geral-resultado').addEventListener('click',event=>{
+  const alvo = event.target.closest('[data-busca-indice]');
+  if (!alvo) return;
+  const box = document.getElementById('busca-geral-resultado');
+  const n = Number(alvo.dataset.buscaIndice);
+  const item = box._resultados && box._resultados[n];
+  if (item && window.PortalNavegacao) window.PortalNavegacao.irPara(item.alvo);
+});
 function lista(id, query, vazio, itemFn, wrapper = 'list-group') {
   ouvir(query, snap => {
     const c = document.getElementById(id);
-    if (ganchosNovidades[id]) { novidades[ganchosNovidades[id]] = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderNotificacoes(); }
+    if (id === 'lista-materiais-aluno') {
+      buscaMateriaisCache = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+      buscarNoPortal();
+    }
+    if (ganchosNovidades[id]) {
+      novidades[ganchosNovidades[id]] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderNotificacoes(); buscarNoPortal();
+    }
     if (snap.empty) { c.innerHTML = `<p class="text-muted small mb-0">${vazio}</p>`; return; }
     c.innerHTML = `<div class="${wrapper}">` + snap.docs.map(d => itemFn(d.data(), d.id)).join('') + '</div>';
   }, () => { document.getElementById(id).textContent = 'Não foi possível carregar estes dados agora. Tente novamente quando houver conexão.'; });
@@ -791,6 +849,8 @@ function iniciarSessaoAluno() {
   eventosPrivadosCache = null;
   eventoRenderGeracao++;
   operacoesEventoPendentes.clear();
+  guardaOperacoesAluno.limpar();
+  buscaMateriaisCache = [];
   document.getElementById('screen-onboarding').style.display = 'none';
   document.getElementById('portal-aluno').style.display = 'block';
   document.getElementById('bottom-nav').style.display = 'flex';
@@ -836,7 +896,7 @@ function iniciarSessaoAluno() {
 function carregarAvisos() {
   ouvir(db.collection('mural').orderBy('criadoEm', 'desc'), snap => {
     const todos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    novidades.avisos = todos; renderNotificacoes();
+    novidades.avisos = todos; renderNotificacoes(); buscarNoPortal();
     const c = document.getElementById('lista-avisos-aluno');
     if (!todos.length) { c.innerHTML = '<p class="text-muted small mb-0">Nenhum aviso por enquanto. Quando o grêmio publicar um recado, ele aparece aqui.</p>'; return; }
     const ordenados = [...todos.filter(a => a.fixado), ...todos.filter(a => !a.fixado)];
@@ -940,7 +1000,7 @@ function criarReivindicacao() {
   const descricao = document.getElementById('reivindicacao-descricao').value.trim();
   if (palavraProibida(titulo + ' ' + descricao)) { aviso('Seu texto tem palavras que não são permitidas. Reescreva, por favor.', 'warning'); return; }
   if (!titulo || !descricao) { aviso("Preencha título e descrição da reivindicação!", 'warning'); return; }
-  db.collection('reivindicacoes').add({
+  return guardaOperacoesAluno.executar('reivindicacao', () => db.collection('reivindicacoes').add({
     titulo, descricao,
     autor: usuarioAtual.nome, autorEmail: usuarioAtual.email,
     apoios: [usuarioAtual.email],
@@ -949,7 +1009,7 @@ function criarReivindicacao() {
     aviso("Reivindicação publicada! Convide outros alunos para apoiar.", 'success');
     document.getElementById('reivindicacao-titulo').value = '';
     document.getElementById('reivindicacao-descricao').value = '';
-  }).catch(() => aviso("Erro ao publicar reivindicação.", 'danger'));
+  }).catch(() => aviso("Erro ao publicar reivindicação.", 'danger')));
 }
 function carregarReivindicacoes() {
   lista('lista-reivindicacoes-aluno', db.collection('reivindicacoes').orderBy('criadoEm', 'desc'), 'Nenhuma reivindicação por enquanto. Seja o primeiro a criar uma acima.', (p, id) => {
@@ -1003,12 +1063,12 @@ function carregarMateriais() {
 function solicitarMaterial(id, nome) {
   if (!confirm(`Deseja solicitar o empréstimo de: ${nome}? A diretoria vai aprovar e definir o prazo.`)) return;
   const ref = db.collection('materiais').doc(id);
-  db.runTransaction(async t => {
+  return guardaOperacoesAluno.executar('material:' + id, () => db.runTransaction(async t => {
     const doc = await t.get(ref);
     if (!doc.exists || doc.data().status !== 'Disponível') throw "Esse material acabou de ser pego por outra pessoa.";
     t.update(ref, { status: 'Solicitado', emprestadoPara: `${usuarioAtual.nome} (${usuarioAtual.email})` });
   }).then(() => aviso("Pedido enviado! Aguarde a aprovação do Grêmio.", 'success'))
-    .catch(err => aviso(typeof err === 'string' ? err : "Erro ao solicitar material.", 'danger'));
+    .catch(err => aviso(typeof err === 'string' ? err : "Erro ao solicitar material.", 'danger')));
 }
 let eventosV2Liberados = false;
 let eventosPrivadosCache = null;
@@ -1017,7 +1077,7 @@ const operacoesEventoPendentes = new Set();
 function renderEventosPrivados() {
   if (!auth.currentUser || !eventosPrivadosCache) return;
   const todos = eventosPrivadosCache;
-    novidades.eventos = todos; renderNotificacoes();
+    novidades.eventos = todos; renderNotificacoes(); buscarNoPortal();
     const c = document.getElementById('lista-eventos-aluno');
     if (!todos.length) { c.innerHTML = '<p class="text-muted small mb-0">Nenhum evento programado por enquanto. Eles aparecem aqui quando forem publicados.</p>'; return; }
     const hoje = hojeISO();
@@ -1060,7 +1120,7 @@ let estudosCache = [];
 function carregarEstudos() {
   ouvir(db.collection('estudos').orderBy('criadoEm', 'desc'), snap => {
     estudosCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    novidades.estudos = estudosCache; renderNotificacoes();
+    novidades.estudos = estudosCache; renderNotificacoes(); buscarNoPortal();
     const sel = document.getElementById('est-disc'), atual = sel.value;
     const discs = [...new Set(estudosCache.map(e => e.disciplina).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     sel.innerHTML = '<option value="">Todas as disciplinas</option>' + discs.map(d => `<option>${esc(d)}</option>`).join('');
@@ -1262,13 +1322,13 @@ function enviarSugestao() {
   const texto = document.getElementById('sugestao-texto').value.trim();
   if (palavraProibida(texto)) { aviso('Seu texto tem palavras que não são permitidas. Reescreva, por favor.', 'warning'); return; }
   if (!texto) { aviso("Escreva sua sugestão antes de enviar!", 'warning'); return; }
-  db.collection('sugestoes').add({
+  return guardaOperacoesAluno.executar('sugestao', () => db.collection('sugestoes').add({
     nome: usuarioAtual.nome, email: usuarioAtual.email, texto,
     criadoEm: firebase.firestore.FieldValue.serverTimestamp()
   }).then(() => {
     aviso("Sugestão enviada com sucesso ao Grêmio!", 'success');
     document.getElementById('sugestao-texto').value = '';
-  }).catch(() => aviso("Erro ao enviar sugestão.", 'danger'));
+  }).catch(() => aviso("Erro ao enviar sugestão.", 'danger')));
 }
 
 /* ---------- status das pautas, minhas sugestões e novidades ---------- */
@@ -1317,26 +1377,44 @@ function renderNotificacoes() {
   novidades.pautas.forEach(p => { if (msDe(p.statusEm) > visto && (p.apoios || []).includes(usuarioAtual.email)) itens.push({ t: msDe(p.statusEm), txt: `✊ A pauta "${p.titulo}" agora está: ${p.status}`, alvo: 'sec-pautas' }); });
   novidades.sugestoes.forEach(s => { if (msDe(s.respondidaEm) > visto) itens.push({ t: msDe(s.respondidaEm), txt: '💬 O Grêmio respondeu a sua sugestão', alvo: 'sec-sugestoes' }); });
   itens.sort((a, b) => b.t - a.t);
+  // Situação pessoal da inscrição: somente sessão autenticada, sem novos documentos.
+  const inscricoes = PortalExperiencia2027.situacoesInscricoes(novidades.eventos);
   const badge = document.getElementById('sino-badge');
   badge.textContent = itens.length > 9 ? '9+' : itens.length;
   badge.style.display = itens.length ? 'inline-block' : 'none';
-  document.getElementById('lista-notif').innerHTML = itens.length
-    ? itens.map(i => `<button class="item-notif" data-alvo="${i.alvo}">${esc(i.txt)}</button>`).join('')
+  const alertas = [...itens, ...inscricoes];
+  document.getElementById('lista-notif').innerHTML = alertas.length
+    ? alertas.map(i => `<button type="button" class="item-notif" data-alvo="${i.alvo}">${esc(i.txt)}</button>`).join('')
     : '<p class="text-muted small px-3 pb-3 mb-0">Nada de novo por enquanto. 🎉</p>';
 }
-function alternarPainelNotif() {
-  const p = document.getElementById('painel-notif');
-  p.style.display = p.style.display === 'block' ? 'none' : 'block';
+function fecharPainelNotif() {
+  const p = document.getElementById('painel-notif'), botao = document.getElementById('btn-sino');
+  p.style.display = 'none';
+  botao.setAttribute('aria-expanded', 'false');
+  botao.focus();
 }
+function alternarPainelNotif() {
+  const p = document.getElementById('painel-notif'), botao = document.getElementById('btn-sino');
+  const abrir = p.style.display !== 'block';
+  p.style.display = abrir ? 'block' : 'none';
+  botao.setAttribute('aria-expanded', String(abrir));
+  if (abrir) p.focus();
+}
+document.getElementById('painel-notif').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); fecharPainelNotif(); }
+});
+document.querySelectorAll('.dot-chem').forEach((d,i) => d.addEventListener('keydown',e => {
+  if (PortalExperiencia2027.ativarTecla(e)) { e.preventDefault(); irParaSlide(i); }
+}));
 function marcarLidas() {
   try { localStorage.setItem(chaveVisto(), String(Date.now())); } catch (e) {}
   renderNotificacoes();
-  document.getElementById('painel-notif').style.display = 'none';
+  fecharPainelNotif();
 }
 document.getElementById('lista-notif').addEventListener('click', e => {
   const b = e.target.closest('[data-alvo]');
   if (!b) return;
-  document.getElementById('painel-notif').style.display = 'none';
+  fecharPainelNotif();
   if (window.PortalNavegacao) PortalNavegacao.irPara(b.dataset.alvo);
   else document.getElementById(b.dataset.alvo).scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
