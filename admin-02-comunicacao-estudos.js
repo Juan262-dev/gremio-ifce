@@ -976,18 +976,24 @@
         let cacheQuestoes = [];
         function criarQuestao() {
             const g = id => document.getElementById(id).value.trim();
-            const disciplina = g('q-disc'), enunciado = g('q-enun'), explicacao = g('q-expl');
+            const disciplina = g('q-disc'), textoQuestao = g('q-enun'), explicacao = g('q-expl');
             const alternativas = [0, 1, 2, 3].map(i => g('q-alt' + i));
             const correta = Number(document.getElementById('q-corr').value);
-            if (!disciplina || enunciado.length < 5) { toast('Preencha a disciplina e o enunciado.', 'warning'); return; }
+            if (!disciplina || textoQuestao.length < 5) { toast('Preencha a disciplina e o enunciado.', 'warning'); return; }
             if (alternativas.some(a => !a)) { toast('Preencha as quatro alternativas.', 'warning'); return; }
             const imagem = document.getElementById('q-img').value.trim();
             if (imagem && !/^(https:\/\/|imagens\/)/i.test(imagem)) { toast('A imagem precisa ser um link https:// ou um caminho imagens/...', 'warning'); return; }
+            const descricaoImagem = g('q-desc-img');
+            if (imagem && descricaoImagem.length < 15) {
+                toast('Para publicar uma imagem, descreva seu conteúdo em texto (mínimo 15 caracteres).', 'warning');
+                return;
+            }
+            const enunciado = imagem ? textoQuestao + '\nDescrição da imagem: ' + descricaoImagem : textoQuestao;
             db.collection('questoes').add({ disciplina, enunciado, alternativas, correta, explicacao, ...(imagem ? { imagem } : {}), criadoPorEmail: emailLogado, criadoEm: TS() })
                 .then(() => {
                     toast('Questão publicada no quiz. ✅');
                     registrarAcao('Questão publicada', disciplina);
-                    ['q-disc', 'q-enun', 'q-alt0', 'q-alt1', 'q-alt2', 'q-alt3', 'q-expl', 'q-img'].forEach(i => document.getElementById(i).value = '');
+                    ['q-disc', 'q-enun', 'q-alt0', 'q-alt1', 'q-alt2', 'q-alt3', 'q-expl', 'q-img', 'q-desc-img'].forEach(i => document.getElementById(i).value = '');
                 }).catch(e => erroDB(e, 'criarQuestao'));
         }
         function carregarQuestoesAdmin() {

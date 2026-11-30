@@ -207,6 +207,7 @@ body{background-color:#f4f6f9}
 
 <div class="container pb-5" id="portal-aluno" role="main" tabindex="-1" style="max-width:800px">
   <p id="ifce-a11y-navegacao-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <p id="ifce-caa-status" class="visually-hidden" role="status" aria-live="polite"></p>
   <p class="ifce-a11y-guia" role="note">Como usar: 1. Escolha uma área no menu inferior. 2. Selecione um conteúdo. 3. Leia as informações e use os botões. Para pedir ajuda, abra a área Perfil e escolha Ajuda.</p>
   <div id="estado-conexao-portal" class="alert alert-warning small mb-3" role="status" aria-live="polite" hidden></div>
   <div id="banner-portal" class="alert alert-warning text-center fw-bold mb-3 py-2" style="display:none"></div>
@@ -289,8 +290,9 @@ body{background-color:#f4f6f9}
       <div class="small opacity-75 mb-3">Carteirinha digital de participação</div>
       <div id="carteirinha-nome"></div>
       <div class="small mt-1">Turma: <strong id="carteirinha-turma"></strong></div>
-      <div id="carteirinha-qr" aria-label="QR Code para conferência no Painel Administrativo"></div>
+      <div id="carteirinha-qr" role="img" aria-label="QR Code gráfico, não necessário para leitura do nome e da turma"></div>
       <div class="small text-center">Escaneie para conferir o cadastro no Painel Administrativo</div>
+      <p class="small text-center mt-2">Não consegue usar o QR Code? Seu nome e turma estão escritos acima. Peça à equipe uma conferência acessível, sem divulgar dados pessoais.</p>
       <div class="small opacity-75 text-center" id="carteirinha-emissao"></div>
     </div>
     <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
@@ -511,10 +513,11 @@ body{background-color:#f4f6f9}
     <p class="text-muted small mb-2">Escolha as matérias, quantas questões quer e o modo. As questões são sorteadas na hora. Suas respostas não são guardadas.</p>
     <div id="quiz-discs" class="mb-2"></div>
     <div class="row g-2 mb-2">
-      <div class="col-4"><select id="quiz-qtd" class="form-select form-select-sm"><option value="5">5 questões</option><option value="10">10 questões</option><option value="15">15 questões</option></select></div>
-      <div class="col-8"><select id="quiz-modo" class="form-select form-select-sm"><option value="treino">Treino (resposta na hora)</option><option value="prova">Prova simulada (2 min por questão)</option></select></div>
+      <div class="col-4"><label class="visually-hidden" for="quiz-qtd">Quantidade de questões</label><select id="quiz-qtd" class="form-select form-select-sm"><option value="5">5 questões</option><option value="10">10 questões</option><option value="15">15 questões</option></select></div>
+      <div class="col-8"><label class="visually-hidden" for="quiz-modo">Modo de estudo</label><select id="quiz-modo" class="form-select form-select-sm"><option value="treino">Treino (resposta na hora)</option><option value="prova">Prova simulada (2 min por questão)</option></select></div>
       <div class="col-12"><button onclick="quizIniciar()" class="btn btn-ifce btn-sm fw-bold w-100">Gerar e começar</button></div>
     </div>
+    <p class="small text-muted mb-1">Se precisar de mais tempo, ative “Exercícios sem cronômetro” em Acessibilidade. Essa opção vale somente para o quiz de estudo.</p>
     <small id="quiz-info" class="text-muted d-block mb-2"></small>
     <div id="quiz-box"></div>
   </div>
@@ -562,7 +565,18 @@ body{background-color:#f4f6f9}
     <div id="plantao-box" class="alert alert-light small mb-3 d-none"></div>
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">🆘 Preciso de ajuda</h5>
     <p class="text-muted small mb-3">Algo não funciona no portal ou você tem uma dúvida? Conte aqui que o responsável pelo sistema responde.</p>
+    <fieldset class="mb-2"><legend class="small fw-bold">Frases prontas para pedir ajuda sem precisar falar</legend>
+      <p class="small text-muted">Escolha uma frase, edite sua mensagem e pressione “Enviar pedido” somente quando quiser.</p>
+      <div class="ifce-caa-frases">
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="ajuda" data-ifce-caa-alvo="aj-desc">Preciso de ajuda</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="acesso" data-ifce-caa-alvo="aj-desc">Não consigo acessar</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="escrito" data-ifce-caa-alvo="aj-desc">Orientação por escrito</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="alternativa" data-ifce-caa-alvo="aj-desc">Solicitar conteúdo acessível</button>
+      </div>
+    </fieldset>
+    <label class="form-label" for="aj-cat">Tipo de pedido</label>
     <select id="aj-cat" class="form-select mb-2"><option>Algo não funciona</option><option>Não consigo acessar algo</option><option>Dúvida de como usar</option><option>Outro</option></select>
+    <label for="aj-desc" class="form-label">Escreva ou escolha uma frase para seu pedido</label>
     <textarea id="aj-desc" class="form-control mb-2" rows="3" maxlength="800" placeholder="Descreva o que aconteceu..."></textarea>
     <button id="aj-btn" onclick="criarChamadoAluno()" class="btn btn-ifce fw-bold w-100">Enviar pedido</button>
     <div id="aj-msg" class="small mt-2"></div>
@@ -575,6 +589,15 @@ body{background-color:#f4f6f9}
   <div id="sec-sugestoes" class="card card-custom p-4 mb-4">
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">💡 Enviando Sugestões ao Grêmio</h5>
     <p class="text-muted small mb-3">Mande suas ideias, críticas ou dúvidas para a gestão do Grêmio Estudantil.</p>
+    <fieldset class="mb-2"><legend class="small fw-bold">Formas de começar sua mensagem</legend>
+      <p class="small text-muted">Frases opcionais de comunicação alternativa. Nenhuma mensagem é enviada automaticamente.</p>
+      <div class="ifce-caa-frases">
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="participar" data-ifce-caa-alvo="sugestao-texto">Quero participar</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="sugestao" data-ifce-caa-alvo="sugestao-texto">Tenho uma sugestão</button>
+        <button type="button" class="btn btn-outline-success btn-sm" data-ifce-caa-frase="escrito" data-ifce-caa-alvo="sugestao-texto">Preferência por texto</button>
+      </div>
+    </fieldset>
+    <label for="sugestao-texto" class="form-label">Sua mensagem para o Grêmio</label>
     <div class="mb-3"><textarea id="sugestao-texto" class="form-control" rows="3" maxlength="1000" placeholder="Escreva sua sugestão aqui..."></textarea></div>
     <button onclick="enviarSugestao()" class="btn btn-ifce fw-bold w-100">Enviar Sugestão</button>
     <hr class="my-4">

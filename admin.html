@@ -715,7 +715,10 @@
                     <div class="col-md-6"><input type="text" id="q-alt1" class="form-control" maxlength="200" placeholder="Alternativa B"></div>
                     <div class="col-md-6"><input type="text" id="q-alt2" class="form-control" maxlength="200" placeholder="Alternativa C"></div>
                     <div class="col-md-6"><input type="text" id="q-alt3" class="form-control" maxlength="200" placeholder="Alternativa D"></div>
-                    <div class="col-12"><input type="text" id="q-img" class="form-control" maxlength="300" placeholder="Imagem (opcional): link https://... ou caminho imagens/arquivo.png"></div>
+                    <div class="col-12"><label class="form-label" for="q-img">Imagem (opcional)</label><input type="text" id="q-img" class="form-control" maxlength="300" placeholder="Imagem (opcional): link https://... ou caminho imagens/arquivo.png"></div>
+                    <div class="col-12"><label class="form-label" for="q-desc-img">Descrição acessível da imagem (obrigatória quando há imagem)</label>
+                      <textarea id="q-desc-img" class="form-control" rows="3" maxlength="240" placeholder="Descreva os elementos e os dados importantes da imagem, sem revelar a resposta."></textarea>
+                      <p class="small text-muted-custom">Será incluída no enunciado para leitura por voz, linha Braille e leitura em texto. Não escreva a alternativa correta aqui.</p></div>
                     <div class="col-12"><textarea id="q-expl" class="form-control" rows="2" maxlength="600" placeholder="Explicação (aparece para o aluno depois de responder)"></textarea></div>
                 </div>
                 <button onclick="criarQuestao()" class="btn btn-ifce mb-3">Publicar questão</button>
