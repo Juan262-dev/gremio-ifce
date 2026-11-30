@@ -326,6 +326,35 @@ body{background-color:#f4f6f9}
   <div id="sec-estudos" class="card card-custom p-4 mb-4">
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">📚 Estudos</h5>
     <p class="text-muted small mb-3">Materiais para estudar para as provas: resumos, listas de exercícios, provas antigas e vídeos.</p>
+    <details id="calculadora-notas" class="border rounded p-3 mb-3">
+      <summary class="fw-bold" style="color:var(--ifce-green)">Calculadora de notas</summary>
+      <p class="small text-muted mt-3">Informe as notas de cada etapa de uma disciplina. Deixe etapas ainda não realizadas em branco para simular quanto falta tirar. Não são salvas nem enviadas pelo recurso.</p>
+      <form id="notas-form" autocomplete="off" novalidate>
+        <label for="notas-modo" class="form-label">Modalidade da disciplina</label>
+        <select id="notas-modo" class="form-select mb-2">
+          <option value="anual">Técnico anual (4 etapas)</option>
+          <option value="tecnico">Técnico semestral (2 etapas)</option>
+          <option value="graduacao">Graduação semestral (2 etapas)</option>
+        </select>
+        <p id="notas-formula" class="small text-muted" aria-live="polite"></p>
+        <p id="notas-instrucao" class="small">Notas de 0 a 10, com até duas casas decimais. Use vírgula ou ponto.</p>
+        <div class="row g-2 mb-3">
+          <div id="notas-etapa1" class="col-12 col-sm-6"><label for="notas-n1" id="notas-label1" class="form-label">N1 (peso 1)</label><input id="notas-n1" class="form-control" type="text" inputmode="decimal" maxlength="5" aria-describedby="notas-instrucao" autocomplete="off"></div>
+          <div id="notas-etapa2" class="col-12 col-sm-6"><label for="notas-n2" id="notas-label2" class="form-label">N2 (peso 2)</label><input id="notas-n2" class="form-control" type="text" inputmode="decimal" maxlength="5" aria-describedby="notas-instrucao" autocomplete="off"></div>
+          <div id="notas-etapa3" class="col-12 col-sm-6"><label for="notas-n3" id="notas-label3" class="form-label">N3 (peso 3)</label><input id="notas-n3" class="form-control" type="text" inputmode="decimal" maxlength="5" aria-describedby="notas-instrucao" autocomplete="off"></div>
+          <div id="notas-etapa4" class="col-12 col-sm-6"><label for="notas-n4" id="notas-label4" class="form-label">N4 (peso 4)</label><input id="notas-n4" class="form-control" type="text" inputmode="decimal" maxlength="5" aria-describedby="notas-instrucao" autocomplete="off"></div>
+          <div class="col-12"><label for="notas-af" class="form-label">Avaliação Final (AF) — opcional</label><input id="notas-af" class="form-control" type="text" inputmode="decimal" maxlength="5" aria-describedby="notas-instrucao" autocomplete="off"></div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button type="button" id="notas-calcular" class="btn btn-success">Calcular</button>
+          <button type="button" id="notas-limpar" class="btn btn-outline-secondary">Limpar notas</button>
+        </div>
+        <p id="notas-erro" role="alert" class="small mb-2"></p>
+        <p id="notas-resultado" role="status" aria-live="polite" aria-atomic="true" class="fw-bold mb-2"></p>
+      </form>
+      <p class="small text-muted mb-1">Simulação por nota, sem considerar frequência, arredondamentos do sistema acadêmico ou decisões do conselho. A frequência mínima também é necessária; consulte o resultado oficial.</p>
+      <a class="small" href="https://portal.ifce.edu.br/documents/14996/ROD_atualizado_ngOS82R.pdf">Consultar ROD do IFCE (arts. 97 a 105, PDF)</a>
+    </details>
     <div id="lista-provas-aluno" class="mb-3"></div>
     <p class="small text-muted">Arquivos externos podem não ter acessibilidade suficiente. Se precisar de versão em texto, legenda, descrição de imagem ou formato acessível, use a seção Ajuda.</p>
     <div class="row g-2 mb-3">
@@ -669,6 +698,7 @@ body{background-color:#f4f6f9}
 <script src="laboratorio-quimica.js"></script>
 <script src="laboratorio-avancado.js"></script>
 <script src="portal-navegacao.js"></script>
+<script src="portal-notas.js"></script>
 <script src="portal-eventos-v2.js"></script>
 <script src="portal-experiencia-2027.js"></script>
 <script src="portal-central-ajuda.js"></script>
@@ -870,6 +900,7 @@ auth.onAuthStateChanged(async user => {
   if (user && cadastrandoAluno) return;
   if (!user) {
     usuarioAtual = null;
+    if (window.PortalNotas) PortalNotas.limpar(document);
     // Limpa conteúdo da sessão anterior, inclusive situação de inscrições.
     Object.keys(novidades).forEach(k => novidades[k] = []);
     buscaMateriaisCache = [];
