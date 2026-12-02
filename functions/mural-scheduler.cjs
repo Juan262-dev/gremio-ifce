@@ -1,6 +1,6 @@
 "use strict";
 const ROOT="kevin.silva10@aluno.ifce.edu.br";
-function liberado(s){return !!s&&s.muralAgendadoHabilitado===true&&s.manutencao===false&&s.painelCongelado===false&&s.privacidadeMigracaoBloqueada===false&&s.recursos?.avisos!==false&&s.travasUI?.["secao-mural"]!==true;}
+function liberado(s){return !!s&&s.muralAgendadoHabilitado===true&&s.manutencao===false&&s.painelCongelado===false&&s.privacidadeMigracaoBloqueada===false&&s.recursos?.avisos!==false&&s.recursosDiretoria?.["secao-mural"]!==true;}
 function autorizado(email,cargo,punicao,seg,usuario,agora,authTime){
  if(!usuario||usuario.disabled||String(usuario.email||"").toLowerCase()!==email||!Number.isInteger(authTime)||authTime<(seg?.sessoesDesdeSeg||0)||authTime<Math.floor(Date.parse(usuario.tokensValidAfterTime||"1970-01-01")/1000)||(seg?.exigirEmailVerificado===true&&!usuario.emailVerified))return false;
  if(punicao?.expiraEm?.toMillis?.()>agora)return false;

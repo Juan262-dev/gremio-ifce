@@ -217,7 +217,7 @@ service cloud.firestore {
         && s.get('manutencao', true) == false && s.get('painelCongelado', true) == false
         && s.get('privacidadeMigracaoBloqueada', true) == false
         && s.get('recursos', {}).get('avisos', true) != false
-        && s.get('travasUI', {}).get('secao-mural', false) != true;
+        && s.get('recursosDiretoria', {}).get('secao-mural', false) != true;
     }
     function gestorAgendamento() {
       return signedIn() && emailVerificado() && !punido() && !congelado() && isMkt();
