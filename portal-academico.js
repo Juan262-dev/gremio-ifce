@@ -4,6 +4,7 @@
 const dias=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
 const tipos=["Prova","Trabalho","Tarefa","Revisão","Evento","Feriado"];
 const modos=["anual","tecnico","graduacao"];
+const extras=typeof module!=="undefined"&&module.exports?require("./portal-academico-extras.js"):root.PortalAcademicoExtras;
 const vazio=()=>({disciplinas:[],agenda:[],horarios:[],metas:[]});
 const texto=(v,max=100,obrig=true)=>{if(typeof v!=="string"||v.length>max||(obrig&&!v.trim()))throw Error("Confira os campos de texto.");return v.trim();};
 const data=v=>{if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v+"T00:00:00Z").toISOString().slice(0,10)!==v)throw Error("Informe uma data válida.");return v;};
@@ -36,6 +37,7 @@ function validar(s){
  }
  const ids=new Set(out.disciplinas.map(d=>d.id));
  if(out.agenda.some(e=>e.disciplina&&!ids.has(e.disciplina))||out.horarios.some(h=>!ids.has(h.disciplina)))throw Error("Disciplina não encontrada.");
+ out.biblioteca=extras.biblioteca(s.biblioteca);
  return out;
 }
 function chave(uid,escopo){if(typeof uid!=="string"||!uid||uid.length>128)throw Error("Sessão inválida.");return "gremio-academico-v1:"+encodeURIComponent(escopo)+":"+encodeURIComponent(uid);}
@@ -91,6 +93,8 @@ function iniciar(documento){
  function opcoes(p,obrig){const el=$(p+"-disciplina"),anterior=el.value;el.replaceChildren();const opt=criar("option",obrig?"Selecione":"Sem disciplina");opt.value="";el.append(opt);estado.disciplinas.forEach(d=>{const o=criar("option",d.nome);o.value=d.id;el.append(o);});if([...el.options].some(x=>x.value===anterior))el.value=anterior;}
  function render(){
   $("persistir").checked=persistir;
+  $("persistir").disabled=cofreExiste();
+  if(root.PortalAcademico.extrasRender)root.PortalAcademico.extrasRender();
   $("resumo").textContent=estado.disciplinas.length+" disciplina(s) · "+estado.agenda.filter(e=>!e.feito&& !["Feriado","Evento"].includes(e.tipo)).length+" tarefa(s) pendente(s) · "+estado.metas.filter(m=>m.atual===m.alvo).length+"/"+estado.metas.length+" metas concluídas.";
   const avisos=proximos(estado,hoje()).map(e=>(e.data<hoje()?"Prazo passado: ":"Prazo próximo: ")+e.titulo+" — "+e.data);
   estado.disciplinas.forEach(d=>{const r=desempenho(d);if(r.alertaNota)avisos.push(d.nome+": revise as notas e planeje a recuperação.");if(r.alertaFreq)avisos.push(d.nome+": frequência atual abaixo de 75%; "+(d.integrado?"confira também a frequência geral do período.":"confira o registro oficial."));});
@@ -120,15 +124,22 @@ function iniciar(documento){
  $("simulador-form").addEventListener("submit",e=>{e.preventDefault();if(!sessao)return;try{$("simulador-resultado").textContent=notas.mensagem(notas.calcular(get("simulador","modo"),notasDe("simulador"),get("simulador","af")));}catch(err){$("simulador-resultado").textContent=err.message;}});
  $("simulador-form").addEventListener("input",()=>{$("simulador-resultado").textContent="";});
  $("mes").addEventListener("change",()=>{if(sessao)try{render();}catch(e){status(e.message);}});
- $("persistir").addEventListener("change",()=>{if(!sessao)return;try{if($("persistir").checked){salvar(root.localStorage,sessao,estado);persistir=true;}else{root.localStorage.removeItem(sessao);persistir=false;}status(persistir?"Dados salvos neste navegador.":"Cópia local removida; dados mantidos apenas na sessão.");}catch(e){$("persistir").checked=persistir;status("Não foi possível alterar o armazenamento local.");}});
- $("apagar").addEventListener("click",()=>{if(!sessao||!root.confirm("Apagar todos os registros desta central neste navegador?"))return;try{root.localStorage.removeItem(sessao);persistir=false;estado=vazio();for(const p of ["disciplinas","agenda","horarios","metas","simulador"])limparForm(p);$("simulador-resultado").textContent="";render();status("Registros apagados.");}catch(e){status("Não foi possível apagar a cópia local. Confira as configurações do navegador.");}});
+ $("persistir").addEventListener("change",()=>{if(!sessao)return;try{if($("persistir").checked){if(cofreExiste())throw Error("Cofre ativo.");salvar(root.localStorage,sessao,estado);persistir=true;}else{root.localStorage.removeItem(sessao);persistir=false;}status(persistir?"Dados salvos neste navegador.":"Cópia local removida; dados mantidos apenas na sessão.");}catch(e){$("persistir").checked=persistir;status("Não foi possível alterar o armazenamento local.");}});
+ $("apagar").addEventListener("click",()=>{if(!sessao||!root.confirm("Apagar todos os registros desta central neste navegador?"))return;try{root.localStorage.removeItem(sessao);root.localStorage.removeItem(sessao+":cofre");persistir=false;estado=vazio();for(const p of ["disciplinas","agenda","horarios","metas","simulador"])limparForm(p);$("simulador-resultado").textContent="";render();status("Registros apagados.");}catch(e){status("Não foi possível apagar a cópia local. Confira as configurações do navegador.");}});
  $("pdf").addEventListener("click",()=>{if(!sessao)return;const w=root.open("","_blank");if(!w){status("Permita a abertura da janela para imprimir o relatório.");return;}try{w.opener=null;const d=w.document;d.title="Relatório pessoal de estudos";d.documentElement.lang="pt-BR";const h=d.createElement("h1");h.textContent="Relatório pessoal de estudos";d.body.append(h);for(const l of linhas(estado).slice(1)){const p=d.createElement("p");p.textContent=l;d.body.append(p);}w.focus();w.print();status("Na impressão, escolha Salvar como PDF. O arquivo fica no seu dispositivo.");}catch(e){w.close();status("Não foi possível abrir a impressão.");}});
  const link=doc.querySelector('#acad-central a[href="#calculadora-frequencia"]');if(link)link.addEventListener("click",()=>{const c=doc.getElementById("calculadora-frequencia");if(c)c.open=true;});
+ extras.iniciar(doc,root.PortalAcademico);
  root.PortalAcademico._render=render;root.PortalAcademico._status=status;
  root.PortalAcademico._reset=()=>{for(const p of ["disciplinas","agenda","horarios","metas","simulador"])limparForm(p);$("simulador-resultado").textContent="";$("mes").value=hoje().slice(0,7);$("central").open=false;render();status("");};
 }
-function encerrar(){sessao=null;estado=vazio();persistir=false;if(doc){root.PortalAcademico._reset();doc.getElementById("acad-central").hidden=true;}}
-function abrir(uid){if(!doc)iniciar(root.document);if(!doc)return;const k=chave(uid,root.location.pathname.replace(/index\.html$/,""));if(sessao===k)return;encerrar();sessao=k;let aviso="";try{const s=carregar(root.localStorage,k);if(s){estado=s;persistir=true;}}catch(e){aviso="Não foi possível carregar a cópia local. Você pode apagá-la antes de salvar novamente.";}doc.getElementById("acad-central").hidden=false;root.PortalAcademico._render();root.PortalAcademico._status(aviso);}
-const api={vazio,validar,disciplina,evento,horario,meta,chave,carregar,salvar,removerDisciplina,desempenho,proximos,mes,conflito,linhas,abrir,encerrar,iniciar};
+function encerrar(){if(root.PortalAcademico?.extrasLimpar)root.PortalAcademico.extrasLimpar();sessao=null;estado=vazio();persistir=false;if(doc){root.PortalAcademico._reset();doc.getElementById("acad-central").hidden=true;}}
+function abrir(uid){if(!doc)iniciar(root.document);if(!doc)return;const k=chave(uid,root.location.pathname.replace(/index\.html$/,""));if(sessao===k)return;encerrar();sessao=k;let aviso="";try{const s=cofreExiste()?null:carregar(root.localStorage,k);if(s){estado=s;persistir=true;}}catch(e){aviso="Não foi possível carregar a cópia local. Você pode apagá-la antes de salvar novamente.";}doc.getElementById("acad-central").hidden=false;root.PortalAcademico._render();root.PortalAcademico._status(aviso);}
+function cofreExiste(){try{return !!sessao&&root.localStorage.getItem(sessao+":cofre")!==null;}catch{return false;}}
+function snapshot(){return sessao?validar(estado):null;}
+function substituir(s){if(!sessao)throw Error("Sessão encerrada.");const v=validar(s);if(persistir)salvar(root.localStorage,sessao,v);estado=v;root.PortalAcademico._render();}
+function guardarCofre(box){if(!sessao)throw Error("Sessão encerrada.");root.localStorage.setItem(sessao+":cofre",JSON.stringify(box));root.localStorage.removeItem(sessao);persistir=false;root.PortalAcademico._render();}
+function lerCofre(){return sessao?root.localStorage.getItem(sessao+":cofre"):null;}
+function apagarCofre(){if(!sessao)return;root.localStorage.removeItem(sessao+":cofre");root.PortalAcademico._render();}
+const api={snapshot,substituir,cofreExiste,guardarCofre,lerCofre,apagarCofre,vazio,validar,disciplina,evento,horario,meta,chave,carregar,salvar,removerDisciplina,desempenho,proximos,mes,conflito,linhas,abrir,encerrar,iniciar};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.PortalAcademico=api;
 })(typeof window!=="undefined"?window:globalThis,typeof module!=="undefined"&&module.exports?require('./portal-notas.js'):window.PortalNotas,typeof module!=="undefined"&&module.exports?require('./portal-frequencia.js'):window.PortalFrequencia);

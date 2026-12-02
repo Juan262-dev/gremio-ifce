@@ -1,0 +1,3 @@
+# Ferramentas acadêmicas locais
+Backup criptografado e cofre manual usam Web Crypto AES-GCM 256, PBKDF2 SHA-256 600.000 iterações, salt e IV aleatórios. Senha separada, sem recuperação. Cofre manual desativa persistência em texto aberto; após editar, salve uma nova cópia. Dados em memória durante a sessão, não protege contra extensões maliciosas ou dispositivos comprometidos. Exportar ICS produz texto aberto, não enviar a terceiros. Biblioteca apenas links HTTPS. Projeção não substitui registros oficiais. Pomodoro sem notificações em segundo plano.
+Homologar em HTTPS: criar, restaurar, alterar senha via nova cópia, logout, outra conta, senha errada, arquivo inválido, falta de espaço, perda de rede, calendário no celular e leitor de tela. Sem publicação automática.

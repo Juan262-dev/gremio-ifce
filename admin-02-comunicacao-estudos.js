@@ -126,6 +126,7 @@
         }
 
         function carregarAvisosAdmin() {
+            if(window.AdminMuralAgendado)AdminMuralAgendado.iniciar();
             ouvir(db.collection('mural').orderBy('criadoEm', 'desc'), snapshot => {
                 const container = document.getElementById('lista-avisos-admin');
                 if (snapshot.empty) { container.innerHTML = '<p class="text-muted-custom small mb-0">Nenhum aviso publicado ainda. Os avisos aparecem aqui e no mural dos alunos.</p>'; return; }

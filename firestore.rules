@@ -210,6 +210,38 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Fila privada: estudantes jamais consultam mensagens futuras.
+    function agendamentoLiberado() {
+      let s = get(/databases/$(database)/documents/config/sistema).data;
+      return s.get('muralAgendadoHabilitado', false) == true
+        && s.get('manutencao', true) == false && s.get('painelCongelado', true) == false
+        && s.get('privacidadeMigracaoBloqueada', true) == false
+        && s.get('recursos', {}).get('avisos', true) != false
+        && s.get('recursosDiretoria', {}).get('secao-mural', false) != true;
+    }
+    function gestorAgendamento() {
+      return signedIn() && emailVerificado() && !punido() && !congelado() && isMkt();
+    }
+    match /mural_agendado/{id} {
+      allow read: if gestorAgendamento();
+      allow create: if gestorAgendamento() && agendamentoLiberado()
+        && request.resource.data.keys().hasAll(['titulo','mensagem','autorEmail','autorUid','authTime','publicarEm','criadoEm','status'])
+        && request.resource.data.keys().hasOnly(['titulo','mensagem','autorEmail','autorUid','authTime','publicarEm','criadoEm','status'])
+        && request.resource.data.titulo is string && request.resource.data.titulo.size() > 0 && request.resource.data.titulo.size() <= 150
+        && request.resource.data.mensagem is string && request.resource.data.mensagem.size() > 0 && request.resource.data.mensagem.size() <= 4000
+        && request.resource.data.autorEmail == mail() && request.resource.data.autorUid == request.auth.uid
+        && request.resource.data.authTime == request.auth.token.auth_time
+        && request.resource.data.criadoEm == request.time && request.resource.data.status == 'pendente'
+        && request.resource.data.publicarEm is timestamp
+        && request.resource.data.publicarEm > request.time
+        && request.resource.data.publicarEm <= request.time + duration.value(366, 'd');
+      allow update: if gestorAgendamento() && resource.data.status == 'pendente'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','canceladoPor','processadoEm'])
+        && request.resource.data.status == 'cancelado' && request.resource.data.canceladoPor == mail()
+        && request.resource.data.processadoEm == request.time;
+      allow delete: if false;
+    }
+
     match /mural/{id} {
       allow read: if ativo();
       allow write: if isMkt();

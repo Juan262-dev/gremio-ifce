@@ -42,3 +42,8 @@ exports.cancelarEventoSeguro=onCall({region:"southamerica-east1",maxInstances:10
     return await cancel(db,who.uid,request.data?.eventoId);
   }catch(e){throw errorFrom(e);}
 });
+
+// Ativação explícita em config/sistema; sem ativação, o job não publica.
+const {onSchedule}=require("firebase-functions/v2/scheduler");
+const {publicarPendentes}=require("./mural-scheduler.cjs");
+exports.publicarMuralAgendado=onSchedule({schedule:"every 5 minutes",timeZone:"America/Fortaleza",region:"southamerica-east1",maxInstances:1},async()=>{await publicarPendentes(db,admin.auth(),admin.firestore.FieldValue,Date.now());});
