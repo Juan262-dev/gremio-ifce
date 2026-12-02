@@ -286,3 +286,14 @@ Checklist de riscos e validações em
 por pessoas e testes com leitores de tela, tecnologia Braille e
 dispositivos alternativos. **Não há certificação ou homologação real
 automática.**
+
+
+## Resiliência e revisão de dezembro de 2026
+
+- Consultas com falhas transitórias têm até três novas tentativas (1, 3, 10 segundos); negação de permissão não é repetida. A saída cancela observadores e tentativas. Não há reenvio automático de gravações.
+- Login administrativo exige leitura de segurança, cargo e punição no servidor; falha de rede não libera painel. Regras existentes continuam responsáveis pela autorização. Mensagem de erro do Portal é genérica, sem texto bruto potencialmente pessoal.
+- Busca por digitação recebe debounce de 120 ms. Falhas de ferramentas opcionais são isoladas sem contornar login. Aviso de atualização do service worker não força recarga.
+- Preparação offline por solicitação explícita: apenas recursos públicos autorizados, sem credenciais nem páginas administrativas; recursos de CDN e autenticação não são garantidos offline. O cache é de interface, não de dados privados.
+- Testes de unidade e Playwright em Chromium com fragmentos reais de HTML e simulação de worker, sem conexão com Firebase. Testes ponta a ponta com login, emulador e leitores de tela reais permanecem PENDENTES.
+
+Não é homologação institucional. Antes da liberação de 2027: confirmar backup/restauração real, regras e IAM publicados, migração, permissões, acessibilidade com usuários, termos e autorização institucional. Registrar evidências, plano de rollback e responsáveis; não publicar automaticamente.

@@ -209,6 +209,7 @@ body{background-color:#f4f6f9}
   <p id="ifce-a11y-navegacao-status" class="visually-hidden" role="status" aria-live="polite"></p>
   <p id="ifce-caa-status" class="visually-hidden" role="status" aria-live="polite"></p>
   <p class="ifce-a11y-guia" role="note">Como usar: 1. Escolha uma área no menu inferior. 2. Selecione um conteúdo. 3. Leia as informações e use os botões. Para pedir ajuda, abra a área Perfil e escolha Ajuda.</p>
+  <div id="ifce-atualizacao" class="alert alert-info small mx-3 my-2" hidden><span id="ifce-atualizacao-msg" role="status" aria-live="polite"></span> <button type="button" id="ifce-atualizar-agora" class="btn btn-outline-secondary btn-sm">Atualizar aplicativo</button></div>
   <div id="estado-conexao-portal" class="alert alert-warning small mb-3" role="status" aria-live="polite" hidden></div>
   <div id="banner-portal" class="alert alert-warning text-center fw-bold mb-3 py-2" style="display:none"></div>
   <div class="card card-custom p-3 mb-4 bg-success-subtle border-0">
@@ -217,7 +218,7 @@ body{background-color:#f4f6f9}
   </div>
   <div class="card card-custom p-3 mb-4">
     <label for="busca-geral-aluno" class="form-label fw-bold small" style="color:var(--ifce-green)">🔎 Buscar no Portal</label>
-    <input id="busca-geral-aluno" type="search" class="form-control form-control-sm mb-2" maxlength="80" placeholder="Avisos, eventos, materiais e estudos" autocomplete="off" oninput="buscarNoPortal()" aria-controls="busca-geral-resultado">
+    <input id="busca-geral-aluno" type="search" class="form-control form-control-sm mb-2" maxlength="80" placeholder="Avisos, eventos, materiais e estudos" autocomplete="off" oninput="buscarNoPortalComPausa()" aria-controls="busca-geral-resultado">
     <div class="row g-2 mb-2">
       <div class="col-6"><label for="busca-geral-tipo" class="visually-hidden">Tipo de conteúdo</label>
         <select id="busca-geral-tipo" class="form-select form-select-sm" onchange="buscarNoPortal()">
@@ -408,6 +409,7 @@ body{background-color:#f4f6f9}
         <a class="small" href="https://www.gov.br/mec/pt-br/pe-de-meia">Consultar situação oficial do Pé-de-Meia</a>
       </form>
     </details>
+    <div class="mb-3"><button id="ifce-offline-preparar" type="button" class="btn btn-outline-secondary btn-sm">Preparar arquivos para uso offline</button><p id="ifce-offline-resultado" role="status" class="small mb-0"></p></div>
     <div id="lista-provas-aluno" class="mb-3"></div>
     <p class="small text-muted">Arquivos externos podem não ter acessibilidade suficiente. Se precisar de versão em texto, legenda, descrição de imagem ou formato acessível, use a seção Ajuda.</p>
     <div class="row g-2 mb-3">
@@ -750,6 +752,7 @@ body{background-color:#f4f6f9}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="laboratorio-quimica.js"></script>
 <script src="laboratorio-avancado.js"></script>
+<script src="ifce-runtime.js"></script>
 <script src="portal-navegacao.js"></script>
 <script src="portal-notas.js"></script>
 <script src="portal-frequencia.js"></script>
@@ -801,7 +804,8 @@ function atualizarEstadoConexaoPortal() {
 window.addEventListener('online', atualizarEstadoConexaoPortal);
 window.addEventListener('offline', atualizarEstadoConexaoPortal);
 function ouvir(query, cb, onError) {
-  unsubs.push(query.onSnapshot(cb, err => {
+  const uid=auth.currentUser?.uid;
+  const falha=err => {
     console.warn('Consulta do portal indisponível', err && err.code || 'sem código');
     if (typeof onError === 'function') onError(err);
     atualizarEstadoConexaoPortal();
@@ -809,9 +813,10 @@ function ouvir(query, cb, onError) {
       ultimoAvisoConsulta = Date.now();
       aviso('Alguns dados não puderam ser carregados. Verifique a conexão ou procure a gestão.', 'warning');
     }
-  }));
+  };
+  unsubs.push(IFCERuntime.observar(query,cb,falha,()=>!!uid&&auth.currentUser?.uid===uid));
 }
-function limparListeners() { unsubs.forEach(u => u()); unsubs = []; }
+function limparListeners() { unsubs.forEach(u => {try{u();}catch(_){}}); unsubs = []; }
 function dataHoraBR(ts) {
   if (!ts) return '';
   const d = ts.toDate();
@@ -819,6 +824,7 @@ function dataHoraBR(ts) {
 }
 let buscaMateriaisCache = [];
 const guardaOperacoesAluno = PortalExperiencia2027.criarGuarda();
+const buscarNoPortalComPausa=IFCERuntime.debounce(()=>buscarNoPortal());
 function buscarNoPortal() {
   const box = document.getElementById('busca-geral-resultado');
   if (!box || !usuarioAtual) return;
@@ -1066,10 +1072,9 @@ function iniciarSessaoAluno() {
   });
   carregarAvisos(); carregarEnquetes(); carregarReivindicacoes(); carregarMateriais(); carregarEventos(); carregarRealizacoes(); carregarJogos(); carregarClassificacao(); carregarVideos(); carregarEstudos(); carregarQuestoes(); carregarFlashcards(); carregarMeusChamados(); carregarMinhasSugestoes();
   carregarCarteirinhaDigital();
-  LaboratorioQuimica.iniciarPortal();
-  LaboratorioAvancado.iniciarPortal();
+  for(const iniciar of [()=>LaboratorioQuimica.iniciarPortal(),()=>LaboratorioAvancado.iniciarPortal()]){try{iniciar();}catch(e){relatarErro('Falha local');}}
   PortalNavegacao.iniciar();
-  if (window.PortalAcademico && auth.currentUser) PortalAcademico.abrir(auth.currentUser.uid);
+  try{if (window.PortalAcademico && auth.currentUser) PortalAcademico.abrir(auth.currentUser.uid);}catch(e){relatarErro('Falha local');aviso('Central acadêmica indisponível nesta sessão. Recarregue após salvar seus dados.','warning');}
 }
 
 /* ---------- Mural ---------- */
@@ -1732,7 +1737,7 @@ function instalarApp() {
   alert('Para instalar: toque no menu do navegador (⋮) e escolha "Instalar aplicativo" ou "Adicionar à tela inicial".');
 }
 window.addEventListener('load', mostrarBotaoInstalar);
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+window.addEventListener('load', () => { if(window.IFCERuntime)IFCERuntime.iniciarVersao(document,navigator); });
 
 const normTxt = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 function palavraProibida(texto) {
@@ -3002,7 +3007,7 @@ function relatarErro(msg) {
   if (!usuarioAtual || errosEnviados >= 5 || !msg) return;
   errosEnviados++;
   db.collection('erros_app').add({
-    email: usuarioAtual.email, msg: String(msg).slice(0, 300), pagina: location.pathname.slice(0, 100),
+    email: usuarioAtual.email, msg: 'Falha de interface (detalhes omitidos por privacidade)', pagina: location.pathname.slice(0, 100),
     ua: navigator.userAgent.slice(0, 150), em: TS()
   }).catch(() => {});
 }

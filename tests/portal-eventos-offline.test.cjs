@@ -52,7 +52,7 @@ function environment() {
   skipWaiting(){},clients:{claim:()=>Promise.resolve()}
  };
  const caches={
-  async keys(){return ['unrelated-cache','gremio-v1','gremio-portal-v2'];},
+  async keys(){return ['unrelated-cache','gremio-v1','gremio-portal-v2','gremio-portal-v3'];},
   async delete(key){deleted.push(key);return true;},
   async open(){return {put:async(req,val)=>stored.set(req.url,val)};},
   async match(req){return stored.get(typeof req==='string'?req:req.url)||null;}
@@ -102,5 +102,5 @@ test('ativação remove caches antigos do Grêmio mas mantém os de outros siste
  const env=environment(),pending=[];
  env.handlers.activate({waitUntil(p){pending.push(p);}});
  await Promise.all(pending);
- assert.deepEqual(env.deleted,['gremio-v1']);
+ assert.deepEqual(env.deleted,['gremio-v1','gremio-portal-v2']);
 });
