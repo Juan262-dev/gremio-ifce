@@ -1,0 +1,17 @@
+name: Testar agendamento do mural
+on:
+  pull_request:
+    paths:
+      - 'admin-mural-agendado.js'
+      - 'functions/mural-scheduler.cjs'
+      - 'tests/mural-agendado.test.cjs'
+      - '.github/workflows/mural-agendado.yml'
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check functions/index.js && node --test tests/mural-agendado.test.cjs

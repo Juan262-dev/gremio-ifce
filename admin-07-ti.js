@@ -519,8 +519,18 @@ async function verificarImplantacaoIFCE() {
         }
 /* ================= AUDITORIA ================= */
 
+        let cursorAuditoria=null, auditoriaCarregando=false;
+        async function carregarMaisAuditoria(){
+          if(!soRaiz()||!cursorAuditoria||auditoriaCarregando)return;
+          auditoriaCarregando=true;const cursor=cursorAuditoria,uid=auth.currentUser?.uid;
+          const out=document.getElementById('auditoria-anteriores');
+          try{const snap=await db.collection('acoes_admin').orderBy('em','desc').startAfter(cursor).limit(30).get({source:'server'});if(auth.currentUser?.uid!==uid||!soRaiz()||cursorAuditoria!==cursor)return;for(const doc of snap.docs){const d=doc.data(),safe=AuditoriaPrivacidade.resumir(d.acao,d.detalhes),p=document.createElement('p');p.textContent=safe.acao+' — '+safe.detalhes+' — '+d.autor+' — '+fmtData(d.em);out.append(p);}cursorAuditoria=snap.size===30?snap.docs[snap.docs.length-1]:null;if(!snap.size)out.append(document.createTextNode('Fim do histórico.'));}catch{toast('Histórico indisponível.','warning');}finally{auditoriaCarregando=false;}
+        }
+        async function diagnosticoRapidoTI(){if(!soRaiz())return;const out=document.getElementById('ti-diag-rapido'),uid=auth.currentUser?.uid,t=performance.now();out.textContent='Verificando conexão…';try{const s=await db.doc('config/sistema').get({source:'server'});if(auth.currentUser?.uid!==uid||!soRaiz())return;const d=s.data();out.textContent='Servidor respondeu em '+Math.round(performance.now()-t)+' ms. '+(s.exists?'Configuração encontrada. ':'Configuração ausente. ')+(d?.muralAgendadoHabilitado===true?'Agendamento sinalizado como habilitado; Functions precisa ser conferida.':'Agendamento não liberado.')+' Verificação parcial, não certifica segurança.';}catch{if(auth.currentUser?.uid===uid)out.textContent='Não foi possível consultar o servidor. Verifique rede e permissões.';}}
         function carregarAuditoria() {
             ouvir(db.collection('acoes_admin').orderBy('em', 'desc').limit(30), snapshot => {
+                cursorAuditoria=snapshot.size===30?snapshot.docs[snapshot.docs.length-1]:null;
+                document.getElementById('auditoria-anteriores').replaceChildren();
                 const container = document.getElementById('lista-auditoria-admin');
                 if (snapshot.empty) { container.innerHTML = '<p class="text-muted-custom small mb-0">Nenhuma ação registrada ainda.</p>'; return; }
                 let html = '<ul class="list-group">';

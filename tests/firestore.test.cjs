@@ -363,3 +363,15 @@ test('Gestores não apagam documentos pais deixando votos ou inscrições privad
     assert.equal(existing.exists(),true);
   }
 });
+
+test('Fila privada: autor autenticado, alunos não leem, cliente não publica nem altera conteúdo',async()=>{
+ const mk='marketing@ifce.edu.br';await gravarInicial([['cargos/'+mk,{nivel:'marketing'}],cadastro(aluno,'Teste'),['config/sistema',{muralAgendadoHabilitado:true,manutencao:false,painelCongelado:false,privacidadeMigracaoBloqueada:false}]]);
+ const db=usuario(mk,'mk'),ref=doc(db,'mural_agendado','a'),t=Math.floor(Date.now()/1000);
+ // Reutilizar a mesma janela de segundos do token de teste.
+ const d={titulo:'Teste',mensagem:'Aviso',autorEmail:mk,autorUid:'mk',authTime:t,publicarEm:Timestamp.fromMillis(Date.now()+3600000),criadoEm:serverTimestamp(),status:'pendente'};
+ // Contexto explícito evita depender de virada de segundo.
+ const c=env.authenticatedContext('mk',{email:mk,email_verified:true,auth_time:t}).firestore(),r=doc(c,'mural_agendado','a');
+ await assertSucceeds(setDoc(r,d));await assertFails(getDoc(doc(usuario(aluno),'mural_agendado','a')));
+ await assertFails(setDoc(doc(c,'mural_agendado','b'),{...d,autorEmail:aluno}));await assertFails(updateDoc(r,{status:'publicado'}));await assertFails(updateDoc(r,{titulo:'Outro'}));
+ await assertSucceeds(updateDoc(r,{status:'cancelado',canceladoPor:mk,processadoEm:serverTimestamp()}));await assertFails(deleteDoc(r));
+});
