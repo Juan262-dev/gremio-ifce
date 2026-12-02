@@ -1,0 +1,25 @@
+name: Interface e resiliência (sem produção)
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'admin.html'
+      - 'admin-01-base-login.js'
+      - 'ifce-runtime.js'
+      - 'sw.js'
+      - 'portal-*.js'
+      - 'tests/browser/**'
+      - 'tests/ifce-runtime.test.cjs'
+      - '.github/workflows/interface-resiliente.yml'
+jobs:
+  interface:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/ifce-runtime.test.cjs tests/portal-eventos-offline.test.cjs
+      - run: npm install --no-save --no-audit --no-fund @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/browser/interface.spec.cjs --workers=1

@@ -174,13 +174,15 @@
         }
 
         function ouvir(query, callback) {
-            unsubs.push(query.onSnapshot(callback, err => {
+            const uid=auth.currentUser?.uid;
+            const falha=err => {
                 console.error(err);
                 if (painelCongelado) return;
                 let onde = '';
                 try { onde = query._delegate._query.path.canonicalString(); } catch (_) {}
-                toast('Não foi possível carregar estes dados agora.' + (emailLogado === ROOT_EMAIL && err && err.code ? ' (' + err.code + ')' : ''), 'danger');
-            }));
+                toast('Não foi possível carregar estes dados agora.' + (emailLogado === ROOT_EMAIL && err && err.code ? ' (' + IFCERuntime.codigo(err) + ')' : ''), 'danger');
+            };
+            unsubs.push(IFCERuntime.observar(query,callback,falha,()=>!!uid&&auth.currentUser?.uid===uid));
         }
         function limparListeners() {
             unsubs.forEach(u => { try { u(); } catch (e) {} });
@@ -233,7 +235,7 @@
             try {
                 await user.reload();
                 await user.getIdToken(true);
-                const seg = await db.collection('config').doc('seguranca').get();
+                const seg = await db.collection('config').doc('seguranca').get({source:'server'});
                 const cfg = seg.exists ? seg.data() : {};
                 const authTime = Math.floor(new Date((await user.getIdTokenResult()).authTime).getTime() / 1000);
                 if ((cfg.sessoesDesdeSeg || 0) > authTime) {
@@ -253,7 +255,8 @@
                 return;
             }
             const semCargo = () => { mostrarErroLogin("Este e-mail não tem cargo no painel. Peça à presidência para cadastrar."); auth.signOut(); };
-            db.collection('cargos').doc(email).get().then(doc => {
+            db.collection('cargos').doc(email).get({source:'server'}).then(doc => {
+                if(auth.currentUser?.uid!==user.uid)return;
                 let dados = doc.exists ? doc.data() : null;
                 if (!dados && email === ROOT_EMAIL) dados = cargosIniciais[ROOT_EMAIL];
                 if (dados && dados.nivel === 'desenvolvedor') {
@@ -279,7 +282,7 @@
                 }
                 verificarAcessoEAbirPainel(email, dados);
             }).catch(() => {
-                if (email === ROOT_EMAIL) verificarAcessoEAbirPainel(email, cargosIniciais[ROOT_EMAIL]); else semCargo();
+                if(auth.currentUser?.uid===user.uid){mostrarErroLogin('Não foi possível confirmar seu cargo no servidor.');auth.signOut();}
             });
         });
 
@@ -298,7 +301,9 @@
                 if (sel && !sel.querySelector('option[value="desenvolvedor"]')) sel.insertAdjacentHTML('afterbegin', '<option value="desenvolvedor">Desenvolvedor (fonte)</option>');
             }
             painelAberto = true;
-            db.collection('membros_punidos').doc(emailUsuario).get().then(docPunido => {
+            const uid=auth.currentUser?.uid;
+            db.collection('membros_punidos').doc(emailUsuario).get({source:'server'}).then(docPunido => {
+                if(!uid||auth.currentUser?.uid!==uid)return;
                 let dadosPunicao = null;
                 if (docPunido.exists) {
                     const p = docPunido.data();
@@ -306,7 +311,7 @@
                     if (expiraEm > Date.now()) dadosPunicao = p;
                 }
                 abrirPainelAdmin(emailUsuario, dadosCargo, dadosPunicao);
-            }).catch(() => abrirPainelAdmin(emailUsuario, dadosCargo, null));
+            }).catch(() => {if(auth.currentUser?.uid===uid){painelAberto=false;mostrarErroLogin('Não foi possível verificar restrições de acesso.');auth.signOut();}});
         }
 
         function abrirPainelAdmin(emailUsuario, dadosCargo, dadosPunicao) {

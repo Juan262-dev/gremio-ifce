@@ -169,6 +169,7 @@
     </div>
 
     <!-- LOGIN (somente e-mail + senha) -->
+    <div id="ifce-atualizacao" class="alert alert-info small mx-3 my-2" hidden><span id="ifce-atualizacao-msg" role="status" aria-live="polite"></span> <button type="button" id="ifce-atualizar-agora" class="btn btn-outline-secondary btn-sm">Atualizar aplicativo</button></div>
     <div class="container" id="tela-login-admin" style="max-width: 420px; margin-top: 40px;">
         <p class="ifce-a11y-guia" role="note">Para entrar: 1. Digite seu e-mail. 2. Digite sua senha. 3. Pressione “Entrar”. O acesso continua restrito à equipe autorizada.</p>
         <div class="card card-custom p-4">
@@ -1666,6 +1667,7 @@
     <script src="admin-relatorios-2027.js"></script>
     <script src="admin-auditoria-privacidade.js"></script>
     <script src="admin-backup-revisao.js"></script>
+    <script src="ifce-runtime.js"></script>
     <script src="admin-01-base-login.js"></script>
 <script src="admin-02-comunicacao-estudos.js"></script>
 <script src="admin-mural-agendado.js"></script>
@@ -1737,7 +1739,7 @@ function instalarAdmin() {
   alert('Para instalar: toque no menu do navegador (⋮) e escolha "Instalar aplicativo" ou "Adicionar à tela inicial".');
 }
 window.addEventListener('load', mostrarBotaoInstalarAdmin);
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+window.addEventListener('load', () => { if(window.IFCERuntime)IFCERuntime.iniciarVersao(document,navigator); });
 </script>
 <script>
 /* ---- painel atualiza sozinho: a cada minuto e ao voltar para a aba ---- */
