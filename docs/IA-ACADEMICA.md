@@ -12,7 +12,7 @@ A branch `feat/central-ia-academica` adiciona quatro ferramentas ao Portal do Al
 - O navegador chama quatro Cloud Functions callable na região `southamerica-east1`.
 - O servidor verifica autenticação, e-mail verificado, cadastro ativo e bloqueio vigente.
 - A chave do Gemini fica em Secret Manager via Firebase Functions; nunca no HTML ou JavaScript público.
-- O provedor configurado é Gemini 2.5 Flash.
+- O provedor configurado é Gemini 3.8 Flash.
 - Limite inicial: 15 solicitações por dia e intervalo mínimo de 8 segundos por UID.
 - Perguntas, respostas e PDFs não são gravados no Firestore pelo módulo. O servidor grava somente a contagem diária e o horário da última solicitação em `ia_uso/{uid}`.
 - O PDF é enviado ao provedor para processamento. Antes de uso real, a instituição deve revisar os termos, a política de privacidade, a base legal e os avisos aos estudantes.
