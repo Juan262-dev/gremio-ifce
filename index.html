@@ -326,6 +326,48 @@ body{background-color:#f4f6f9}
   <div id="sec-estudos" class="card card-custom p-4 mb-4">
     <h5 class="fw-bold mb-2" style="color:var(--ifce-green)">📚 Estudos</h5>
     <p class="text-muted small mb-3">Materiais para estudar para as provas: resumos, listas de exercícios, provas antigas e vídeos.</p>
+    <section id="central-ia-academica" class="border rounded-3 p-3 mb-3" aria-labelledby="central-ia-titulo">
+      <h6 id="central-ia-titulo" class="fw-bold" style="color:var(--ifce-green)">✨ Central de IA acadêmica</h6>
+      <p class="small text-muted">Ferramentas de apoio ao estudo. Suas solicitações e arquivos são processados para gerar a resposta e não ficam salvos no histórico do Portal.</p>
+      <div class="border rounded p-3 mb-3">
+        <h6 class="fw-bold">💬 Assistente acadêmico</h6>
+        <label class="form-label small" for="ia-pergunta">Qual é sua dúvida?</label>
+        <textarea id="ia-pergunta" class="form-control mb-2" rows="3" maxlength="4000" placeholder="Ex.: explique a diferença entre ligação iônica e covalente."></textarea>
+        <button type="button" class="btn btn-success btn-sm" data-ia-acao="assistente">Perguntar à IA</button>
+        <p id="ia-resposta-assistente" class="small mt-2 mb-0" role="status" aria-live="polite" style="white-space:pre-wrap"></p>
+      </div>
+      <div class="border rounded p-3 mb-3">
+        <h6 class="fw-bold">📝 Gerador de provas e simulados</h6>
+        <label class="form-label small" for="ia-simulado-tema">Tema ou conteúdo</label>
+        <input id="ia-simulado-tema" class="form-control mb-2" maxlength="500" placeholder="Ex.: estequiometria">
+        <div class="row g-2 mb-2">
+          <div class="col-6"><label class="form-label small" for="ia-simulado-nivel">Nível</label><select id="ia-simulado-nivel" class="form-select"><option>Básico</option><option selected>Intermediário</option><option>Avançado</option></select></div>
+          <div class="col-6"><label class="form-label small" for="ia-simulado-quantidade">Questões</label><select id="ia-simulado-quantidade" class="form-select"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+        </div>
+        <button type="button" class="btn btn-success btn-sm" data-ia-acao="simulado">Gerar simulado</button>
+        <p id="ia-resposta-simulado" class="small mt-2 mb-0" role="status" aria-live="polite" style="white-space:pre-wrap"></p>
+      </div>
+      <div class="border rounded p-3 mb-3">
+        <h6 class="fw-bold">📄 Resumidor de materiais em PDF</h6>
+        <label class="form-label small" for="ia-pdf">Selecione um PDF (máximo de 6 MB)</label>
+        <input id="ia-pdf" class="form-control mb-2" type="file" accept="application/pdf,.pdf">
+        <button type="button" class="btn btn-success btn-sm" data-ia-acao="resumo">Criar resumo</button>
+        <p id="ia-resposta-resumo" class="small mt-2 mb-0" role="status" aria-live="polite" style="white-space:pre-wrap"></p>
+      </div>
+      <div class="border rounded p-3">
+        <h6 class="fw-bold">✅ Correção orientativa de atividades</h6>
+        <label class="form-label small" for="ia-correcao-enunciado">Enunciado da atividade</label>
+        <textarea id="ia-correcao-enunciado" class="form-control mb-2" rows="2" maxlength="4000"></textarea>
+        <label class="form-label small" for="ia-correcao-resposta">Sua resposta</label>
+        <textarea id="ia-correcao-resposta" class="form-control mb-2" rows="3" maxlength="4000"></textarea>
+        <label class="form-label small" for="ia-correcao-criterios">Critérios de avaliação (opcional)</label>
+        <textarea id="ia-correcao-criterios" class="form-control mb-2" rows="2" maxlength="2000"></textarea>
+        <button type="button" class="btn btn-success btn-sm" data-ia-acao="correcao">Analisar resposta</button>
+        <p id="ia-resposta-correcao" class="small mt-2 mb-0" role="status" aria-live="polite" style="white-space:pre-wrap"></p>
+        <p class="small text-muted mt-2 mb-0">A análise é apenas formativa. Não gera nota oficial nem substitui a avaliação do professor.</p>
+      </div>
+      <p class="small text-muted mt-3 mb-0">Uso limitado a 15 solicitações por dia por conta. Não envie dados pessoais, senhas ou documentos de terceiros.</p>
+    </section>
     <details id="acad-central" class="border rounded p-3 mb-3" hidden>
       <summary class="fw-bold" style="color:var(--ifce-green)">Minha central acadêmica</summary>
       <p class="small mt-2">Planeje estudos, acompanhe notas e frequência e organize seus compromissos. Registros manuais, não oficiais, sem envio ao Grêmio. Funciona na sessão aberta sem internet após o carregamento; entrar novamente pode exigir conexão.</p>
@@ -768,6 +810,7 @@ body{background-color:#f4f6f9}
 <script src="portal-experiencia-2027.js"></script>
 <script src="portal-central-ajuda.js"></script>
 <script src="acessibilidade-ifce.js"></script>
+<script src="portal-ia.js"></script>
 
 <script>
 const firebaseConfig = {
