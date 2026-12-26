@@ -39,8 +39,8 @@ async function gerarResposta(action, data, apiKey, fetchFn = fetch) {
   if (!apiKey) throw new Error("Serviço de IA ainda não configurado.");
   const parts = [{ text: montarPrompt(action, data).text }];
   if (action === "resumo") parts.push({ inline_data: { mime_type: "application/pdf", data: data.pdfBase64 } });
-  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
-  const response = await fetchFn(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { temperature: 0.35, maxOutputTokens: 2500 } }), signal: AbortSignal.timeout(45000) });
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent;
+  const response = await fetchFn(url, { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": apiKey }, body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { temperature: 0.35, maxOutputTokens: 2500 } }), signal: AbortSignal.timeout(45000) });
   if (!response.ok) throw new Error("Não foi possível concluir a solicitação de IA. Tente novamente mais tarde.");
   const payload = await response.json(), output = payload.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim();
   if (!output) throw new Error("A IA não conseguiu produzir uma resposta para este conteúdo.");
