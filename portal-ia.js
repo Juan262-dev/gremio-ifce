@@ -13,7 +13,8 @@
     return value;
   }
   async function chamar(nome, data, outputId, button) {
-    if (!root.auth?.currentUser) throw new Error("Entre com sua conta de estudante para usar a Central de IA.");
+    const currentAuth = typeof auth !== "undefined" ? auth : null;
+    if (!currentAuth?.currentUser) throw new Error("Entre com sua conta de estudante para usar a Central de IA.");
     if (!functions) throw new Error("Serviço de IA indisponível nesta sessão. Tente novamente.");
     button.disabled = true; status(outputId, "Preparando a solicitação…");
     try {
